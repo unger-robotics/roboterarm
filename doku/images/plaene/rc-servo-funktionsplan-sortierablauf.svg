@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', Palatino, 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" role="img" aria-label="RC-Servo-Roboterarm: Programmablaufplan Sortieren">
+<title>RC-Servo-Roboterarm: Programmablaufplan Sortieren</title>
+<defs>
+<marker id="a007A99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#007A99"/></marker>
+<marker id="s007A99" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#007A99"/></marker>
+<marker id="aC25E0F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C25E0F"/></marker>
+<marker id="sC25E0F" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#C25E0F"/></marker>
+</defs>
+<rect x="0" y="0" width="210" height="297" fill="#FFFFFF"/>
+<!-- Zeichnung; Maße in mm, kleinste Schrift 3,7 mm (Versalhöhe 2,5 mm) -->
+<rect x="73" y="12.5" width="40" height="9" rx="4.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="93" y="18.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Start</text>
+<path d="M 93,21.5 L 93,26.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<rect x="46" y="26.5" width="94" height="9" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="93" y="32.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Arm verbinden, Ruhestellung anfahren</text>
+<path d="M 93,35.5 L 93,40.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<rect x="46" y="40.5" width="94" height="9" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="93" y="46.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Bild aufnehmen, Kegel erkennen und nummerieren</text>
+<path d="M 93,49.5 L 93,54.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<rect x="46" y="54.5" width="94" height="9" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="93" y="60.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Planer nennt den nächsten Zug (LLM oder Regeln)</text>
+<path d="M 93,63.5 L 93,68.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<polygon points="46,79.5 93,68.5 140,79.5 93,90.5" fill="#FFFFFF" stroke="#007A99" stroke-width="0.25"/>
+<text x="93" y="78.3" font-size="3.7" text-anchor="middle" fill="#1A2430">Gibt die Schutzschicht</text>
+<text x="93" y="83.3" font-size="3.7" text-anchor="middle" fill="#1A2430">den Zug frei? (ANF-SW-06)</text>
+<path d="M 93,90.5 L 93,96.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="95.5" y="95" font-size="3.7" fill="#007A99">ja</text>
+<polygon points="46,109 93,96.5 140,109 93,121.5" fill="#FFFFFF" stroke="#007A99" stroke-width="0.25"/>
+<text x="93" y="105.3" font-size="3.7" text-anchor="middle" fill="#1A2430">Meldet der Planer „fertig“</text>
+<text x="93" y="110.3" font-size="3.7" text-anchor="middle" fill="#1A2430">oder übergibt er</text>
+<text x="93" y="115.3" font-size="3.7" text-anchor="middle" fill="#1A2430">an den Menschen?</text>
+<path d="M 93,121.5 L 93,127.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="95.5" y="126" font-size="3.7" fill="#007A99">nein</text>
+<rect x="46" y="127.5" width="94" height="13" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="93" y="132.78" font-size="3.7" text-anchor="middle" fill="#1A2430">Zug ausführen: greifen und ablegen</text>
+<text x="93" y="137.78" font-size="3.7" text-anchor="middle" fill="#1A2430">in neun Schritten</text>
+<path d="M 93,140.5 L 93,145.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<rect x="46" y="145.5" width="94" height="9" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="93" y="151.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Entscheidung, Prüfung und Ergebnis protokollieren</text>
+<path d="M 93,154.5 L 93,159.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<polygon points="46,168.5 93,159.5 140,168.5 93,177.5" fill="#FFFFFF" stroke="#007A99" stroke-width="0.25"/>
+<text x="93" y="167.3" font-size="3.7" text-anchor="middle" fill="#1A2430">Sind 20 Schritte</text>
+<text x="93" y="172.3" font-size="3.7" text-anchor="middle" fill="#1A2430">erreicht?</text>
+<path d="M 93,177.5 L 93,183.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="95.5" y="182" font-size="3.7" fill="#007A99">ja</text>
+<rect x="66" y="183.5" width="54" height="17" rx="5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="93" y="188.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Ende</text>
+<text x="93" y="193.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Arm in Ruhestellung,</text>
+<text x="93" y="198.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Protokoll abschließen</text>
+<rect x="149" y="65.5" width="47" height="28" rx="1.5" fill="#F2F6FA" stroke="#C25E0F" stroke-width="0.25"/>
+<text x="151.8" y="70.78" font-size="3.7" fill="#1A2430">Zug wird nicht gefahren.</text>
+<text x="151.8" y="75.78" font-size="3.7" fill="#1A2430">Nach drei Ablehnungen</text>
+<text x="151.8" y="80.78" font-size="3.7" fill="#1A2430">in Folge übernimmt der</text>
+<text x="151.8" y="85.78" font-size="3.7" fill="#1A2430">regelbasierte Planer;</text>
+<text x="151.8" y="90.78" font-size="3.7" fill="#1A2430">plant er schon: Abbruch.</text>
+<path d="M 140,79.5 L 149,79.5" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="144.5" y="78" font-size="3.7" text-anchor="middle" fill="#007A99">nein</text>
+<path d="M 162,93.5 L 162,150 L 140,150" fill="none" stroke="#C25E0F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC25E0F)"/>
+<text x="164.5" y="139.5" font-size="3.7" fill="#5C6E82">abgelehnt</text>
+<path d="M 191,93.5 L 191,192 L 120,192" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="189" y="99" font-size="3.7" text-anchor="end" fill="#5C6E82">Abbruch</text>
+<path d="M 140,109 L 191,109" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round"/>
+<circle cx="191" cy="109" r="0.7" fill="#007A99"/>
+<text x="143" y="107.5" font-size="3.7" fill="#007A99">ja</text>
+<path d="M 46,168.5 L 24,168.5 L 24,45 L 46,45" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="43.5" y="167" font-size="3.7" text-anchor="end" fill="#007A99">nein</text>
+<text x="26.5" y="113.5" font-size="3.7" fill="#5C6E82">nächster</text>
+<text x="26.5" y="118.5" font-size="3.7" fill="#5C6E82">Schritt mit</text>
+<text x="26.5" y="123.5" font-size="3.7" fill="#5C6E82">neuem Bild</text>
+<rect x="28" y="205" width="164" height="33.5" rx="1.5" fill="#F2F6FA" stroke="#C25E0F" stroke-width="0.25"/>
+<text x="32" y="210.7" font-size="4.2" font-weight="bold" fill="#1A2430">Außerdem gilt</text>
+<text x="32" y="215.7" font-size="3.7" fill="#1A2430">Fällt das LLM aus, plant der regelbasierte Planer nur diesen Zug.</text>
+<text x="32" y="220.7" font-size="3.7" fill="#1A2430">Strg+C oder ein Fehler im Lauf bricht ihn ab: Der Treiber sendet SPERREN,</text>
+<text x="32" y="225.7" font-size="3.7" fill="#1A2430">der Arm wird kraftlos (ANF-FW-12); es gibt keine Ruhestellung mehr.</text>
+<text x="32" y="230.7" font-size="3.7" fill="#5C6E82">Ablauf nach run_sorting_session in ai/llm_planner.py; die neun Schritte</text>
+<text x="32" y="235.7" font-size="3.7" fill="#5C6E82">stehen in execute_pick_and_place_fsm.</text>
+<!-- Schriftfeld -->
+<rect x="20" y="245" width="62" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="249" font-size="3.7" fill="#5C6E82">Titel</text>
+<text x="21.5" y="254" font-size="4.2" font-weight="bold" fill="#1A2430">RC-Servo-Roboterarm</text>
+<rect x="82" y="245" width="118" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="83.5" y="249" font-size="3.7" fill="#5C6E82">Planart</text>
+<text x="83.5" y="254" font-size="4.2" font-weight="bold" fill="#1A2430">Programmablaufplan Sortieren</text>
+<rect x="20" y="256" width="25" height="15.4" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="260" font-size="3.7" fill="#5C6E82">Blatt</text>
+<text x="21.5" y="265" font-size="4.2" font-weight="bold" fill="#1A2430">6 von 7</text>
+<rect x="45" y="256" width="34" height="15.4" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="46.5" y="260" font-size="3.7" fill="#5C6E82">Datum</text>
+<text x="46.5" y="265" font-size="4.2" font-weight="bold" fill="#1A2430">2026-12-14</text>
+<rect x="79" y="256" width="31" height="15.4" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="80.5" y="260" font-size="3.7" fill="#5C6E82">Stand</text>
+<text x="80.5" y="265" font-size="4.2" font-weight="bold" fill="#1A2430">Entwurf</text>
+<rect x="110" y="256" width="90" height="15.4" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="111.5" y="260" font-size="3.7" fill="#5C6E82">Ersteller</text>
+<text x="111.5" y="265" font-size="3.7" fill="#1A2430">unger-robotics</text>
+<text x="111.5" y="269.6" font-size="3.7" fill="#1A2430">KI: Claude Opus 5.5, Fable 5.2</text>
+<rect x="20" y="271.4" width="180" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="275.4" font-size="3.7" fill="#5C6E82">Normen</text>
+<text x="21.5" y="280.4" font-size="3.7" fill="#1A2430">Blatt angelehnt an DIN EN ISO 5457:2017-10 und DIN EN ISO 7200:2004-05 ·</text>
+<text x="21.5" y="285" font-size="3.7" fill="#1A2430">Software-Diagramm, keine Planart nach DIN EN 61082-1</text>
+<rect x="20" y="245" width="180" height="42" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+<rect x="20" y="10" width="180" height="277" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+</svg>

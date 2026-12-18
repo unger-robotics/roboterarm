@@ -1,0 +1,329 @@
+% =============================================================================
+% RC-Servo-Roboterarm – Literatur (Stand: 2026-12-14, Version 5)
+% Hinweis zur Urheberschaft: Erstellt mit KI-Unterstützung (Gemini), von Jan
+% Unger gepromptet. Vor Verwendung jede zitierte Quelle selbst öffnen, lesen
+% und gegen das Original-PDF prüfen!
+% Online geprüft am 2026-12-14 (Crossref, arXiv-API, Abruf der Links und
+% Titelseiten): alle Einträge existieren; Dagalakis, Powers, Zimmermann,
+% Szeliski und Verlag des Springer-Handbuchs danach berichtigt.
+% 2026-12-14: Powers auf die gelesene arXiv-Fassung 2020 umgestellt
+% (powers2020evaluation); JCGM und DGUV als Kurzform wie im Verzeichnis.
+%
+% Regeln gemäß Zitieren.docx & Quellen.docx:
+% - Keine ISBN-/ISSN-Angaben im Literaturverzeichnis.
+% - DOIs angegeben, sofern verfügbar; URLs ohne Tracking-Parameter.
+% - Keine vorab eingetragenen (fingierten) urldate-Werte: Erst nach eigenem
+%   Abruf die auskommentierte Zeile "% urldate = {YYYY-MM-DD}," aktivieren!
+% - Preprints (arXiv) sind konsistent als @misc mit Preprint-Hinweis typisiert.
+% - Gesetze/EU-Verordnungen (z. B. Art. 5 Abs. 1 DSGVO, ProdSVO) stehen im Text.
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 1. KOSTENLOSE 0-EUR-QUELLEN: ROBOTIK, KINEMATIK & MESSTECHNIK
+% -----------------------------------------------------------------------------
+
+@incollection{chaumette2016visual,
+  author    = {Chaumette, François and Hutchinson, Seth and Corke, Peter},
+  title     = {Visual Servoing},
+  booktitle = {Springer Handbook of Robotics},
+  editor    = {Siciliano, Bruno and Khatib, Oussama},
+  edition   = {2},
+  chapter   = {34},
+  pages     = {841--866},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-32552-1_34},
+  url       = {https://inria.hal.science/hal-01355384},
+  % urldate = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note      = {Autoren-PDF frei über HAL Inria (hal-01355384)}
+}
+
+@book{lynch2017modern,
+  author    = {Lynch, Kevin M. and Park, Frank C.},
+  title     = {Modern Robotics: Mechanics, Planning, and Control},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {2017},
+  url       = {https://hades.mech.northwestern.edu/images/7/7f/MR.pdf},
+  % urldate = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note      = {Offizielles Preprint-PDF (Stand: May 3, 2017; Titelseite beim Download prüfen)}
+}
+
+@techreport{jcgm2008gum,
+  author      = {JCGM},
+  title       = {Evaluation of measurement data -- Guide to the expression of uncertainty in measurement ({GUM} 1995 with minor corrections)},
+  institution = {Bureau International des Poids et Mesures (BIPM)},
+  number      = {JCGM 100:2008},
+  year        = {2008},
+  url         = {https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf}
+  % urldate   = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen (Komma in Vorzeile setzen!)
+}
+
+@incollection{dagalakis1998standards,
+  author    = {Dagalakis, Nicholas G.},
+  title     = {Industrial Robotics Standards},
+  booktitle = {Handbook of Industrial Robotics},
+  editor    = {Nof, Shimon Y.},
+  edition   = {2},
+  chapter   = {27},
+  publisher = {Wiley},
+  address   = {New York},
+  year      = {1998},
+  url       = {https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=820605},
+  % urldate = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  % pages   = {}, % TODO: Seiten im Buch nachsehen; NIST-Eintrag nennt keine
+  note      = {Jahr nach dem NIST-Publikationseintrag (geprüft 2026-12-14); Erscheinungsjahr des Buchs im Impressum prüfen. Freie Fassung über NIST}
+}
+
+@misc{ihk_din461,
+  author       = {{Industrie- und Handelskammer (IHK)}},
+  title        = {Anleitung zur graphischen Darstellung in Koordinatensystemen},
+  howpublished = {PDF-Leitfaden, angelehnt an {DIN 461}},
+  url          = {https://www.ihk.de/blueprint/servlet/resource/blob/3756624/1155ec73711414b1b5b5855761651145/elektroberufe-teil1-graphische-darstellung-data.pdf}
+  % urldate    = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen (Komma in Vorzeile setzen!)
+}
+
+% -----------------------------------------------------------------------------
+% 2. KOSTENLOSE 0-EUR-QUELLEN: COMPUTER VISION, EVALUATION & KI IM BETRIEB
+% -----------------------------------------------------------------------------
+
+@book{szeliski2022vision,
+  author    = {Szeliski, Richard},
+  title     = {Computer Vision: Algorithms and Applications},
+  edition   = {2},
+  series    = {Texts in Computer Science},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2022},
+  doi       = {10.1007/978-3-030-34372-9},
+  url       = {https://szeliski.org/Book/},
+  % urldate = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note      = {Offizieller elektronischer Final Draft (Datum beim Download prüfen)}
+}
+
+@misc{powers2020evaluation,
+  author        = {Powers, David M. W.},
+  title         = {Evaluation: from precision, recall and {F}-measure to {ROC}, informedness, markedness and correlation},
+  year          = {2020},
+  eprint        = {2010.16061},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.LG},
+  doi           = {10.48550/arXiv.2010.16061},
+  url           = {https://arxiv.org/abs/2010.16061},
+  % urldate     = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note          = {arXiv v1 vom 11.10.2020, laut Autor Fassung ohne die Satzfehler des Verlags; zuerst erschienen in International Journal of Machine Learning Technology 2(1), 2011, S. 37--63, Zeitschrift eingestellt (geprüft 2026-12-14)}
+}
+
+@misc{yang2023som,
+  author        = {Yang, Jianwei and Zhang, Hao and Li, Feng and Zou, Xueyan and Li, Chunyuan and Gao, Jianfeng},
+  title         = {Set-of-Mark Prompting Unleashes Extraordinary Visual Grounding in {GPT-4V}},
+  year          = {2023},
+  eprint        = {2310.11441},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CV},
+  doi           = {10.48550/arXiv.2310.11441},
+  url           = {https://arxiv.org/abs/2310.11441},
+  % urldate     = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note          = {arXiv-Preprint (nicht peer-reviewt)}
+}
+
+@misc{liu2024moka,
+  author        = {Liu, Fangchen and Fang, Kuan and Abbeel, Pieter and Levine, Sergey},
+  title         = {{MOKA}: Open-World Robotic Manipulation through Mark-Based Visual Prompting},
+  year          = {2024},
+  eprint        = {2403.03174},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.RO},
+  doi           = {10.48550/arXiv.2403.03174},
+  url           = {https://arxiv.org/abs/2403.03174},
+  % urldate     = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note          = {arXiv-Preprint (ab v2/v3 Titel "Open-World"; genaue Version beim Download prüfen; auch Konferenzbeitrag RSS 2024)}
+}
+
+@misc{firoozi2023foundation,
+  author        = {Firoozi, Roya and Tucker, Johnathan and Tian, Stephen and Majumdar, Anirudha and Sun, Jiankai and Liu, Weiyu and Zhu, Yuke and Song, Shuran and Kapoor, Ashish and Hausman, Karol and Ichter, Brian and Driess, Danny and Wu, Jiajun and Lu, Cewu and Schwager, Mac},
+  title         = {Foundation Models in Robotics: Applications, Challenges, and the Future},
+  year          = {2023},
+  eprint        = {2312.07843},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.RO},
+  doi           = {10.48550/arXiv.2312.07843},
+  url           = {https://arxiv.org/abs/2312.07843},
+  % urldate     = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note          = {Zitiert nach arXiv-Preprint (Dez. 2023); begutachtete Fassung: IJRR 2025, Vol. 44, No. 5, S. 701--739, DOI 10.1177/02783649241281508}
+}
+
+% -----------------------------------------------------------------------------
+% 3. KOSTENLOSE 0-EUR-QUELLEN: SICHERHEIT, RISIKOANALYSE & INDUSTRIE-BENCHMARK
+% -----------------------------------------------------------------------------
+
+@manual{leveson2018stpa,
+  author       = {Leveson, Nancy G. and Thomas, John P.},
+  title        = {{STPA} Handbook},
+  organization = {MIT Partnership for Systems Approaches to Safety and Security},
+  address      = {Cambridge, MA},
+  month        = mar,
+  year         = {2018},
+  url          = {https://psas.scripts.mit.edu/home/get_file.php?name=STPA_handbook.pdf}
+  % urldate    = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen (Komma in Vorzeile setzen!)
+}
+
+@techreport{dguv2015_209_074,
+  author      = {DGUV},
+  title       = {{DGUV} Information 209-074: Industrieroboter},
+  institution = {Deutsche Gesetzliche Unfallversicherung e.V. (DGUV)},
+  address     = {Berlin},
+  number      = {DGUV Information 209-074},
+  year        = {2015},
+  url         = {https://www.bghm.de/fileadmin/user_upload/Arbeitsschuetzer/Gesetze_Vorschriften/Informationen/209-074.pdf}
+  % urldate   = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen (Komma in Vorzeile setzen!)
+}
+
+@techreport{dguv2017_fbhm080,
+  author      = {{DGUV Fachbereich Holz und Metall}},
+  title       = {{DGUV}-Information {FB HM-080}: Kollaborierende Robotersysteme -- Planung von Anlagen mit der Funktion "Leistungs- und Kraftbegrenzung"},
+  institution = {Deutsche Gesetzliche Unfallversicherung e.V. (DGUV)},
+  number      = {FB HM-080},
+  month       = aug,
+  year        = {2017},
+  url         = {https://www.dguv.de/medien/fb-holzundmetall/publikationen-dokumente/infoblaetter/infobl_deutsch/080_roboter.pdf}
+  % urldate   = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen (Komma in Vorzeile setzen!)
+}
+
+@article{zimmermann2023sicherheit,
+  author  = {Zimmermann, Jan},
+  title   = {Sicherheit von {Kollaborierenden} Robotern richtig bewerten -- Zum Stand der Forschung},
+  journal = {sicher ist sicher},
+  volume  = {74},
+  number  = {3},
+  pages   = {122--127},
+  month   = mar,
+  year    = {2023},
+  url     = {https://www.dguv.de/medien/ifa/de/akt/pdf/sis_2023_zimmermann.pdf},
+  % urldate = {YYYY-MM-DD}, % TODO: nach eigenem Abruf eintragen
+  note    = {Sonderdruck IFA/DGUV; Jahrgang und Seiten aus dem PDF (geprüft 2026-12-14)}
+}
+
+% -----------------------------------------------------------------------------
+% 4. TECHNISCHE HERSTELLERDOKUMENTATION (BEREITS GELESEN: 02.12.2026)
+% Hinweis: Allgemeine Produkt-Webseiten und Programme stattdessen in Fußnoten!
+% -----------------------------------------------------------------------------
+
+@manual{nxp2009pca9685,
+  author       = {{NXP Semiconductors}},
+  title        = {{PCA9685}: 16-channel, 12-bit {PWM} {Fm+} {I2C}-bus {LED} controller},
+  organization = {NXP Semiconductors},
+  edition      = {Rev. 02},
+  month        = jul,
+  year         = {2009},
+  note         = {Product data sheet PCA9685\_2, 16.07.2009}
+}
+
+@manual{waveshare2018hat,
+  author       = {{Waveshare}},
+  title        = {Servo Driver {HAT} -- User Manual},
+  organization = {Waveshare Electronics},
+  month        = sep,
+  year         = {2018},
+  note         = {Herstellerhandbuch, 13 Seiten; Datum aus den PDF-Metadaten (04.09.2018)}
+}
+
+@manual{waveshare2019arm,
+  author       = {{Waveshare}},
+  title        = {Robot Arm Assembly},
+  organization = {Waveshare Electronics},
+  month        = apr,
+  year         = {2019},
+  note         = {Aufbauanleitung zum Arm-Bausatz Waveshare 17257, einseitiges Bild-PDF; Datum aus den PDF-Metadaten (17.04.2019)}
+}
+
+@manual{waveshare2022schematic,
+  author       = {{Waveshare}},
+  title        = {Servo Driver {HAT} Schematic},
+  organization = {Waveshare Electronics},
+  month        = jul,
+  year         = {2022},
+  note         = {Herstellerschaltplan; Datum aus den PDF-Metadaten (18.07.2022)}
+}
+
+% -----------------------------------------------------------------------------
+% 5. OPTIONALE KAUF-FACHBÜCHER & KAPITEL (NUR ZITIEREN, FALLS GELESEN!)
+% -----------------------------------------------------------------------------
+
+@book{siciliano2016handbook,
+  editor    = {Siciliano, Bruno and Khatib, Oussama},
+  title     = {Springer Handbook of Robotics},
+  edition   = {2},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-32552-1}
+}
+
+@incollection{scheinman2016mechanism,
+  author    = {Scheinman, Victor and McCarthy, J. Michael and Song, Jae-Bok},
+  title     = {Mechanism and Actuation},
+  booktitle = {Springer Handbook of Robotics},
+  editor    = {Siciliano, Bruno and Khatib, Oussama},
+  edition   = {2},
+  chapter   = {4},
+  pages     = {67--90},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-32552-1_4}
+}
+
+@incollection{haegele2016industrial,
+  author    = {Hägele, Martin and Nilsson, Klas and Pires, J. Norberto and Bischoff, Rainer},
+  title     = {Industrial Robotics},
+  booktitle = {Springer Handbook of Robotics},
+  editor    = {Siciliano, Bruno and Khatib, Oussama},
+  edition   = {2},
+  chapter   = {54},
+  pages     = {1385--1422},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-32552-1_54}
+}
+
+@incollection{hollerbach2016identification,
+  author    = {Hollerbach, John and Khalil, Wisama and Gautier, Maxime},
+  title     = {Model Identification},
+  booktitle = {Springer Handbook of Robotics},
+  editor    = {Siciliano, Bruno and Khatib, Oussama},
+  edition   = {2},
+  chapter   = {6},
+  pages     = {113--138},
+  publisher = {Springer International Publishing},
+  address   = {Cham},
+  year      = {2016},
+  doi       = {10.1007/978-3-319-32552-1_6}
+}
+
+@book{corke2023robotics,
+  author    = {Corke, Peter},
+  title     = {Robotics, Vision and Control: Fundamental Algorithms in Python},
+  edition   = {3},
+  series    = {Springer Tracts in Advanced Robotics},
+  volume    = {146},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2023},
+  doi       = {10.1007/978-3-031-06469-2}
+}
+
+% -----------------------------------------------------------------------------
+% LEHRMATERIAL DER VORLESUNG (lokal gelesen)
+% -----------------------------------------------------------------------------
+
+@misc{loviscach2025einfuehrung,
+  author       = {Loviscach, Jörn},
+  title        = {Einführung in cyber-physische Systeme},
+  howpublished = {Lehrtext zur Vorlesung Cyber-physische Systeme, Wintersemester 2025/26},
+  year         = {2025},
+  url          = {https://j3l7h.de/lectures/2526ws/},
+  note         = {Version 2025-10-13. Laut Kopfzeile ein Ergebnis von Claude Sonnet 4.5 aus der Stichwortsammlung des Autors, mit Pandoc nach .docx gewandelt. Lokale Kopie Cyber-physische\_Systeme/Material/Einfuehrung.docx; gelesen 2026-12-14, Abschnitt „Grundlagen und begriffliche Einordnung“ (Abgrenzung zur Mechatronik)}
+}

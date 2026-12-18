@@ -1,0 +1,274 @@
+{
+  "run_id": "20261212_150121",
+  "started_at": "2026-12-12T15:01:21",
+  "metadata": {
+    "instruction": "Sortiere rote Kegel nach links.",
+    "arm_name": "Waveshare_17257_4DOF",
+    "has_feedback": false,
+    "backend": "rule_based_fallback",
+    "dry_run": true
+  },
+  "steps": [
+    {
+      "step": 1,
+      "timestamp": "2026-12-12T15:01:21",
+      "world_model": {
+        "timestamp": "2026-12-12T15:01:21",
+        "count": 2,
+        "pegs": [
+          {
+            "mark_id": 1,
+            "color": "Rot",
+            "world_x_mm": 62.0,
+            "world_y_mm": 109.0,
+            "pixel_x": 220.0,
+            "pixel_y": 260.0,
+            "confidence": 5.0,
+            "occluded": false
+          },
+          {
+            "mark_id": 2,
+            "color": "Blau",
+            "world_x_mm": -68.2,
+            "world_y_mm": 109.0,
+            "pixel_x": 310.0,
+            "pixel_y": 220.0,
+            "confidence": 5.0,
+            "occluded": false
+          }
+        ]
+      },
+      "som_image_path": "data/llm_logs/som_20261212_150121_step01.png",
+      "api_error": null,
+      "degraded_to_fallback": false,
+      "tool_call": {
+        "name": "pick_and_place",
+        "arguments": {
+          "mark_id": 1,
+          "target_zone": "links",
+          "speed": 0.5,
+          "reason": "Deterministischer Fallback: Kegel #1 (Rot) liegt am weitesten vorne (y=109.0 mm) und gehört in Zone 'links'."
+        },
+        "raw_text": "",
+        "backend_name": "rule_based_fallback",
+        "latency_ms": 0.007584007107652724
+      },
+      "safety_check": {
+        "approved": true,
+        "verdict": "APPROVED",
+        "hazop_rules_triggered": [],
+        "reasons": [],
+        "sanitized_call": {
+          "name": "pick_and_place",
+          "arguments": {
+            "mark_id": 1,
+            "target_zone": "links",
+            "speed": 0.5,
+            "reason": "Deterministischer Fallback: Kegel #1 (Rot) liegt am weitesten vorne (y=109.0 mm) und gehört in Zone 'links'."
+          },
+          "raw_text": "",
+          "backend_name": "rule_based_fallback",
+          "latency_ms": 0.007584007107652724
+        },
+        "resolved_pick_xy_mm": [
+          62.0,
+          109.0
+        ],
+        "resolved_place_xy_mm": [
+          -91.4,
+          95.5
+        ]
+      },
+      "execution": {
+        "status": "OK",
+        "fsm_trace": [
+          "DRY_RUN:OPEN_GRIPPER",
+          "DRY_RUN:TRANSIT_ABOVE_PICK",
+          "DRY_RUN:DESCEND_PICK",
+          "DRY_RUN:CLOSE_GRIPPER",
+          "DRY_RUN:LIFT_SAFE",
+          "DRY_RUN:TRANSIT_ABOVE_PLACE",
+          "DRY_RUN:DESCEND_PLACE",
+          "DRY_RUN:RELEASE_GRIPPER",
+          "DRY_RUN:RETRACT_SAFE"
+        ],
+        "pick_xy_mm": [
+          62.0,
+          109.0
+        ],
+        "place_xy_mm": [
+          -91.4,
+          95.5
+        ],
+        "duration_ms": 0.01
+      },
+      "arm_state_before": null,
+      "arm_state_after": null
+    },
+    {
+      "step": 2,
+      "timestamp": "2026-12-12T15:01:21",
+      "world_model": {
+        "timestamp": "2026-12-12T15:01:21",
+        "count": 2,
+        "pegs": [
+          {
+            "mark_id": 1,
+            "color": "Rot",
+            "world_x_mm": -91.4,
+            "world_y_mm": 95.5,
+            "pixel_x": 220.0,
+            "pixel_y": 260.0,
+            "confidence": 5.0,
+            "occluded": false
+          },
+          {
+            "mark_id": 2,
+            "color": "Blau",
+            "world_x_mm": -68.2,
+            "world_y_mm": 109.0,
+            "pixel_x": 310.0,
+            "pixel_y": 220.0,
+            "confidence": 5.0,
+            "occluded": false
+          }
+        ]
+      },
+      "som_image_path": "data/llm_logs/som_20261212_150121_step02.png",
+      "api_error": null,
+      "degraded_to_fallback": false,
+      "tool_call": {
+        "name": "pick_and_place",
+        "arguments": {
+          "mark_id": 2,
+          "target_zone": "rechts",
+          "speed": 0.5,
+          "reason": "Deterministischer Fallback: Kegel #2 (Blau) liegt am weitesten vorne (y=109.0 mm) und gehört in Zone 'rechts'."
+        },
+        "raw_text": "",
+        "backend_name": "rule_based_fallback",
+        "latency_ms": 0.003249995643272996
+      },
+      "safety_check": {
+        "approved": true,
+        "verdict": "APPROVED",
+        "hazop_rules_triggered": [],
+        "reasons": [],
+        "sanitized_call": {
+          "name": "pick_and_place",
+          "arguments": {
+            "mark_id": 2,
+            "target_zone": "rechts",
+            "speed": 0.5,
+            "reason": "Deterministischer Fallback: Kegel #2 (Blau) liegt am weitesten vorne (y=109.0 mm) und gehört in Zone 'rechts'."
+          },
+          "raw_text": "",
+          "backend_name": "rule_based_fallback",
+          "latency_ms": 0.003249995643272996
+        },
+        "resolved_pick_xy_mm": [
+          -68.2,
+          109.0
+        ],
+        "resolved_place_xy_mm": [
+          85.2,
+          95.5
+        ]
+      },
+      "execution": {
+        "status": "OK",
+        "fsm_trace": [
+          "DRY_RUN:OPEN_GRIPPER",
+          "DRY_RUN:TRANSIT_ABOVE_PICK",
+          "DRY_RUN:DESCEND_PICK",
+          "DRY_RUN:CLOSE_GRIPPER",
+          "DRY_RUN:LIFT_SAFE",
+          "DRY_RUN:TRANSIT_ABOVE_PLACE",
+          "DRY_RUN:DESCEND_PLACE",
+          "DRY_RUN:RELEASE_GRIPPER",
+          "DRY_RUN:RETRACT_SAFE"
+        ],
+        "pick_xy_mm": [
+          -68.2,
+          109.0
+        ],
+        "place_xy_mm": [
+          85.2,
+          95.5
+        ],
+        "duration_ms": 0.0
+      },
+      "arm_state_before": null,
+      "arm_state_after": null
+    },
+    {
+      "step": 3,
+      "timestamp": "2026-12-12T15:01:21",
+      "world_model": {
+        "timestamp": "2026-12-12T15:01:21",
+        "count": 2,
+        "pegs": [
+          {
+            "mark_id": 1,
+            "color": "Rot",
+            "world_x_mm": -91.4,
+            "world_y_mm": 95.5,
+            "pixel_x": 220.0,
+            "pixel_y": 260.0,
+            "confidence": 5.0,
+            "occluded": false
+          },
+          {
+            "mark_id": 2,
+            "color": "Blau",
+            "world_x_mm": 85.2,
+            "world_y_mm": 95.5,
+            "pixel_x": 310.0,
+            "pixel_y": 220.0,
+            "confidence": 5.0,
+            "occluded": false
+          }
+        ]
+      },
+      "som_image_path": "data/llm_logs/som_20261212_150121_step03.png",
+      "api_error": null,
+      "degraded_to_fallback": false,
+      "tool_call": {
+        "name": "finish_task",
+        "arguments": {
+          "summary": "Alle sichtbaren Kegel befinden sich in ihren Zielzonen."
+        },
+        "raw_text": "",
+        "backend_name": "rule_based_fallback",
+        "latency_ms": 0.006416987162083387
+      },
+      "safety_check": {
+        "approved": true,
+        "verdict": "APPROVED",
+        "hazop_rules_triggered": [],
+        "reasons": [],
+        "sanitized_call": {
+          "name": "finish_task",
+          "arguments": {
+            "summary": "Alle sichtbaren Kegel befinden sich in ihren Zielzonen."
+          },
+          "raw_text": "",
+          "backend_name": "rule_based_fallback",
+          "latency_ms": 0.006416987162083387
+        },
+        "resolved_pick_xy_mm": null,
+        "resolved_place_xy_mm": null
+      },
+      "execution": {
+        "status": "FINISHED",
+        "fsm_trace": [],
+        "duration_ms": 0.0
+      },
+      "arm_state_before": null,
+      "arm_state_after": null
+    }
+  ],
+  "finished_at": "2026-12-12T15:01:21",
+  "status": "COMPLETED",
+  "summary": "Alle sichtbaren Kegel befinden sich in ihren Zielzonen."
+}

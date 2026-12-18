@@ -1,0 +1,5 @@
+nr;zeit;bilder;x_marker_mm;y_marker_mm;h_marker_mm;x_spitze_mm;y_spitze_mm;r_spitze_mm;feldwinkel_grad;streuung_mm;kippung_grad;drift_mm;foto
+1;17:05:20;41;36.2;94.9;61.4;46.0;126.4;164.5;72.6;0.04;16.8;0.02;data/hand_messung_20261212_170518/halt_01.jpg
+2;17:05:49;42;-3.7;132.4;50.0;-3.8;165.4;196.0;90.2;0.18;9.1;0.04;data/hand_messung_20261212_170518/halt_02.jpg
+3;17:06:06;45;156.5;-29.9;55.4;189.5;-29.7;192.6;0.3;0.22;6.7;0.05;data/hand_messung_20261212_170518/halt_03.jpg
+4;17:06:18;42;-2.4;78.5;55.6;-2.2;111.5;142.1;89.6;0.03;16.3;0.06;data/hand_messung_20261212_170518/halt_04.jpg

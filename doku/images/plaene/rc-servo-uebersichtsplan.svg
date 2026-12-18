@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', Palatino, 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" role="img" aria-label="RC-Servo-Roboterarm: Übersichtsschaltplan">
+<title>RC-Servo-Roboterarm: Übersichtsschaltplan</title>
+<defs>
+<marker id="a1F5FBF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1F5FBF"/></marker>
+<marker id="s1F5FBF" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#1F5FBF"/></marker>
+<marker id="a5C6E82" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#5C6E82"/></marker>
+<marker id="s5C6E82" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#5C6E82"/></marker>
+<marker id="aC1121F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C1121F"/></marker>
+<marker id="sC1121F" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#C1121F"/></marker>
+<marker id="aD17A00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#D17A00"/></marker>
+<marker id="sD17A00" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#D17A00"/></marker>
+</defs>
+<rect x="0" y="0" width="297" height="210" fill="#FFFFFF"/>
+<!-- Zeichnung; Maße in mm, kleinste Schrift 3,7 mm (Versalhöhe 2,5 mm) -->
+<rect x="28" y="18" width="55" height="21" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="24.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-G1 Labornetzteil</text>
+<text x="55.5" y="29.95" font-size="3.7" text-anchor="middle" fill="#1A2430">PeakTech 6225 A</text>
+<text x="55.5" y="34.95" font-size="3.7" text-anchor="middle" fill="#1A2430">12,0 V, Grenze 1,4 A</text>
+<rect x="104" y="20.5" width="44" height="16" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="126" y="27.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-X1 XT60-Stecker</text>
+<text x="126" y="32.45" font-size="3.7" text-anchor="middle" fill="#1A2430">in der Zuleitung</text>
+<path d="M 83,28.5 L 104,28.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="93.5" y="26" font-size="3.7" text-anchor="middle" fill="#C1121F">12,0 V</text>
+<rect x="166" y="12" width="58" height="98" rx="1.5" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.5"/>
+<text x="195" y="18.5" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-K2 Servo Driver HAT</text>
+<path d="M 148,28.5 L 170,28.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="157" y="26" font-size="3.7" text-anchor="middle" fill="#C1121F">VIN</text>
+<rect x="170" y="21.5" width="50" height="14" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="195" y="27.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">5-V-Regler</text>
+<text x="195" y="32.45" font-size="3.7" text-anchor="middle" fill="#1A2430">MP1584, höchstens 3 A</text>
+<path d="M 195,35.5 L 195,44" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="198.5" y="41" font-size="3.7" fill="#C1121F">5 V</text>
+<rect x="170" y="44" width="50" height="13" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="195" y="49.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">3,3-V-Regler</text>
+<text x="195" y="54.45" font-size="3.7" text-anchor="middle" fill="#1A2430">RT9193-33</text>
+<path d="M 195,57 L 195,65.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="198.5" y="62.5" font-size="3.7" fill="#C1121F">3,3 V</text>
+<rect x="170" y="65.5" width="50" height="40" rx="1.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="195" y="81.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">PCA9685</text>
+<text x="195" y="86.95" font-size="3.7" text-anchor="middle" fill="#1A2430">16 Kanäle PWM</text>
+<text x="195" y="91.95" font-size="3.7" text-anchor="middle" fill="#1A2430">12 Bit, Adresse 0x40</text>
+<rect x="240" y="12" width="42" height="98" rx="1.5" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.5"/>
+<text x="261" y="18.5" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Arm</text>
+<text x="261" y="23.5" font-size="3.7" text-anchor="middle" fill="#5C6E82">Waveshare 17257</text>
+<rect x="243" y="26.5" width="36" height="16" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="261" y="33.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-M1 MG996R</text>
+<text x="261" y="38.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Drehachse</text>
+<rect x="243" y="45" width="36" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="261" y="51.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-M2 MG996R</text>
+<text x="261" y="56.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Armgelenk</text>
+<text x="261" y="61.45" font-size="3.7" text-anchor="middle" fill="#1A2430">links</text>
+<rect x="243" y="67.5" width="36" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="261" y="73.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-M3 MG90S</text>
+<text x="261" y="78.95" font-size="3.7" text-anchor="middle" fill="#1A2430">Armgelenk</text>
+<text x="261" y="83.95" font-size="3.7" text-anchor="middle" fill="#1A2430">rechts</text>
+<rect x="243" y="90" width="36" height="16" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="261" y="96.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-M4 MG90S</text>
+<text x="261" y="101.95" font-size="3.7" text-anchor="middle" fill="#1A2430">Greifer</text>
+<path d="M 220,28.5 L 240,28.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="230" y="26" font-size="3.7" text-anchor="middle" fill="#C1121F">5 V</text>
+<path d="M 220,85.5 L 240,85.5" fill="none" stroke="#D17A00" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aD17A00)"/>
+<text x="230" y="83" font-size="3.7" text-anchor="middle" fill="#D17A00">PWM</text>
+<text x="230" y="91" font-size="3.7" text-anchor="middle" fill="#D17A00">4 Kanäle</text>
+<rect x="102" y="72.5" width="48" height="26" rx="1.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="126" y="81.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-K1 XIAO</text>
+<text x="126" y="86.95" font-size="3.7" text-anchor="middle" fill="#1A2430">ESP32-S3 Plus</text>
+<text x="126" y="91.95" font-size="3.7" text-anchor="middle" fill="#1A2430">Firmware</text>
+<path d="M 150,85.5 L 170,85.5" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)" marker-start="url(#s1F5FBF)"/>
+<text x="160" y="83" font-size="3.7" text-anchor="middle" fill="#1F5FBF">I2C</text>
+<rect x="28" y="48" width="55" height="77" rx="1.5" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.5"/>
+<text x="55.5" y="55" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-K3 Mac mit Python</text>
+<rect x="32" y="59" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="64.48" font-size="3.7" text-anchor="middle" fill="#1A2430">Kamera</text>
+<rect x="32" y="69.8" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="75.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Erkennung</text>
+<rect x="32" y="80.6" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="86.08" font-size="3.7" text-anchor="middle" fill="#1A2430">Umrechnung</text>
+<rect x="32" y="91.4" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="96.88" font-size="3.7" text-anchor="middle" fill="#1A2430">Bewegung</text>
+<rect x="32" y="102.2" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="107.68" font-size="3.7" text-anchor="middle" fill="#1A2430">Ablauf</text>
+<rect x="32" y="113" width="47" height="8.4" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="118.48" font-size="3.7" text-anchor="middle" fill="#1A2430">Schnittstelle</text>
+<path d="M 83,85.5 L 102,85.5" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)" marker-start="url(#s1F5FBF)"/>
+<text x="92.5" y="83" font-size="3.7" text-anchor="middle" fill="#1F5FBF">USB</text>
+<text x="92.5" y="91" font-size="3.7" text-anchor="middle" fill="#1F5FBF">Befehl,</text>
+<text x="92.5" y="96" font-size="3.7" text-anchor="middle" fill="#1F5FBF">Quittung</text>
+<rect x="28" y="137" width="55" height="22" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="55.5" y="144.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-B1 Logitech C270</text>
+<text x="55.5" y="149.45" font-size="3.7" text-anchor="middle" fill="#1A2430">1280 × 720 Pixel</text>
+<text x="55.5" y="154.45" font-size="3.7" text-anchor="middle" fill="#1A2430">senkrecht von oben</text>
+<path d="M 55.5,137 L 55.5,125" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="58.5" y="132.5" font-size="3.7" fill="#1F5FBF">USB: Bild</text>
+<rect x="166" y="122" width="116" height="39" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="224" y="128.5" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Arbeitsfläche auf der Grundplatte</text>
+<rect x="169" y="132" width="35" height="26" rx="1.5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="186.5" y="143.78" font-size="3.7" text-anchor="middle" fill="#1A2430">Suchfeld</text>
+<text x="186.5" y="148.78" font-size="3.7" text-anchor="middle" fill="#1A2430">mit Kegeln</text>
+<rect x="206.5" y="132" width="35" height="26" rx="1.5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="224" y="143.78" font-size="3.7" text-anchor="middle" fill="#1A2430">vier</text>
+<text x="224" y="148.78" font-size="3.7" text-anchor="middle" fill="#1A2430">Passmarken</text>
+<rect x="244" y="132" width="35" height="26" rx="1.5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="261.5" y="141.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Ablagezonen</text>
+<text x="261.5" y="146.28" font-size="3.7" text-anchor="middle" fill="#1A2430">links, rechts;</text>
+<text x="261.5" y="151.28" font-size="3.7" text-anchor="middle" fill="#1A2430">Mitte ohne Farbe</text>
+<path d="M 83,148 L 166,148" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="124.5" y="145.5" font-size="3.7" text-anchor="middle" fill="#5C6E82">Kamera sieht die Fläche</text>
+<path d="M 261,110 L 261,122" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="258" y="117.5" font-size="3.7" text-anchor="end" fill="#5C6E82">greift und legt ab</text>
+<path d="M 28,167 L 42,167" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="44.5" y="168.3" font-size="3.7" fill="#5C6E82">Versorgung</text>
+<path d="M 73.95,167 L 87.95,167" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="90.45" y="168.3" font-size="3.7" fill="#5C6E82">Daten</text>
+<path d="M 110.3,167 L 124.3,167" fill="none" stroke="#D17A00" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aD17A00)"/>
+<text x="126.8" y="168.3" font-size="3.7" fill="#5C6E82">Servo-PWM</text>
+<path d="M 156.75,167 L 170.75,167" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="173.25" y="168.3" font-size="3.7" fill="#5C6E82">Optik und Mechanik</text>
+<!-- Schriftfeld -->
+<rect x="20" y="173.4" width="70" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="177.4" font-size="3.7" fill="#5C6E82">Titel</text>
+<text x="21.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">RC-Servo-Roboterarm</text>
+<rect x="90" y="173.4" width="104" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="91.5" y="177.4" font-size="3.7" fill="#5C6E82">Planart</text>
+<text x="91.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Übersichtsschaltplan</text>
+<rect x="194" y="173.4" width="27" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="195.5" y="177.4" font-size="3.7" fill="#5C6E82">Blatt</text>
+<text x="195.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">1 von 7</text>
+<rect x="221" y="173.4" width="34" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="222.5" y="177.4" font-size="3.7" fill="#5C6E82">Datum</text>
+<text x="222.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">2026-12-14</text>
+<rect x="255" y="173.4" width="32" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="256.5" y="177.4" font-size="3.7" fill="#5C6E82">Stand</text>
+<text x="256.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Entwurf</text>
+<rect x="20" y="184.4" width="75" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="188.4" font-size="3.7" fill="#5C6E82">Ersteller</text>
+<text x="21.5" y="193.4" font-size="3.7" fill="#1A2430">unger-robotics</text>
+<text x="21.5" y="198" font-size="3.7" fill="#1A2430">KI: Claude Opus 5.5, Fable 5.2</text>
+<rect x="95" y="184.4" width="192" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="96.5" y="188.4" font-size="3.7" fill="#5C6E82">Normen</text>
+<text x="96.5" y="193.4" font-size="3.7" fill="#1A2430">Angelehnt an DIN EN 61082-1:2015-10 · DIN EN IEC 81346-2:2020-10 · DIN EN IEC 60757:2023-10 ·</text>
+<text x="96.5" y="198" font-size="3.7" fill="#1A2430">DIN EN ISO 5457:2017-10 · DIN EN ISO 7200:2004-05</text>
+<rect x="20" y="173.4" width="267" height="26.6" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+<rect x="20" y="10" width="267" height="190" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+</svg>

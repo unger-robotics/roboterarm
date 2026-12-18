@@ -1,0 +1,40 @@
+{
+  "_hinweis": "Benannte Stellen nach B1, Greifpunkt im Feld des Kalibrierblatts in mm, z über dem Blatt. Gelesen von experiments/umsetzen.py. Unter 'frueher' die Stellen bis 2026-12-12 (MG90S an Achse 1, alte Drehachse); sie liegen seit dem Servotausch innerhalb des Rings und sind nicht mehr erreichbar.",
+  "greifhoehe_mm": 16.0,
+  "_greifhoehe_herkunft": "[gemessen 2026-12-13] Backen 16 mm über dem Tisch greifen den Halmakegel am besten; vorher 15 mm [R20]",
+  "stellen": {
+    "G1": {
+      "x_mm": 0.0,
+      "y_mm": 144.5,
+      "herkunft": "[gewählt 2026-12-13] auf der y-Achse des Blatts, R = 170 mm um die Drehachse (-2,6 | -25,5), Mitte des Rings; Umsetztest AK-01 10 von 10 am 2026-12-13 (doku/21)"
+    },
+    "A1": {
+      "x_mm": -87.6,
+      "y_mm": 121.7,
+      "herkunft": "[gewählt 2026-12-13] 120° um die Drehachse, R = 170 mm; 30° neben G1 wie früher A1 (32,55°)"
+    },
+    "W0": {
+      "x_mm": 167.4,
+      "y_mm": -25.5,
+      "herkunft": "[gewählt 2026-12-13] Feldwinkel 0° (3 Uhr) um die Drehachse (-2,6 | -25,5), R = 170 mm; Prüfstelle für h0/r0 abseits von G1; [gemessen 2026-12-13, von Hand] Backen 18 mm, Marker 10 55 mm, seitlich passt (doku/21)"
+    },
+    "W175": {
+      "x_mm": -172.0,
+      "y_mm": -10.7,
+      "herkunft": "[gewählt 2026-12-13] Feldwinkel 175° um die Drehachse, R = 170 mm; 180° laut Tabelle nicht erreichbar (Achse 0 bei 2500 µs ≈ 175,5°); [gemessen 2026-12-13, von Hand] Backen 17 mm, Marker 10 53 mm, Greifermitte bei y ≈ -20 mm (Winkel an der Grundlinie y = 0), also etwa 178° statt 175° (doku/21)"
+    }
+  },
+  "frueher": {
+    "G1": {
+      "x_mm": 0.0,
+      "y_mm": 120.0,
+      "herkunft": "[gemessen 2026-12-10] Kegel von Hand auf Feld (0|120) gestellt"
+    },
+    "A1": {
+      "x_mm": -81.5,
+      "y_mm": 98.0,
+      "herkunft": "[gerechnet, Kamera 2026-12-11_155712] G1 um 32,55° um die Drehachse gedreht, so weit wie Marker 10 zwischen G1 und A1"
+    },
+    "_greifhoehe_mm": 15.0
+  }
+}

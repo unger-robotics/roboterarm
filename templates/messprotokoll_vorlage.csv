@@ -1,0 +1,1 @@
+run_id,datum,stufe,arm_name,messreihe,licht_szenario,soll_x_mm,soll_y_mm,soll_z_mm,ist_x_mm,ist_y_mm,ist_z_mm,fehler_mm,streuung_sd_mm,kraft_n,auslenkung_dz_mm,zykluszeit_ms,motorlast_pct,temp_c,erfolg_bool,fehlerkategorie,ausloeser,ursache,bemerkung

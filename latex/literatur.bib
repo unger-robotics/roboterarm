@@ -1,0 +1,797 @@
+% =====================================================================
+% literatur.bib – Literaturangaben der Fachbuch-Bibliothek (biblatex/biber)
+%
+% Genau ein Eintrag je Buch mit Kapitelliste kap/KURZ.kap, in der
+% Reihenfolge von INDEX.md. Schlüssel ist der Kurzname KURZ wie in
+% original/KURZ.pdf, text/KURZ/ und „buch:“ im YAML-Kopf der Notizen;
+% das Zitat „mitschke, Kap. 03, S. 45“ lautet in LaTeX
+% \cite[Kap.~3, S.~45]{mitschke}.
+% ids nennt den Schlüssel aus dem früheren Vault (nachname_stichwort_jahr),
+% damit ältere Texte weiter übersetzen – nur unter biber. pandoc löst
+% solche Aliase nur auf, wenn der Eintrag auch unter dem Kurznamen zitiert
+% ist; in Notizen daher immer den Kurznamen verwenden. Neue Einträge
+% bekommen kein ids.
+%
+% Regeln:
+%   * Angaben nur aus Titelblatt und Impressum von original/KURZ.pdf –
+%     nicht aus dem Netz, nicht aus den PDF-Metadaten. Versalien des
+%     Satzes in normaler Schreibung.
+%   * Fehlende Angaben werden nicht plausibel aufgefüllt: Das Feld entfällt
+%     und steht über dem Eintrag als „% nicht_gefunden: feld – Grund“.
+%     Aus dem übrigen Exemplar Erschlossenes: „% erschlossen: feld – Quelle“.
+%   * Personalisierte Wasserzeichen, Bestell- und Druckbogenkennungen nie
+%     übernehmen.
+%   * Körperschaften doppelt geklammert: editor = {{Robert Bosch GmbH}}.
+%   * title und subtitle wie auf dem Titelblatt; Schlagzeilen, Zielgruppen-
+%     und Abbildungsangaben („Mit 117 Abbildungen“) entfallen.
+%   * edition als Zahl, erst ab der 2. Auflage. Nennt die Titelei gar keine
+%     Auflage, steht nicht_gefunden: edition.
+%   * date ISO, mit Monat nur, wenn das Impressum ihn nennt.
+%   * isbn = Druck-ISBN, die E-Book-ISBN entfällt; doi nur, wenn gedruckt.
+%   * publisher wie gedruckt, ohne Rechtsform; bei Springer der Imprint.
+%   * series und number nur, wenn Titelblatt oder Impressum die Reihe
+%     nennen – Umschlag-Etiketten („Krafthand-Technik“, „STUDIUM“) zählen
+%     nicht.
+%   * Gedruckt wird nur, was die zitierte Fassung bestimmt (note,
+%     howpublished). Lizenzen und Bezüge zwischen Büchern stehen in
+%     annotation; die Standardstile drucken es nicht. Kein addendum, kein
+%     pagetotal, keine keywords: Kapitel, Seitenzahlen und Seitenversätze
+%     stehen in kap/KURZ.kap und INDEX.md.
+%   * file = original/KURZ.pdf, relativ zu dieser Datei.
+%
+% Form: UTF-8 mit echten Zeichen (ä, ß, –, „…“), & als \&, keine geraden
+% Anführungszeichen; in Kommentaren kein At-Zeichen (biber liest es als
+% Beginn eines Eintrags). Ein Feld je Zeile, Feldname auf 12 Zeichen
+% aufgefüllt, Feldfolge: ids author editor title subtitle series number
+% edition note howpublished publisher location date isbn doi langid file
+% annotation.
+%
+% Neues Buch: nach init, plan und build hier einen Eintrag an der Stelle
+% wie in INDEX.md anlegen. Abgleich mit kap/: CLAUDE.md, Abschnitt „Prüfen“.
+% =====================================================================
+
+@book{blenk-partikelfilter,
+  ids          = {blenk_partikelfilter_2020},
+  author       = {Blenk, Georg},
+  title        = {{Partikelfilter für Diesel- und Ottomotoren}},
+  subtitle     = {{Technik, Regeneration, Reinigung}},
+  series       = {Krafthand-Praxiswissen},
+  number       = {23},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2020-04},
+  isbn         = {978-3-87441-177-6},
+  langid       = {ngerman},
+  file         = {original/blenk-partikelfilter.pdf}
+}
+
+@book{blenk-passthru,
+  ids          = {blenk_passthru_2018},
+  author       = {Blenk, Georg},
+  title        = {{Das PassThru-Verfahren}},
+  subtitle     = {{Equipment, Datenzugang, praktische Umsetzung}},
+  series       = {Krafthand-Praxiswissen},
+  number       = {22},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2018-08},
+  isbn         = {978-3-87441-170-7},
+  langid       = {ngerman},
+  file         = {original/blenk-passthru.pdf}
+}
+
+@book{borgeest,
+  ids          = {borgeest_elektronik_2021},
+  author       = {Borgeest, Kai},
+  title        = {{Elektronik in der Fahrzeugtechnik}},
+  subtitle     = {{Hardware, Software, Systeme und Projektmanagement}},
+  series       = {ATZ/MTZ-Fachbuch},
+  edition      = {4},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2021},
+  isbn         = {978-3-658-23663-2},
+  doi          = {10.1007/978-3-658-23664-9},
+  langid       = {ngerman},
+  file         = {original/borgeest.pdf}
+}
+
+% nicht_gefunden: edition – die Titelei nennt keine Auflage
+% Das PDF-Metadatum Title weicht vom Titelblatt ab – maßgeblich ist das Titelblatt.
+@book{botsch,
+  ids          = {botsch_fahrzeugsicherheit_2020},
+  author       = {Botsch, Michael and Utschick, Wolfgang},
+  title        = {{Fahrzeugsicherheit und automatisiertes Fahren}},
+  subtitle     = {{Methoden der Signalverarbeitung und des maschinellen Lernens}},
+  publisher    = {Carl Hanser Verlag},
+  location     = {München},
+  date         = {2020},
+  isbn         = {978-3-446-45326-5},
+  langid       = {ngerman},
+  file         = {original/botsch.pdf},
+  annotation   = {Matlab-Skripte zu den Übungsaufgaben laut Buch (PDF 6) unter http://www.fahrzeugsicherheitundautomatisiertesfahren.de.}
+}
+
+% isbn: im Impressum ohne Angabe, ob Buch- oder E-Book-ISBN
+@book{brandes-esp32,
+  author       = {Brandes, Udo},
+  title        = {{Mikrocontroller ESP32}},
+  subtitle     = {{Das umfassende Handbuch}},
+  edition      = {2},
+  publisher    = {Rheinwerk Verlag},
+  location     = {Bonn},
+  date         = {2023},
+  isbn         = {978-3-8362-9124-8},
+  langid       = {ngerman},
+  file         = {original/brandes-esp32.pdf}
+}
+
+% Die drei Zeilen unter dem Titel (Open-Source-Code mit Arduino IDE und PlatformIO;
+% Autonomes Fahren: GPS, Accelerometer, Gyroskop; PS3-Controller) sind Schlagzeilen,
+% auf dem Umschlag eine Aufzählung – kein Untertitel.
+@book{brandes-roboterauto,
+  author       = {Brandes, Udo},
+  title        = {{ESP32 steuert Roboterauto}},
+  publisher    = {Elektor Verlag},
+  location     = {Aachen},
+  date         = {2022},
+  isbn         = {978-3-89576-521-6},
+  langid       = {ngerman},
+  file         = {original/brandes-roboterauto.pdf}
+}
+
+@collection{ersoy-gies,
+  editor       = {Ersoy, Metin and Gies, Stefan and Prokop, Günther and Schimmel, Christian},
+  title        = {{Fahrwerkhandbuch}},
+  subtitle     = {{Grundlagen – Fahrdynamik – Fahrverhalten – Fahrwerkkomponenten – Elektronische Systeme – Fahrerassistenz – Autonomes Fahren – Entwicklungsprozesse – Perspektiven}},
+  series       = {ATZ/MTZ-Fachbuch},
+  edition      = {6},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2026},
+  isbn         = {978-3-658-48103-2},
+  doi          = {10.1007/978-3-658-48104-9},
+  langid       = {ngerman},
+  file         = {original/ersoy-gies.pdf},
+  annotation   = {Laut Impressum korrigierte Publikation 2026; Erratum zu Kap. 5 (Autorenschaft) auf PDF-Seite 1182.}
+}
+
+@book{ertel,
+  ids          = {ertel_ki_2025},
+  author       = {Ertel, Wolfgang},
+  title        = {{Grundkurs Künstliche Intelligenz}},
+  subtitle     = {{Eine praxisorientierte Einführung}},
+  series       = {Computational Intelligence},
+  edition      = {6},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2025},
+  isbn         = {978-3-658-44954-4},
+  doi          = {10.1007/978-3-658-44955-1},
+  langid       = {ngerman},
+  file         = {original/ertel.pdf}
+}
+
+@book{frei-datenbus,
+  ids          = {frei_fehlerdiagnose_2024},
+  author       = {Frei, Martin},
+  title        = {{Fehlerdiagnose an vernetzten Systemen}},
+  subtitle     = {{Grundlagen, Diagnose, Wartung}},
+  edition      = {5},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2024-10},
+  isbn         = {978-3-87441-193-6},
+  langid       = {ngerman},
+  file         = {original/frei-datenbus.pdf}
+}
+
+@book{frei-elektrik,
+  ids          = {frei_fahrzeugelektrik_2022},
+  author       = {Frei, Martin},
+  title        = {{Grundlagen der Fahrzeugelektrik}},
+  subtitle     = {{Basiswissen, Messtechnik, Fehlersuche}},
+  edition      = {2},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2022-04},
+  isbn         = {978-3-87441-187-5},
+  langid       = {ngerman},
+  file         = {original/frei-elektrik.pdf}
+}
+
+@book{frei-hochvolt,
+  ids          = {frei_hochvolttechnik_2018},
+  author       = {Frei, Martin},
+  title        = {{Grundlagen Kfz-Hochvolttechnik}},
+  subtitle     = {{Basiswissen, Komponenten, Sicherheit}},
+  edition      = {3},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2018-01},
+  isbn         = {978-3-87441-163-9},
+  langid       = {ngerman},
+  file         = {original/frei-hochvolt.pdf}
+}
+
+@book{frey-bossert,
+  ids          = {frey_signaltheorie_2008},
+  author       = {Frey, Thomas and Bossert, Martin},
+  title        = {{Signal- und Systemtheorie}},
+  edition      = {2},
+  publisher    = {Vieweg+Teubner},
+  location     = {Wiesbaden},
+  date         = {2008},
+  isbn         = {978-3-8351-0249-1},
+  langid       = {ngerman},
+  file         = {original/frey-bossert.pdf}
+}
+
+% nicht_gefunden: edition – die Titelei nennt keine Auflage
+@collection{friedrich-mueller,
+  editor       = {Friedrich, Horst E. and Müller, Gerd},
+  title        = {{Werkstoffe und Bauweisen in der Fahrzeugtechnik}},
+  series       = {ATZ/MTZ-Fachbuch},
+  publisher    = {Springer Vieweg},
+  location     = {Berlin},
+  date         = {2024},
+  isbn         = {978-3-662-65268-8},
+  doi          = {10.1007/978-3-662-65269-5},
+  langid       = {ngerman},
+  file         = {original/friedrich-mueller.pdf}
+}
+
+@book{goll-stamm,
+  ids          = {goll_c_2024},
+  author       = {Goll, Joachim and Stamm, Tobias},
+  title        = {{C als erste Programmiersprache}},
+  subtitle     = {{Nach den Standards C11 und C23}},
+  edition      = {9},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2024},
+  isbn         = {978-3-658-45208-7},
+  doi          = {10.1007/978-3-658-45209-4},
+  langid       = {ngerman},
+  file         = {original/goll-stamm.pdf}
+}
+
+@book{guenther-commonrail,
+  ids          = {guenther_commonrail_2020},
+  author       = {Günther, Hubertus},
+  title        = {{Common-Rail-Systeme in der Werkstattpraxis}},
+  subtitle     = {{Technik, Prüfung, Diagnose}},
+  edition      = {7},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2020-11},
+  isbn         = {978-3-87441-181-3},
+  langid       = {ngerman},
+  file         = {original/guenther-commonrail.pdf}
+}
+
+@book{isermann,
+  ids          = {isermann_mechatronische_2008},
+  author       = {Isermann, Rolf},
+  title        = {{Mechatronische Systeme}},
+  subtitle     = {{Grundlagen}},
+  edition      = {2},
+  publisher    = {Springer},
+  location     = {Berlin and Heidelberg},
+  date         = {2008},
+  isbn         = {978-3-540-32336-5},
+  doi          = {10.1007/978-3-540-32512-3},
+  langid       = {ngerman},
+  file         = {original/isermann.pdf}
+}
+
+@book{kaiser-guddat,
+  ids          = {kaiser_ccpp_2014},
+  author       = {Kaiser, Ulrich and Guddat, Martin},
+  title        = {{C/C++}},
+  subtitle     = {{Das umfassende Lehrbuch}},
+  edition      = {5},
+  publisher    = {Galileo Press},
+  location     = {Bonn},
+  date         = {2014},
+  isbn         = {978-3-8362-2757-5},
+  langid       = {ngerman},
+  file         = {original/kaiser-guddat.pdf}
+}
+
+@book{kindler-zms,
+  ids          = {kindler_zweimassenschwungrad_2018},
+  author       = {Kindler, Jürgen},
+  title        = {{Das Zweimassen-Schwungrad}},
+  subtitle     = {{Technik, Prüfung, Austausch}},
+  series       = {Krafthand-Praxiswissen},
+  number       = {20},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2018-03},
+  isbn         = {978-3-87441-144-8},
+  langid       = {ngerman},
+  file         = {original/kindler-zms.pdf}
+}
+
+@book{koehler-turbolader,
+  ids          = {koehler_turbolader_2017},
+  author       = {Köhler, Mario},
+  title        = {{Turbolader in der Werkstattpraxis}},
+  subtitle     = {{Technik, Varianten, Schäden und Ursachen}},
+  series       = {Krafthand-Praxiswissen},
+  number       = {17},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2017-06},
+  isbn         = {978-3-87441-145-5},
+  langid       = {ngerman},
+  file         = {original/koehler-turbolader.pdf}
+}
+
+% nicht_gefunden: edition – im ganzen PDF kein Auflagenvermerk
+@book{kueveler-schwoch,
+  ids          = {kueveler_ccpp_2017},
+  author       = {Küveler, Gerd and Schwoch, Dietrich},
+  title        = {{C/C++ für Studium und Beruf}},
+  subtitle     = {{Eine Einführung mit vielen Beispielen, Aufgaben und Lösungen}},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2017},
+  isbn         = {978-3-658-18580-0},
+  doi          = {10.1007/978-3-658-18581-7},
+  langid       = {ngerman},
+  file         = {original/kueveler-schwoch.pdf}
+}
+
+@book{langeheinecke,
+  ids          = {langeheinecke_thermodynamik_2020},
+  author       = {Langeheinecke, Klaus and Kaufmann, André and Langeheinecke, Kay and Thieleke, Gerd},
+  title        = {{Thermodynamik für Ingenieure}},
+  edition      = {11},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2020},
+  isbn         = {978-3-658-30643-4},
+  doi          = {10.1007/978-3-658-30644-1},
+  langid       = {ngerman},
+  file         = {original/langeheinecke.pdf}
+}
+
+% nicht_gefunden: location – die Titelei nennt den Verlag nur in der Zitierempfehlung
+% („Second Edition, MIT Press, 2017“)
+@book{lee-seshia,
+  author       = {Lee, Edward Ashford and Seshia, Sanjit Arunkumar},
+  title        = {{Introduction to Embedded Systems}},
+  subtitle     = {{A Cyber-Physical Systems Approach}},
+  edition      = {2},
+  note         = {Version 2.3},
+  publisher    = {MIT Press},
+  date         = {2017},
+  isbn         = {978-0-262-53381-2},
+  langid       = {english},
+  file         = {original/lee-seshia.pdf},
+  annotation   = {Frei verbreitete PDF-Fassung der zweiten Auflage (LeeSeshia.org); Lizenz laut Titelei: CC BY-NC-ND 4.0.}
+}
+
+@book{logofatu,
+  author       = {Logofătu, Doina},
+  title        = {{Einführung in C}},
+  subtitle     = {{Praktisches Lern- und Arbeitsbuch für Programmieranfänger}},
+  edition      = {2},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2016},
+  isbn         = {978-3-658-12921-7},
+  doi          = {10.1007/978-3-658-12922-4},
+  langid       = {ngerman},
+  file         = {original/logofatu.pdf}
+}
+
+@book{lunze1,
+  ids          = {lunze_regelungstechnik1_2020},
+  author       = {Lunze, Jan},
+  title        = {{Regelungstechnik 1}},
+  subtitle     = {{Systemtheoretische Grundlagen, Analyse und Entwurf einschleifiger Regelungen}},
+  edition      = {12},
+  publisher    = {Springer Vieweg},
+  location     = {Berlin},
+  date         = {2020},
+  isbn         = {978-3-662-60745-9},
+  doi          = {10.1007/978-3-662-60746-6},
+  langid       = {ngerman},
+  file         = {original/lunze1.pdf},
+  annotation   = {Band 1 von zwei; Band 2 (Mehrgrößensysteme, digitale Regelung) liegt in der Bibliothek nicht vor.}
+}
+
+@book{marwedel,
+  author       = {Marwedel, Peter},
+  title        = {{Eingebettete Systeme}},
+  subtitle     = {{Grundlagen Eingebetteter Systeme in Cyber-Physikalischen Systemen}},
+  edition      = {2},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2021},
+  isbn         = {978-3-658-33436-9},
+  doi          = {10.1007/978-3-658-33437-6},
+  langid       = {ngerman},
+  file         = {original/marwedel.pdf},
+  annotation   = {Open Access, Lizenz laut Impressum: CC BY 4.0. Laut Vorwort die deutsche Version der vierten englischen Ausgabe.}
+}
+
+@book{mitschke,
+  ids          = {mitschke_dynamik_2014},
+  author       = {Mitschke, Manfred and Wallentowitz, Henning},
+  title        = {{Dynamik der Kraftfahrzeuge}},
+  edition      = {5},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2014},
+  isbn         = {978-3-658-05067-2},
+  doi          = {10.1007/978-3-658-05068-9},
+  langid       = {ngerman},
+  file         = {original/mitschke.pdf}
+}
+
+@book{papula2,
+  author       = {Papula, Lothar},
+  title        = {{Mathematik für Ingenieure und Naturwissenschaftler Band 2}},
+  subtitle     = {{Ein Lehr- und Arbeitsbuch für das Grundstudium}},
+  edition      = {15},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2025},
+  isbn         = {978-3-658-46886-6},
+  doi          = {10.1007/978-3-658-46887-3},
+  langid       = {ngerman},
+  file         = {original/papula2.pdf},
+  annotation   = {Band 2 von drei; Band 3 ist papula3, Band 1 liegt in der Bibliothek nicht vor.}
+}
+
+@book{papula3,
+  ids          = {papula_mathematik3_2024},
+  author       = {Papula, Lothar},
+  title        = {{Mathematik für Ingenieure und Naturwissenschaftler Band 3}},
+  subtitle     = {{Vektoranalysis, Wahrscheinlichkeitsrechnung, Mathematische Statistik, Fehler- und Ausgleichsrechnung}},
+  edition      = {8},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2024},
+  isbn         = {978-3-658-45803-4},
+  doi          = {10.1007/978-3-658-45804-1},
+  langid       = {ngerman},
+  file         = {original/papula3.pdf},
+  annotation   = {Band 3 von drei; Band 2 ist papula2, Band 1 liegt in der Bibliothek nicht vor.}
+}
+
+@book{peter-benzin-di,
+  ids          = {peter_benzindirekteinspritzung_2015},
+  author       = {Peter, Heiko},
+  title        = {{Benzin-Direkteinspritzsysteme}},
+  subtitle     = {{Komponenten, Funktionen, Diagnose}},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2015-09},
+  isbn         = {978-3-87441-131-8},
+  langid       = {ngerman},
+  file         = {original/peter-benzin-di.pdf}
+}
+
+@collection{reif-sensoren,
+  ids          = {reif_sensoren_2016},
+  editor       = {Reif, Konrad},
+  title        = {{Sensoren im Kraftfahrzeug}},
+  series       = {Bosch Fachinformation Automobil},
+  edition      = {3},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2016},
+  isbn         = {978-3-658-11210-3},
+  doi          = {10.1007/978-3-658-11211-0},
+  langid       = {ngerman},
+  file         = {original/reif-sensoren.pdf}
+}
+
+@book{respondeck,
+  ids          = {respondeck_servicetechniker_2019},
+  author       = {Respondeck, Michael},
+  title        = {{Servicetechniker}},
+  subtitle     = {{Band 1: Werkstatt und Technik}},
+  publisher    = {Vogel Communications Group},
+  location     = {Würzburg},
+  date         = {2019},
+  isbn         = {978-3-8343-3375-9},
+  langid       = {ngerman},
+  file         = {original/respondeck.pdf}
+}
+
+@book{riessinger-aufgaben,
+  ids          = {riessinger_uebungsaufgaben_2013},
+  author       = {Rießinger, Thomas},
+  title        = {{Übungsaufgaben zur Mathematik für Ingenieure}},
+  subtitle     = {{Mit durchgerechneten und erklärten Lösungen}},
+  series       = {Springer-Lehrbuch},
+  edition      = {6},
+  publisher    = {Springer Vieweg},
+  location     = {Berlin and Heidelberg},
+  date         = {2013},
+  isbn         = {978-3-642-36920-9},
+  doi          = {10.1007/978-3-642-36921-6},
+  langid       = {ngerman},
+  file         = {original/riessinger-aufgaben.pdf}
+}
+
+@book{riessinger-mathe,
+  ids          = {riessinger_mathematik_2013},
+  author       = {Rießinger, Thomas},
+  title        = {{Mathematik für Ingenieure}},
+  subtitle     = {{Eine anschauliche Einführung für das praxisorientierte Studium}},
+  series       = {Springer-Lehrbuch},
+  edition      = {9},
+  publisher    = {Springer Vieweg},
+  location     = {Berlin and Heidelberg},
+  date         = {2013},
+  isbn         = {978-3-642-36858-5},
+  doi          = {10.1007/978-3-642-36859-2},
+  langid       = {ngerman},
+  file         = {original/riessinger-mathe.pdf}
+}
+
+% nicht_gefunden: date – das Heft hat kein Impressum und nennt weder Jahr noch Hochschule
+@booklet{riessinger-vkm1,
+  ids          = {riessinger_vkm01},
+  author       = {Rießinger, Thomas},
+  title        = {{Einführungskurs Mathematik Teil 1}},
+  howpublished = {Lehrheft VKM01},
+  langid       = {ngerman},
+  file         = {original/riessinger-vkm1.pdf}
+}
+
+% nicht_gefunden: date – das Heft hat kein Impressum und nennt weder Jahr noch Hochschule
+@booklet{riessinger-vkm2,
+  ids          = {riessinger_vkm02},
+  author       = {Rießinger, Thomas},
+  title        = {{Einführungskurs Mathematik Teil 2}},
+  howpublished = {Lehrheft VKM02},
+  langid       = {ngerman},
+  file         = {original/riessinger-vkm2.pdf}
+}
+
+% nicht_gefunden: date – das PDF beginnt mit dem Vorwort (S. V), die Titelei (S. I–IV) fehlt
+% erschlossen: title – „Vorkurs“ und „Mathematik“ aus dem Vorwort, Titel daher in eckigen Klammern
+% erschlossen: author – Vorwort fast wortgleich mit riessinger-vkm1 (Titelblatt dort: Thomas Rießinger)
+@booklet{riessinger-vorkurs,
+  ids          = {riessinger_vorkurs},
+  author       = {Rießinger, Thomas},
+  title        = {{[Vorkurs Mathematik]}},
+  langid       = {ngerman},
+  file         = {original/riessinger-vorkurs.pdf},
+  annotation   = {Laut Vorwort entstanden aus einem Vorkurs der Privaten FernFachhochschule Darmstadt.}
+}
+
+@book{schaeuffele-zurawka,
+  ids          = {schaeuffele_ase_2024},
+  author       = {Schäuffele, Jörg and Zurawka, Thomas},
+  title        = {{Automotive Software Engineering}},
+  subtitle     = {{Grundlagen, Prozesse, Methoden und Werkzeuge}},
+  series       = {ATZ/MTZ-Fachbuch},
+  edition      = {7},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2024},
+  isbn         = {978-3-658-43542-4},
+  doi          = {10.1007/978-3-658-43543-1},
+  langid       = {ngerman},
+  file         = {original/schaeuffele-zurawka.pdf}
+}
+
+% Angaben aus der OCR-Fassung des Scans, Titelblatt und Impressum (PDF 1–2) am Seitenbild bestätigt.
+@book{schmidt-hybrid,
+  ids          = {krafthand_hybrid_scan},
+  author       = {Schmidt, Torsten},
+  title        = {{Hybrid- und Elektrofahrzeuge}},
+  subtitle     = {{Technik, Wartung, Prüfarbeiten}},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2014-09},
+  isbn         = {978-3-87441-125-7},
+  langid       = {ngerman},
+  file         = {original/schmidt-hybrid.pdf}
+}
+
+@book{schneehage-aktoren,
+  ids          = {schneehage_aktoren_2021},
+  author       = {Schneehage, Gerald},
+  title        = {{Motormanagement Aktoren}},
+  subtitle     = {{Aufbau, Funktion, Diagnose}},
+  edition      = {2},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2021-07},
+  isbn         = {978-3-87441-185-1},
+  langid       = {ngerman},
+  file         = {original/schneehage-aktoren.pdf}
+}
+
+@book{schneehage-sensoren,
+  ids          = {schneehage_sensoren_2021},
+  author       = {Schneehage, Gerald},
+  title        = {{Motormanagement Sensoren}},
+  subtitle     = {{Aufbau, Funktion und Prüfung mit dem Oszilloskop}},
+  edition      = {6},
+  publisher    = {Krafthand Medien},
+  location     = {Bad Wörishofen},
+  date         = {2021-07},
+  isbn         = {978-3-87441-186-8},
+  langid       = {ngerman},
+  file         = {original/schneehage-sensoren.pdf}
+}
+
+@book{schreiner,
+  ids          = {schreiner_verbrennungsmotor_2020},
+  author       = {Schreiner, Klaus},
+  title        = {{Basiswissen Verbrennungsmotor}},
+  subtitle     = {{Fragen – rechnen – verstehen – bestehen}},
+  edition      = {3},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2020},
+  isbn         = {978-3-658-29225-6},
+  doi          = {10.1007/978-3-658-29226-3},
+  langid       = {ngerman},
+  file         = {original/schreiner.pdf}
+}
+
+@book{spanner-arduino,
+  author       = {Spanner, Günter},
+  title        = {{Arduino}},
+  subtitle     = {{Schaltungsprojekte für Profis}},
+  edition      = {2},
+  publisher    = {Elektor Verlag},
+  location     = {Aachen},
+  date         = {2017},
+  isbn         = {978-3-89576-326-7},
+  langid       = {ngerman},
+  file         = {original/spanner-arduino.pdf}
+}
+
+% nicht_gefunden: edition – die Titelei nennt keine Auflage
+@book{spanner-avr,
+  author       = {Spanner, Günter},
+  title        = {{AVR-Mikrocontroller in C programmieren}},
+  subtitle     = {{Über 30 Selbstbauprojekte mit dem ATtiny13, ATmega8 und ATmega32}},
+  publisher    = {Franzis Verlag},
+  location     = {Poing},
+  date         = {2010},
+  isbn         = {978-3-645-65019-9},
+  langid       = {ngerman},
+  file         = {original/spanner-avr.pdf}
+}
+
+% isbn: Das Impressum druckt „978 38 957 6337 3“, die Umschlagrückseite (PDF 311) „978-3-89576-337-3“.
+@book{spanner-mctechnik,
+  author       = {Spanner, Günter},
+  title        = {{Mikrocontroller-Technik}},
+  subtitle     = {{Vom Einsteiger zum Aufsteiger mit dem AVR-Playground-Board}},
+  publisher    = {Elektor Verlag},
+  location     = {Aachen},
+  date         = {2018},
+  isbn         = {978-3-89576-337-3},
+  langid       = {ngerman},
+  file         = {original/spanner-mctechnik.pdf}
+}
+
+@book{spanner-robotik,
+  author       = {Spanner, Günter},
+  title        = {{Robotik und Künstliche Intelligenz}},
+  publisher    = {Elektor Verlag},
+  location     = {Aachen},
+  date         = {2019},
+  isbn         = {978-3-89576-345-8},
+  langid       = {ngerman},
+  file         = {original/spanner-robotik.pdf}
+}
+
+@book{sturm,
+  author       = {Sturm, Matthias},
+  title        = {{Mikrocontrollertechnik}},
+  subtitle     = {{Am Beispiel der MSP430-Familie}},
+  edition      = {2},
+  publisher    = {Fachbuchverlag Leipzig im Carl Hanser Verlag},
+  location     = {München},
+  date         = {2014},
+  isbn         = {978-3-446-42231-5},
+  langid       = {ngerman},
+  file         = {original/sturm.pdf}
+}
+
+% nicht_gefunden: edition – das Impressum nennt keine Auflage; das Geleitwort (PDF 16)
+% spricht von der „ersten Auflage“
+@book{subke,
+  author       = {Subke, Peter and Goß, Stefan},
+  title        = {{Automotive Cybersecurity}},
+  subtitle     = {{Einführung, technische Grundlagen, gesetzliche Regelungen}},
+  publisher    = {VDE Verlag},
+  location     = {Berlin and Offenbach},
+  date         = {2026},
+  isbn         = {978-3-8007-6394-8},
+  langid       = {ngerman},
+  file         = {original/subke.pdf}
+}
+
+% Vorabdruck ohne Impressum. Titelblatt: „EARLY DRAFT—NOT FOR DISTRIBUTION“, © 1999–2000.
+@unpublished{thrun,
+  ids          = {thrun_probabilistic_2000},
+  author       = {Thrun, Sebastian and Burgard, Wolfram and Fox, Dieter},
+  title        = {{Probabilistic Robotics}},
+  howpublished = {Early Draft},
+  date         = {1999/2000},
+  langid       = {english},
+  file         = {original/thrun.pdf},
+  annotation   = {Seitenzahlen beziehen sich auf diesen Vorabdruck, nicht auf eine Buchausgabe.}
+}
+
+% nicht_gefunden: edition – die Titelei nennt keine Auflage
+@book{tipler-arbeitsbuch,
+  ids          = {mills_arbeitsbuch_2019},
+  author       = {Mills, David},
+  editor       = {Knochel, Alexander},
+  title        = {{Arbeitsbuch zu Tipler/Mosca, Physik}},
+  subtitle     = {{Alle Aufgaben und Fragen mit Lösungen zur 8. Auflage}},
+  publisher    = {Springer Spektrum},
+  location     = {Berlin},
+  date         = {2019},
+  isbn         = {978-3-662-58918-2},
+  doi          = {10.1007/978-3-662-58919-9},
+  langid       = {ngerman},
+  file         = {original/tipler-arbeitsbuch.pdf},
+  annotation   = {Bezieht sich auf die 8. Auflage von Tipler/Mosca; tipler liegt in der 9. Auflage vor.}
+}
+
+@book{tipler,
+  ids          = {tipler_physik_2024},
+  author       = {Tipler, Paul A. and Mosca, Gene},
+  editor       = {Kersten, Peter},
+  title        = {{Tipler Physik}},
+  subtitle     = {{für Studierende der Naturwissenschaften und Technik}},
+  edition      = {9},
+  publisher    = {Springer Spektrum},
+  location     = {Berlin},
+  date         = {2024},
+  isbn         = {978-3-662-67935-7},
+  doi          = {10.1007/978-3-662-67936-4},
+  langid       = {ngerman},
+  file         = {original/tipler.pdf}
+}
+
+% nicht_gefunden: edition – die Titelei nennt keine Auflage
+@collection{winner-handbook,
+  ids          = {winner_handbook_2026},
+  editor       = {Winner, Hermann and Dietmayer, Klaus C. J. and Eckstein, Lutz and Jipp, Meike and Maurer, Markus and Stiller, Christoph},
+  title        = {{Handbook Assisted and Automated Driving}},
+  publisher    = {Springer},
+  location     = {Wiesbaden},
+  date         = {2026},
+  isbn         = {978-3-658-45275-9},
+  doi          = {10.1007/978-3-658-45276-6},
+  langid       = {english},
+  file         = {original/winner-handbook.pdf},
+  annotation   = {Open Access, Lizenz laut Impressum: CC BY-NC-ND 4.0. Übersetzung der deutschen Ausgabe „Handbuch Assistiertes und Automatisiertes Fahren“ (winner-handbuch).}
+}
+
+@collection{winner-handbuch,
+  ids          = {winner_handbuch_2024},
+  editor       = {Winner, Hermann and Dietmayer, Klaus C. J. and Eckstein, Lutz and Jipp, Meike and Maurer, Markus and Stiller, Christoph},
+  title        = {{Handbuch Assistiertes und Automatisiertes Fahren}},
+  subtitle     = {{Grundlagen, Komponenten und Systeme für assistiertes und automatisiertes Fahren}},
+  series       = {ATZ/MTZ-Fachbuch},
+  edition      = {4},
+  publisher    = {Springer Vieweg},
+  location     = {Wiesbaden},
+  date         = {2024},
+  isbn         = {978-3-658-38485-2},
+  doi          = {10.1007/978-3-658-38486-9},
+  langid       = {ngerman},
+  file         = {original/winner-handbuch.pdf},
+  annotation   = {Laut Impressum korrigierte Publikation 2025; Erratum zu Kap. 6, 19 und 34 auf PDF-Seite 1411.}
+}

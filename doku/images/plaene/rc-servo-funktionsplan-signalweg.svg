@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', Palatino, 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" role="img" aria-label="RC-Servo-Roboterarm: Funktionsschaltplan Signalweg">
+<title>RC-Servo-Roboterarm: Funktionsschaltplan Signalweg</title>
+<defs>
+<marker id="a1F5FBF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1F5FBF"/></marker>
+<marker id="s1F5FBF" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#1F5FBF"/></marker>
+<marker id="a5C6E82" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#5C6E82"/></marker>
+<marker id="s5C6E82" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#5C6E82"/></marker>
+<marker id="aD17A00" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#D17A00"/></marker>
+<marker id="sD17A00" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#D17A00"/></marker>
+</defs>
+<rect x="0" y="0" width="297" height="210" fill="#FFFFFF"/>
+<!-- Zeichnung; Maße in mm, kleinste Schrift 3,7 mm (Versalhöhe 2,5 mm) -->
+<rect x="28" y="12" width="252" height="9" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="154" y="17.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Arbeitsfläche mit Kegeln und Passmarken</text>
+<rect x="28" y="30" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="32" y="36.3" font-size="4.2" font-weight="bold" fill="#1A2430">Kamera</text>
+<text x="134" y="36.3" font-size="3.7" text-anchor="end" fill="#5C6E82">-B1</text>
+<text x="32" y="41.4" font-size="3.7" fill="#1A2430">nimmt das Bild der Fläche auf</text>
+<text x="134" y="46.2" font-size="3.7" text-anchor="end" fill="#007A99">ANF-HW-01</text>
+<rect x="28" y="58.5" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="32" y="64.8" font-size="4.2" font-weight="bold" fill="#1A2430">Erkennung</text>
+<text x="134" y="64.8" font-size="3.7" text-anchor="end" fill="#5C6E82">-K3</text>
+<text x="32" y="69.9" font-size="3.7" fill="#1A2430">findet Kegel und ordnet die Farbe zu</text>
+<text x="134" y="74.7" font-size="3.7" text-anchor="end" fill="#007A99">Messreihe M5</text>
+<rect x="28" y="87" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="32" y="93.3" font-size="4.2" font-weight="bold" fill="#1A2430">Umrechnung</text>
+<text x="134" y="93.3" font-size="3.7" text-anchor="end" fill="#5C6E82">-K3</text>
+<text x="32" y="98.4" font-size="3.7" fill="#1A2430">rechnet Pixel in Millimeter um</text>
+<text x="134" y="103.2" font-size="3.7" text-anchor="end" fill="#007A99">ANF-SW-03</text>
+<rect x="28" y="115.5" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="32" y="121.8" font-size="4.2" font-weight="bold" fill="#1A2430">Bewegung</text>
+<text x="134" y="121.8" font-size="3.7" text-anchor="end" fill="#5C6E82">-K3</text>
+<text x="32" y="126.9" font-size="3.7" fill="#1A2430">rechnet den Punkt in Pulsbreiten um</text>
+<text x="134" y="131.7" font-size="3.7" text-anchor="end" fill="#007A99">doku/21: Armmaße, Gelenkwinkel</text>
+<rect x="28" y="144" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="32" y="150.3" font-size="4.2" font-weight="bold" fill="#1A2430">Schnittstelle</text>
+<text x="134" y="150.3" font-size="3.7" text-anchor="end" fill="#5C6E82">-K3</text>
+<text x="32" y="155.4" font-size="3.7" fill="#1A2430">sendet den Befehl, wartet auf Quittung</text>
+<text x="134" y="160.2" font-size="3.7" text-anchor="end" fill="#007A99">ANF-FW-01, -15</text>
+<rect x="171" y="58.5" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="175" y="64.8" font-size="4.2" font-weight="bold" fill="#1A2430">Arm und Greifer</text>
+<text x="277" y="64.8" font-size="3.7" text-anchor="end" fill="#5C6E82">Arm</text>
+<text x="175" y="69.9" font-size="3.7" fill="#1A2430">Gestänge setzt Drehwinkel in Lage um</text>
+<text x="277" y="74.7" font-size="3.7" text-anchor="end" fill="#007A99">doku/21: Armmaße, Greifer</text>
+<rect x="171" y="87" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="175" y="93.3" font-size="4.2" font-weight="bold" fill="#1A2430">Servos</text>
+<text x="277" y="93.3" font-size="3.7" text-anchor="end" fill="#5C6E82">-M1 bis -M4</text>
+<text x="175" y="98.4" font-size="3.7" fill="#1A2430">stellen die Welle nach der Pulsbreite</text>
+<text x="277" y="103.2" font-size="3.7" text-anchor="end" fill="#007A99">doku/21: Kanäle, Endanschläge</text>
+<rect x="171" y="115.5" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="175" y="121.8" font-size="4.2" font-weight="bold" fill="#1A2430">PCA9685</text>
+<text x="277" y="121.8" font-size="3.7" text-anchor="end" fill="#5C6E82">-K2</text>
+<text x="175" y="126.9" font-size="3.7" fill="#1A2430">erzeugt je Kanal ein PWM-Signal</text>
+<text x="277" y="131.7" font-size="3.7" text-anchor="end" fill="#007A99">doku/21: PCA9685-Takt</text>
+<rect x="171" y="144" width="109" height="18.5" rx="1.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="175" y="150.3" font-size="4.2" font-weight="bold" fill="#1A2430">Firmware</text>
+<text x="277" y="150.3" font-size="3.7" text-anchor="end" fill="#5C6E82">-K1</text>
+<text x="175" y="155.4" font-size="3.7" fill="#1A2430">prüft Grenzen, fährt die Rampe</text>
+<text x="277" y="160.2" font-size="3.7" text-anchor="end" fill="#007A99">ANF-FW-02 bis -04</text>
+<path d="M 40,21 L 40,30" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="43" y="26.8" font-size="3.7" fill="#5C6E82">Licht</text>
+<path d="M 40,48.5 L 40,58.5" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="43" y="54.8" font-size="3.7" fill="#1F5FBF">Bild, 1280 × 720 Pixel</text>
+<path d="M 40,77 L 40,87" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="43" y="83.3" font-size="3.7" fill="#1F5FBF">Farbe und Ort in Pixeln</text>
+<path d="M 40,105.5 L 40,115.5" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="43" y="111.8" font-size="3.7" fill="#1F5FBF">Ort in Millimetern</text>
+<path d="M 40,134 L 40,144" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="43" y="140.3" font-size="3.7" fill="#1F5FBF">Pulsbreite je Achse</text>
+<path d="M 183,144 L 183,134" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="186" y="140.3" font-size="3.7" fill="#1F5FBF">Zählwert 0 bis 4095 über I2C</text>
+<path d="M 183,115.5 L 183,105.5" fill="none" stroke="#D17A00" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aD17A00)"/>
+<text x="186" y="111.8" font-size="3.7" fill="#D17A00">Puls alle 20 ms, Breite je Kanal</text>
+<path d="M 183,87 L 183,77" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="186" y="83.3" font-size="3.7" fill="#5C6E82">Drehwinkel der Servowelle</text>
+<path d="M 183,58.5 L 183,21" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="186" y="41.05" font-size="3.7" fill="#5C6E82">Lage des Greifers am Kegel</text>
+<path d="M 137,150 L 171,150" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="154" y="148" font-size="3.7" text-anchor="middle" fill="#1F5FBF">USB: Befehl PULS</text>
+<path d="M 171,156.5 L 137,156.5" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="154" y="161.5" font-size="3.7" text-anchor="middle" fill="#1F5FBF">Quittung</text>
+<path d="M 28,168 L 42,168" fill="none" stroke="#1F5FBF" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1F5FBF)"/>
+<text x="44.5" y="169.3" font-size="3.7" fill="#5C6E82">Daten</text>
+<path d="M 64.35,168 L 78.35,168" fill="none" stroke="#D17A00" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aD17A00)"/>
+<text x="80.85" y="169.3" font-size="3.7" fill="#5C6E82">Servo-PWM</text>
+<path d="M 110.8,168 L 124.8,168" fill="none" stroke="#5C6E82" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.6 1.2" marker-end="url(#a5C6E82)"/>
+<text x="127.3" y="169.3" font-size="3.7" fill="#5C6E82">Optik und Mechanik</text>
+<!-- Schriftfeld -->
+<rect x="20" y="173.4" width="70" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="177.4" font-size="3.7" fill="#5C6E82">Titel</text>
+<text x="21.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">RC-Servo-Roboterarm</text>
+<rect x="90" y="173.4" width="104" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="91.5" y="177.4" font-size="3.7" fill="#5C6E82">Planart</text>
+<text x="91.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Funktionsschaltplan Signalweg</text>
+<rect x="194" y="173.4" width="27" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="195.5" y="177.4" font-size="3.7" fill="#5C6E82">Blatt</text>
+<text x="195.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">4 von 7</text>
+<rect x="221" y="173.4" width="34" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="222.5" y="177.4" font-size="3.7" fill="#5C6E82">Datum</text>
+<text x="222.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">2026-12-14</text>
+<rect x="255" y="173.4" width="32" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="256.5" y="177.4" font-size="3.7" fill="#5C6E82">Stand</text>
+<text x="256.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Entwurf</text>
+<rect x="20" y="184.4" width="75" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="188.4" font-size="3.7" fill="#5C6E82">Ersteller</text>
+<text x="21.5" y="193.4" font-size="3.7" fill="#1A2430">unger-robotics</text>
+<text x="21.5" y="198" font-size="3.7" fill="#1A2430">KI: Claude Opus 5.5, Fable 5.2</text>
+<rect x="95" y="184.4" width="192" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="96.5" y="188.4" font-size="3.7" fill="#5C6E82">Normen</text>
+<text x="96.5" y="193.4" font-size="3.7" fill="#1A2430">Angelehnt an DIN EN 61082-1:2015-10 · DIN EN IEC 81346-2:2020-10 · DIN EN IEC 60757:2023-10 ·</text>
+<text x="96.5" y="198" font-size="3.7" fill="#1A2430">DIN EN ISO 5457:2017-10 · DIN EN ISO 7200:2004-05</text>
+<rect x="20" y="173.4" width="267" height="26.6" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+<rect x="20" y="10" width="267" height="190" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+</svg>

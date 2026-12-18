@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', Palatino, 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" role="img" aria-label="RC-Servo-Roboterarm: Übersichtsschaltplan Versorgung">
+<title>RC-Servo-Roboterarm: Übersichtsschaltplan Versorgung</title>
+<defs>
+<marker id="aC1121F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C1121F"/></marker>
+<marker id="sC1121F" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#C1121F"/></marker>
+</defs>
+<rect x="0" y="0" width="297" height="210" fill="#FFFFFF"/>
+<!-- Zeichnung; Maße in mm, kleinste Schrift 3,7 mm (Versalhöhe 2,5 mm) -->
+<text x="28" y="18.5" font-size="4.2" font-weight="bold" fill="#1A2430">Servoversorgung über das Netzteil</text>
+<rect x="28" y="22" width="40" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="48" y="28.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-G1 Labornetzteil</text>
+<text x="48" y="33.45" font-size="3.7" text-anchor="middle" fill="#1A2430">12,0 V</text>
+<text x="48" y="38.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Grenze 1,4 A</text>
+<rect x="76" y="24" width="17" height="16" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="84.5" y="30.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-X1</text>
+<text x="84.5" y="35.95" font-size="3.7" text-anchor="middle" fill="#1A2430">XT60</text>
+<rect x="100" y="24" width="28" height="16" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="114" y="30.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Klemme P1</text>
+<text x="114" y="35.95" font-size="3.7" text-anchor="middle" fill="#1A2430">VIN</text>
+<rect x="136" y="19.5" width="40" height="25" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="156" y="25.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">U2 MP1584</text>
+<text x="156" y="30.95" font-size="3.7" text-anchor="middle" fill="#1A2430">Abwärtsregler</text>
+<text x="156" y="35.95" font-size="3.7" text-anchor="middle" fill="#1A2430">6 bis 12 V auf 5 V</text>
+<text x="156" y="40.95" font-size="3.7" text-anchor="middle" fill="#1A2430">höchstens 3 A</text>
+<path d="M 68,32 L 76,32" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<path d="M 93,32 L 100,32" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<path d="M 128,32 L 136,32" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="187" y="17" font-size="3.7" text-anchor="middle" font-weight="bold" fill="#C1121F">5-V-Schiene</text>
+<path d="M 176,32 L 187,32" fill="none" stroke="#C1121F" stroke-width="0.5" stroke-linejoin="round"/>
+<path d="M 187,20 L 187,96" fill="none" stroke="#C1121F" stroke-width="0.5" stroke-linejoin="round"/>
+<rect x="198" y="22" width="82" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="239" y="28.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Servo-Stiftleisten</text>
+<text x="239" y="33.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Kanal 0 bis 15, rote Stifte</text>
+<text x="239" y="38.45" font-size="3.7" text-anchor="middle" fill="#1A2430">speisen -M1 bis -M4</text>
+<path d="M 187,32 L 198,32" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<circle cx="187" cy="32" r="0.7" fill="#C1121F"/>
+<rect x="198" y="51" width="36" height="17" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="216" y="58.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">U1 RT9193-33</text>
+<text x="216" y="63.45" font-size="3.7" text-anchor="middle" fill="#1A2430">5 V auf 3,3 V</text>
+<path d="M 187,59.5 L 198,59.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<circle cx="187" cy="59.5" r="0.7" fill="#C1121F"/>
+<path d="M 234,59.5 L 244,59.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="239" y="57.5" font-size="3.7" text-anchor="middle" fill="#C1121F">3V3</text>
+<rect x="244" y="51" width="36" height="17" rx="1.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="262" y="58.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">PCA9685</text>
+<text x="262" y="63.45" font-size="3.7" text-anchor="middle" fill="#1A2430">VDD, Pin 28</text>
+<rect x="198" y="77" width="82" height="20" rx="1.5" fill="#F2F6FA" stroke="#C25E0F" stroke-width="0.25"/>
+<text x="239" y="83.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">5 V an P2 Pin 1 und P4 Pin 2, 4</text>
+<text x="239" y="88.45" font-size="3.7" text-anchor="middle" fill="#1A2430">herausgeführt, P4 über R17 (0 Ω)</text>
+<text x="239" y="93.45" font-size="3.7" text-anchor="middle" fill="#1A2430">nicht mit -K1 verbinden</text>
+<path d="M 187,87 L 198,87" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.2 0.9"/>
+<circle cx="187" cy="87" r="0.7" fill="#C1121F"/>
+<path d="M 191,85.5 L 194,88.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M 191,88.5 L 194,85.5" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round"/>
+<rect x="28" y="52" width="148" height="45" rx="1.5" fill="#F2F6FA" stroke="#C25E0F" stroke-width="0.25"/>
+<text x="32" y="60.95" font-size="4.2" font-weight="bold" fill="#1A2430">Folge für den Betrieb</text>
+<text x="32" y="65.95" font-size="3.7" fill="#1A2430">Ist -X1 gezogen, fehlen die 5-V-Schiene und die 3,3 V des HAT.</text>
+<text x="32" y="70.95" font-size="3.7" fill="#1A2430">Der PCA9685 ist dann stromlos und antwortet nicht am I2C-Bus.</text>
+<text x="32" y="75.95" font-size="3.7" fill="#1A2430">Nach dem Einschalten startet er im Schlafmodus, alle Ausgänge sind LOW.</text>
+<text x="32" y="80.95" font-size="3.7" fill="#1A2430">Die Firmware muss ihn neu einrichten.</text>
+<text x="32" y="85.95" font-size="3.7" fill="#1A2430">Startet nur -K1 neu, bleibt der PCA9685 versorgt und gibt weiter Pulse aus:</text>
+<text x="32" y="90.95" font-size="3.7" fill="#1A2430">setup() schaltet die Ausgänge dann aktiv ab (ANF-FW-05).</text>
+<text x="28" y="110.5" font-size="4.2" font-weight="bold" fill="#1A2430">Logikversorgung des XIAO (ESP32-S3) über USB</text>
+<rect x="28" y="115" width="40" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="48" y="123.95" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-K3 Mac</text>
+<text x="48" y="128.95" font-size="3.7" text-anchor="middle" fill="#1A2430">USB, 5 V</text>
+<rect x="76" y="115" width="62" height="20" rx="1.5" fill="#F2F6FA" stroke="#007A99" stroke-width="0.25"/>
+<text x="107" y="121.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">-K1 XIAO ESP32-S3 Plus</text>
+<text x="107" y="126.45" font-size="3.7" text-anchor="middle" fill="#1A2430">USB 5 V → 3,3 V</text>
+<text x="107" y="131.45" font-size="3.7" text-anchor="middle" fill="#1A2430">für ESP32-S3 und 3V3</text>
+<rect x="146" y="115" width="44" height="20" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="168" y="121.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Pull-ups -R1, -R2</text>
+<text x="168" y="126.45" font-size="3.7" text-anchor="middle" fill="#1A2430">je 4,7 kΩ</text>
+<text x="168" y="131.45" font-size="3.7" text-anchor="middle" fill="#1A2430">an SDA und SCL</text>
+<path d="M 68,125 L 76,125" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<path d="M 138,125 L 146,125" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<rect x="198" y="115" width="82" height="20" rx="1.5" fill="#FFFFFF" stroke="#5C6E82" stroke-width="0.25" stroke-dasharray="1.2 0.9"/>
+<text x="239" y="121.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">P4 Pin 1 und 17, „3.3V“</text>
+<text x="239" y="126.45" font-size="3.7" text-anchor="middle" fill="#0B8A3E">kein Durchgang zu VDD des PCA9685</text>
+<text x="239" y="131.45" font-size="3.7" text-anchor="middle" fill="#0B8A3E">[gemessen 2026-12-13]</text>
+<rect x="28" y="142" width="252" height="15" rx="1.5" fill="#F2F6FA" stroke="#1A2430" stroke-width="0.5"/>
+<text x="154" y="148.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">Gemeinsame Masse</text>
+<text x="154" y="153.45" font-size="3.7" text-anchor="middle" fill="#1A2430">Minuspol von -G1, GND an -K2 (P1 und P2), GND an -K1</text>
+<path d="M 28,165 L 42,165" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round"/>
+<text x="44.5" y="166.3" font-size="3.7" fill="#5C6E82">Versorgung</text>
+<path d="M 71.95,165 L 85.95,165" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" stroke-dasharray="1.2 0.9"/>
+<text x="88.45" y="166.3" font-size="3.7" fill="#5C6E82">herausgeführt, nicht verbinden</text>
+<text x="280" y="166.3" font-size="3.7" text-anchor="end" fill="#5C6E82">U1, U2, R17, P1, P2, P4: Bezeichner im Herstellerschaltplan</text>
+<!-- Schriftfeld -->
+<rect x="20" y="173.4" width="70" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="177.4" font-size="3.7" fill="#5C6E82">Titel</text>
+<text x="21.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">RC-Servo-Roboterarm</text>
+<rect x="90" y="173.4" width="104" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="91.5" y="177.4" font-size="3.7" fill="#5C6E82">Planart</text>
+<text x="91.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Übersichtsschaltplan Versorgung</text>
+<rect x="194" y="173.4" width="27" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="195.5" y="177.4" font-size="3.7" fill="#5C6E82">Blatt</text>
+<text x="195.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">3 von 7</text>
+<rect x="221" y="173.4" width="34" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="222.5" y="177.4" font-size="3.7" fill="#5C6E82">Datum</text>
+<text x="222.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">2026-12-14</text>
+<rect x="255" y="173.4" width="32" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="256.5" y="177.4" font-size="3.7" fill="#5C6E82">Stand</text>
+<text x="256.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Entwurf</text>
+<rect x="20" y="184.4" width="75" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="188.4" font-size="3.7" fill="#5C6E82">Ersteller</text>
+<text x="21.5" y="193.4" font-size="3.7" fill="#1A2430">unger-robotics</text>
+<text x="21.5" y="198" font-size="3.7" fill="#1A2430">KI: Claude Opus 5.5, Fable 5.2</text>
+<rect x="95" y="184.4" width="192" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="96.5" y="188.4" font-size="3.7" fill="#5C6E82">Normen</text>
+<text x="96.5" y="193.4" font-size="3.7" fill="#1A2430">Angelehnt an DIN EN 61082-1:2015-10 · DIN EN IEC 81346-2:2020-10 · DIN EN IEC 60757:2023-10 ·</text>
+<text x="96.5" y="198" font-size="3.7" fill="#1A2430">DIN EN ISO 5457:2017-10 · DIN EN ISO 7200:2004-05</text>
+<rect x="20" y="173.4" width="267" height="26.6" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+<rect x="20" y="10" width="267" height="190" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+</svg>

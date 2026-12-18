@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 297 210" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', Palatino, 'Palatino Linotype', 'Book Antiqua', 'DejaVu Serif', serif" role="img" aria-label="RC-Servo-Roboterarm: Zustandsdiagramm Firmware">
+<title>RC-Servo-Roboterarm: Zustandsdiagramm Firmware</title>
+<defs>
+<marker id="a007A99" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#007A99"/></marker>
+<marker id="s007A99" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#007A99"/></marker>
+<marker id="a1A2430" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#1A2430"/></marker>
+<marker id="s1A2430" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#1A2430"/></marker>
+<marker id="aC1121F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C1121F"/></marker>
+<marker id="sC1121F" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#C1121F"/></marker>
+<marker id="aC25E0F" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 0,0 L 10,5 L 0,10 z" fill="#C25E0F"/></marker>
+<marker id="sC25E0F" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="2.4" markerHeight="2.4" markerUnits="userSpaceOnUse" orient="auto"><path d="M 10,0 L 0,5 L 10,10 z" fill="#C25E0F"/></marker>
+</defs>
+<rect x="0" y="0" width="297" height="210" fill="#FFFFFF"/>
+<!-- Zeichnung; Maße in mm, kleinste Schrift 3,7 mm (Versalhöhe 2,5 mm) -->
+<rect x="110" y="26" width="70" height="23" rx="4" fill="#F2F6FA" stroke="#007A99" stroke-width="0.5"/>
+<text x="145" y="31.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">GESPERRT</text>
+<text x="145" y="36.45" font-size="3.7" text-anchor="middle" fill="#1A2430">nimmt keine Fahrbefehle an,</text>
+<text x="145" y="41.45" font-size="3.7" text-anchor="middle" fill="#1A2430">PWM aus, wenn der PCA9685</text>
+<text x="145" y="46.45" font-size="3.7" text-anchor="middle" fill="#1A2430">am I2C-Bus antwortet</text>
+<rect x="110" y="73" width="70" height="20" rx="4" fill="#F2F6FA" stroke="#007A99" stroke-width="0.5"/>
+<text x="145" y="79.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">BEREIT</text>
+<text x="145" y="84.45" font-size="3.7" text-anchor="middle" fill="#1A2430">PWM an, Arm hält</text>
+<text x="145" y="89.45" font-size="3.7" text-anchor="middle" fill="#1A2430">wartet auf Befehl</text>
+<rect x="110" y="117" width="70" height="20" rx="4" fill="#F2F6FA" stroke="#007A99" stroke-width="0.5"/>
+<text x="145" y="123.45" font-size="4.2" text-anchor="middle" font-weight="bold" fill="#1A2430">FAHRT</text>
+<text x="145" y="128.45" font-size="3.7" text-anchor="middle" fill="#1A2430">eine Achse fährt als Rampe</text>
+<text x="145" y="133.45" font-size="3.7" text-anchor="middle" fill="#1A2430">die anderen Achsen halten</text>
+<circle cx="40" cy="31" r="1.6" fill="#1A2430"/>
+<path d="M 41.6,31 L 110,31" fill="none" stroke="#1A2430" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a1A2430)"/>
+<text x="76" y="23" font-size="3.7" text-anchor="middle" fill="#1A2430">Einschalten oder Neustart:</text>
+<text x="76" y="28" font-size="3.7" text-anchor="middle" fill="#1A2430">Ausgänge aktiv abschalten</text>
+<path d="M 110,37 L 104,37 L 104,45 L 110,45" fill="none" stroke="#C25E0F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC25E0F)"/>
+<text x="101" y="35.5" font-size="3.7" text-anchor="end" fill="#C25E0F">Fahrbefehl: Fehlertext „gesperrt“,</text>
+<text x="101" y="40.5" font-size="3.7" text-anchor="end" fill="#C25E0F">„Freigabe“ ohne Antwort des</text>
+<text x="101" y="45.5" font-size="3.7" text-anchor="end" fill="#C25E0F">PCA9685: Fehlertext</text>
+<path d="M 110,79 L 104,79 L 104,87 L 110,87" fill="none" stroke="#C25E0F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC25E0F)"/>
+<text x="101" y="77.5" font-size="3.7" text-anchor="end" fill="#C25E0F">Fahrbefehl außerhalb der Grenzen</text>
+<text x="101" y="82.5" font-size="3.7" text-anchor="end" fill="#C25E0F">oder während des Zuschaltens:</text>
+<text x="101" y="87.5" font-size="3.7" text-anchor="end" fill="#C25E0F">Fehlertext, keine Bewegung</text>
+<path d="M 110,123 L 104,123 L 104,131 L 110,131" fill="none" stroke="#C25E0F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC25E0F)"/>
+<text x="101" y="121.5" font-size="3.7" text-anchor="end" fill="#C25E0F">Fahrbefehl oder „Freigabe“:</text>
+<text x="101" y="126.5" font-size="3.7" text-anchor="end" fill="#C25E0F">Fehlertext, Rampe läuft weiter</text>
+<path d="M 128,49 L 128,73" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="125" y="54.5" font-size="3.7" text-anchor="end" fill="#1A2430">Befehl „Freigabe“: PCA9685 einrichten,</text>
+<text x="125" y="59.5" font-size="3.7" text-anchor="end" fill="#1A2430">Achsen im Abstand von 1 s zuschalten,</text>
+<text x="125" y="64.5" font-size="3.7" text-anchor="end" fill="#1A2430">Antwort „OK“ (ANF-FW-14)</text>
+<path d="M 162,73 L 162,49" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="165" y="58" font-size="3.7" fill="#1A2430">Befehl „Sperren“:</text>
+<text x="165" y="63" font-size="3.7" fill="#1A2430">PWM aus</text>
+<path d="M 128,93 L 128,117" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="125" y="103" font-size="3.7" text-anchor="end" fill="#1A2430">Fahrbefehl innerhalb</text>
+<text x="125" y="108" font-size="3.7" text-anchor="end" fill="#1A2430">der Grenzen: „OK“</text>
+<path d="M 162,117 L 162,93" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="165" y="98.5" font-size="3.7" fill="#1A2430">Ziel erreicht, „Stopp“ oder</text>
+<text x="165" y="103.5" font-size="3.7" fill="#1A2430">500 ms keine Zeile vom Mac:</text>
+<text x="165" y="108.5" font-size="3.7" fill="#1A2430">Haltegrund merken</text>
+<text x="165" y="113.5" font-size="3.7" fill="#1A2430">(ANF-FW-06, -07, -11)</text>
+<path d="M 180,121 L 229,121 L 229,41 L 180,41" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="182.5" y="126.5" font-size="3.7" fill="#1A2430">Befehl „Sperren“:</text>
+<text x="182.5" y="131.5" font-size="3.7" fill="#1A2430">PWM aus (ANF-FW-12)</text>
+<path d="M 180,83 L 272,83" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round"/>
+<path d="M 180,133 L 272,133 L 272,31 L 180,31" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<circle cx="272" cy="83" r="0.7" fill="#C1121F"/>
+<text x="284" y="14.5" font-size="3.7" text-anchor="end" fill="#C1121F">PCA9685 antwortet nicht oder Vorteiler falsch,</text>
+<text x="284" y="19.5" font-size="3.7" text-anchor="end" fill="#C1121F">zum Beispiel Servoversorgung aus:</text>
+<text x="284" y="24.5" font-size="3.7" text-anchor="end" fill="#C1121F">Fehlerursache merken (ANF-FW-10, -11)</text>
+<rect x="174" y="142" width="106" height="27.5" rx="1.5" fill="#F2F6FA" stroke="#5C6E82" stroke-width="0.25"/>
+<text x="177.5" y="147.2" font-size="4.2" font-weight="bold" fill="#1A2430">In jedem Zustand</text>
+<text x="177.5" y="152.2" font-size="3.7" fill="#1A2430">Zustandsabfrage: Antwort mit Zustand, Sollwinkeln,</text>
+<text x="177.5" y="157.2" font-size="3.7" fill="#1A2430">Fehlerursache und Haltegrund (ANF-FW-11), kein Wechsel.</text>
+<text x="177.5" y="162.2" font-size="3.7" fill="#1A2430">„Stopp“ und „Sperren“ gehen immer.</text>
+<text x="177.5" y="167.2" font-size="3.7" fill="#1A2430">Sonst: Fehlertext, kein Wechsel (ANF-FW-01).</text>
+<path d="M 28,163 L 42,163" fill="none" stroke="#007A99" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#a007A99)"/>
+<text x="44.5" y="164.3" font-size="3.7" fill="#5C6E82">Befehl</text>
+<path d="M 63.77,163 L 77.77,163" fill="none" stroke="#C25E0F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC25E0F)"/>
+<text x="80.27" y="164.3" font-size="3.7" fill="#5C6E82">abgelehnter Befehl</text>
+<path d="M 119.78,163 L 133.78,163" fill="none" stroke="#C1121F" stroke-width="0.25" stroke-linejoin="round" marker-end="url(#aC1121F)"/>
+<text x="136.28" y="164.3" font-size="3.7" fill="#5C6E82">Störung</text>
+<!-- Schriftfeld -->
+<rect x="20" y="173.4" width="70" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="177.4" font-size="3.7" fill="#5C6E82">Titel</text>
+<text x="21.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">RC-Servo-Roboterarm</text>
+<rect x="90" y="173.4" width="104" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="91.5" y="177.4" font-size="3.7" fill="#5C6E82">Planart</text>
+<text x="91.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Zustandsdiagramm Firmware</text>
+<rect x="194" y="173.4" width="27" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="195.5" y="177.4" font-size="3.7" fill="#5C6E82">Blatt</text>
+<text x="195.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">5 von 7</text>
+<rect x="221" y="173.4" width="34" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="222.5" y="177.4" font-size="3.7" fill="#5C6E82">Datum</text>
+<text x="222.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">2026-12-14</text>
+<rect x="255" y="173.4" width="32" height="11" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="256.5" y="177.4" font-size="3.7" fill="#5C6E82">Stand</text>
+<text x="256.5" y="182.4" font-size="4.2" font-weight="bold" fill="#1A2430">Entwurf</text>
+<rect x="20" y="184.4" width="75" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="21.5" y="188.4" font-size="3.7" fill="#5C6E82">Ersteller</text>
+<text x="21.5" y="193.4" font-size="3.7" fill="#1A2430">unger-robotics</text>
+<text x="21.5" y="198" font-size="3.7" fill="#1A2430">KI: Claude Opus 5.5, Fable 5.2</text>
+<rect x="95" y="184.4" width="192" height="15.6" fill="#FFFFFF" stroke="#1A2430" stroke-width="0.25"/>
+<text x="96.5" y="188.4" font-size="3.7" fill="#5C6E82">Normen</text>
+<text x="96.5" y="193.4" font-size="3.7" fill="#1A2430">Blatt angelehnt an DIN EN ISO 5457:2017-10 und DIN EN ISO 7200:2004-05 ·</text>
+<text x="96.5" y="198" font-size="3.7" fill="#1A2430">Software-Diagramm, keine Planart nach DIN EN 61082-1</text>
+<rect x="20" y="173.4" width="267" height="26.6" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+<rect x="20" y="10" width="267" height="190" fill="none" stroke="#1A2430" stroke-width="0.5"/>
+</svg>

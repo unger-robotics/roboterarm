@@ -1,0 +1,244 @@
+# =============================================================================
+# Konfiguration: Stufe 1 – SO(101) Follower-Arm (6-DOF, 12 V Feetech STS3215)
+# Projekt 2 – RC-Servo-Roboterarm (4-DOF -> SO(101) -> optional Leader+Follower)
+# Übernommene Optimierungen:
+#   - Kramp (2024): Block-Read, Status Return Level reduziert, Schutzlimit vor Torque Enable
+#   - Thiele (2014): Peephole-Temperaturabfrage im Round-Robin-Takt, galvanische Bus-Trennung
+#   - Axmann (2025) & Ruiz Holtgrefe (2025): PLA+-Struktur, physische Grey-Box-Kalibrierung
+# =============================================================================
+
+arm:
+  name: "SO101_Follower_6DOF"
+  stage: "Stufe_1"
+  dof: 6
+  has_feedback: true
+  description: "Open-Hardware SO-ARM101 Follower (PLA+, 6x Feetech STS3215 / Waveshare ST3215, 12 V, 1:345)"
+
+hardware:
+  stl_source: "TheRobotStudio/SO-ARM100 (Unterordner SO101)"
+  material: "PLA+"            # PETG ausgeschlossen (ANF-3D-03)
+  servo_model: "Feetech STS3215 / Waveshare ST3215 (12 V, 1:345)"
+  bus_adapter: "Waveshare Bus Servo Adapter A (USB-UART galvanisch/sauber getrennt)"
+  psu_voltage_v: 12.0         # WICHTIG: 12,0 V am Bus-Adapter (Checkliste vor Einschalten!)
+  psu_current_limit_a: 3.5    # Aktive Strombegrenzung (OCP) am Labornetzteil
+
+bus:
+  # macOS Beispiel: /dev/cu.usbserial-XXXX oder /dev/cu.usbmodemXXXX | Linux: /dev/ttyUSB0
+  port: "/dev/cu.usbserial_SO101"
+  baudrate: 1000000           # Standard STS3215: 1 Mbaud
+  timeout_s: 0.02             # Kurzes Timeout für deterministische Bus-Zyklen
+  # Kramp (2024): Minimale Antwortverzögerung & keine Status-Pakete bei Schreibbefehlen
+  return_delay_time_2us: 0    # Register 7: 0 = minimale Antwortverzögerung
+  response_status_level: 0    # Register 8 (Feetech): 0 = Antwort NUR auf PING und READ (kein WRITE-ACK!)
+  write_eeprom_on_connect: false  # Auf true setzen bei Erstinbetriebnahme neuer Servos
+  use_sync_write: true        # Alle 6 Zielpositionen in einem einzigen Bus-Paket senden
+  use_sync_read: true         # Fast Block-Read über alle 6 Servos in einer Transaktion
+  post_init_delay_s: 0.05     # Einschwingpause nach Init (Kramp 2024: 1. Zyklus sonst verzögert)
+  simulated_bus: false        # Für SIL-Tests ohne Hardware auf true setzen
+
+telemetry:
+  # Kramp (2024): Zusammenhängender 6-Byte Block-Read (Addr 56..61: Position, Speed, Load)
+  block_read_start_addr: 56
+  block_read_length: 6
+  # Thiele (2014): Peephole-Verfahren – pro get_state()-Aufruf wird nur 1 Servo reihum
+  # nach Spannung (Addr 62) & Temperatur (Addr 63) gefragt -> minimaler Bus-Overhead
+  peephole_enabled: true
+  peephole_period_cycles: 1   # 1 = in jedem Zyklus ein Servo (alle 6 Servos nach 6 Zyklen)
+  overtemp_shutdown_c: 65.0   # Automatischer Fail-Safe-Stopp bei Übertemperatur
+  overload_warning_pct: 80.0  # Soft-Limit-Warnung (FMEA F3)
+  overload_shutdown_pct: 95.0 # Harter Abbruch bei dauerhafter Blockade
+  log_csv_path: "data/so101_telemetry_log.csv"
+
+servos:
+  # IDs 1..6 gemäß offizieller LeRobot SO-101 Zuordnung
+  # 12-Bit-Encoder: 0..4095 Ticks = 0°..360° (0,08789 °/Tick); zero_tick = Mittelstellung 2048
+  - id: 1
+    name: "shoulder_pan"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -110.0
+    max_deg: 110.0
+    home_deg: 0.0
+    torque_limit_pct: 60.0    # Wird in connect() VOR Torque Enable in Register 48 geschrieben!
+    max_temp_c: 65
+    acceleration: 25          # Register 41 (0..254, Einheit: 100 Ticks/s^2)
+
+  - id: 2
+    name: "shoulder_lift"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -95.0
+    max_deg: 95.0
+    home_deg: 15.0
+    torque_limit_pct: 70.0
+    max_temp_c: 65
+    acceleration: 20
+
+  - id: 3
+    name: "elbow_flex"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -15.0
+    max_deg: 145.0            # Voller Beugebereich für nahes Top-Down-Greifen über dem Tisch
+    home_deg: 95.0
+    torque_limit_pct: 65.0
+    max_temp_c: 65
+    acceleration: 25
+
+  - id: 4
+    name: "wrist_flex"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -110.0
+    max_deg: 110.0
+    home_deg: -20.0
+    torque_limit_pct: 55.0
+    max_temp_c: 65
+    acceleration: 30
+
+  - id: 5
+    name: "wrist_roll"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -150.0
+    max_deg: 150.0
+    home_deg: 0.0
+    torque_limit_pct: 50.0
+    max_temp_c: 65
+    acceleration: 35
+
+  - id: 6
+    name: "gripper"
+    zero_tick: 2048
+    direction: 1
+    min_deg: -10.0
+    max_deg: 95.0
+    home_deg: 65.0
+    torque_limit_pct: 35.0    # Bewusst niedriges Schutzlimit für 12 mm Holzspielkegel (FMEA F3)
+    max_temp_c: 60
+    acceleration: 35
+
+gripper:
+  servo_id: 6
+  closed_deg: 6.0             # open_ratio = 0.0: Kegel sicher gegriffen ohne Überlast
+  open_deg: 72.0              # open_ratio = 1.0: Maximal sinnvoll geöffnet
+  max_grip_load_pct: 45.0     # Abbruch/Nachregeln falls Greifer-Last zu hoch
+
+kinematics:
+  # Geometrische Basiswerte des SO-ARM101 (in mm) – nach dem 3D-Druck physisch mit
+  # Messschieber vermessen & hier als Grey-Box-Parameter eintragen (Ruiz Holtgrefe 2025)!
+  base_height_mm: 100.0       # Tischfläche bis Schulter-Drehachse (ID 2)
+  shoulder_offset_r_mm: 30.0  # Horizontaler Versatz Basisachse (ID 1) -> Schulterachse (ID 2)
+  upper_arm_mm: 115.0         # Schulter (ID 2) -> Ellbogen (ID 3)
+  forearm_mm: 135.0           # Ellbogen (ID 3) -> Handgelenk-Pitch (ID 4)
+  wrist_to_tcp_mm: 95.0       # Handgelenk-Pitch (ID 4) -> Greifbacken-Mitte (TCP)
+  # Standard-Greiforientierung für vertikales Top-Down-Greifen der Holzspielkegel:
+  # -90 deg = Greifer zeigt senkrecht nach unten auf den Tisch
+  default_pitch_deg: -90.0
+  default_wrist_roll_deg: 0.0
+
+safety:
+  # Deterministische Schutzschicht unterhalb von llm_planner.py (ANF-SW-06 / HAZOP / STPA)
+  z_min_mm: 5.0               # Harte Tisch-Schutzgrenze
+  z_max_mm: 280.0
+  x_min_mm: -240.0
+  x_max_mm: 240.0
+  y_min_mm: 50.0
+  y_max_mm: 320.0
+  max_speed_ticks_s: 1200     # Geschwindigkeit bei speed = 1.0 (STS3215 Ticks/s)
+  min_speed_ticks_s: 120      # Minimale sinnvolle Rampengeschwindigkeit
+  default_speed: 0.5
+  ramp_steps_per_move: 1      # >1 aktiviert softwareseitige Zwischeninterpolation (Praktikum 5)
+  watchdog_timeout_s: 1.5
+
+vision_calibration:
+  # Identisches Kamera-Setup wie Stufe 0 (ANF-HW-01)
+  camera_model: "Logitech C270 HD"
+  camera_index: 0
+  aruco_dict: "DICT_4X4_50"
+  gripper_marker_id: 10
+  h_cam_mm: 450.0
+  x_cam_mm: 0.0
+  y_cam_mm: 105.0
+  h_marker_mm: 62.0           # Nach Montage der Magnet-Rast-Halterung (ANF-3D-11) exakt messen!
+  d_tip_mm: 38.0              # Abstand Marker-Mitte -> V-Nut-Greifbacken-Mitte (ANF-3D-10)
+
+workspace_scan:
+  # Identische Schlüssel wie waveshare_4dof.yaml für 1:1 AK-02-Vergleich in workspace_heatmap.py
+  h_cam_mm: 450.0
+  x_cam_mm: 0.0
+  y_cam_mm: 105.0
+  h_marker_mm: 62.0
+  d_tip_mm: 38.0
+  z_greif_mm: 15.0
+  z_safe_mm: 65.0
+  move_speed: 0.5
+  safe_jump_threshold_mm: 45.0
+  settle_time_s: 0.4
+  n_frames: 8
+  frame_interval_s: 0.03
+  temp_peephole_every_n: 1    # SO(101)-Treiber nutzt bereits internes 1-Servo/Zyklus Peephole
+  stufe: "Stufe_1"
+  messreihe: "M3_Workspace"
+  licht_szenario: "L1_Deckenlicht"
+
+peg_detector:
+  # OpenCV-Kegelerkennung (Mannherz 2024, Ruiz Holtgrefe 2025, Pessel 2025)
+  temporal_window: 4          # Zeitliches Tiefpassfilter gegen Kunstlichtflackern
+  illumination_mode: "clahe"  # "clahe", "global_he" oder "none" auf V-Kanal
+  clahe_clip_limit: 2.0
+  clahe_grid_size: [8, 8]
+  morph_open_kernel: 5        # Entfernt dünne DIN-A3-Millimeterpapier-Linien
+  morph_close_kernel: 5       # Schließt Glanzpunkte auf lackierten Kegeln
+  min_area_px: 80.0
+  max_area_px: 12000.0
+  min_circularity: 0.25
+  peg_height_mm: 12.0         # Mittlere Höhe der 24x12 mm Holzspielkegel für Parallaxe
+  memory_enabled: true        # Kurzzeitgedächtnis (Decay/Confidence) gegen Arm-Okklusion
+  match_radius_mm: 16.0
+  decay_max: 12
+
+llm_planner:
+  # High-Level Function Calling gegen RobotArmBase + HAZOP/STPA-Sicherheitswächter
+  backend: "fallback"         # "fallback" (offline), "lokal" (LLM auf dem Mac), "openai" oder "gemini" (Cloud)
+  # Lokales LLM, Entscheidung 2026-12-14 (Roadmap Schritt 3): OpenAI-kompatibler Server auf dem Mac,
+  # nur localhost/127.0.0.1/::1 zulässig, kein API-Schlüssel; Kamerabild bleibt auf dem Rechner (FMEA F11)
+  lokal_api_base_url: "http://localhost:11434/v1"   # Ollama
+  lokal_model: "qwen3-vl:8b-instruct"               # [gewählt] Bild + Tools, etwa 6 GB, Ollama ab 0.12.7
+  lokal_api_timeout_s: 120.0                        # erster Aufruf lädt das Modell in den Speicher
+  # Cloud (nur noch zum Vergleich): Schlüssel nur als Umgebungsvariable (FMEA F11)
+  model: "gpt-4o-mini"        # z. B. "gpt-4o-mini" oder "gemini-2.5-flash"
+  api_base_url: "https://api.openai.com/v1"
+  api_key_env: "OPENAI_API_KEY"
+  api_timeout_s: 20.0
+  temperature: 0.0
+  send_som_image: true        # Sendet annotiertes Set-of-Mark-Bild an multimodales LLM
+  z_place_mm: 18.0
+  min_speed: 0.15
+  max_speed: 0.85
+  default_speed: 0.5
+  settle_time_s: 0.25
+  min_peg_confidence: 0.5
+  allow_occluded_pick: false  # SOTIF: Verdeckte Kegel ([MEM]) nicht blind greifen
+  occupancy_clearance_mm: 18.0
+  max_steps: 20
+  max_consecutive_rejections: 3
+  degrade_to_fallback_on_error: true
+  dry_run: false
+  decision_log_dir: "data/llm_logs"
+  save_som_snapshots: true
+  sorting_zones_mm:
+    links:
+      - [-90.0, 120.0]
+      - [-90.0, 150.0]
+      - [-60.0, 120.0]
+      - [-60.0, 150.0]
+    mitte:
+      - [-15.0, 155.0]
+      - [15.0, 155.0]
+      - [0.0, 130.0]
+    rechts:
+      - [60.0, 120.0]
+      - [60.0, 150.0]
+      - [90.0, 120.0]
+      - [90.0, 150.0]

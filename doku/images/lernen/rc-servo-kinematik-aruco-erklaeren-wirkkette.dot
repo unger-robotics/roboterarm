@@ -1,0 +1,36 @@
+digraph wirkkette {
+  graph [rankdir=TB, newrank=true, nodesep=0.26, ranksep=0.3, pad=0.2, bgcolor="white",
+         fontname="TeX Gyre Pagella", fontsize=13, fontcolor="#5C6E82", labeljust=l];
+  node  [shape=box, style="rounded,filled", fillcolor="#F2F6FA", color="#C9D5E2",
+         fontcolor="#1A2430", fontname="TeX Gyre Pagella", fontsize=13, margin="0.08,0.05"];
+  edge  [color="#5C6E82", arrowsize=0.7];
+  subgraph cluster_a { label="1  Einmal: Kamera auf die Grundplatte einmessen"; color="#C9D5E2"; style=rounded;
+    a1 [label="Feld drucken,\nKontrollmaß prüfen", color="#007A99", penwidth=1.6];
+    a2 [label="Kamera sieht\nvier Passmarken"];
+    a3 [label="Ecken der Marken\nim Bild (Pixel)"];
+    a4 [label="Homographie\nBild nach Platte"];
+    a5 [label="Kontrollpunkte\nhöchstens 3 mm", color="#0B8A3E", penwidth=1.6]; }
+  subgraph cluster_b { label="2  Für jeden Kegel"; color="#C9D5E2"; style=rounded;
+    b1 [label="Standpunkt im\nBild (Pixel)", color="#007A99", penwidth=1.6];
+    b2 [label="Plattenpunkt\n(x | y) in mm"];
+    b3 [label="Rückwärts-\nrechnung"];
+    b4 [label="Winkel\nθ, α, β"];
+    b5 [label="Pulsbreiten für\ndrei Servos", color="#0B8A3E", penwidth=1.6]; }
+  subgraph cluster_c { label="3  Störung: Punkt liegt über der Platte"; color="#C9D5E2"; style=rounded;
+    c1 [label="Kegelspitze oder\nMarker am Greifer", color="#C25E0F", penwidth=1.6];
+    c2 [label="erscheint im Bild\nweiter außen"];
+    c3 [label="Homographie liefert\nfalschen Ort", color="#C25E0F", penwidth=1.6];
+    c4 [label="Versatz\nherausrechnen", color="#0B8A3E", penwidth=1.6]; }
+  subgraph cluster_d { label="4  Kontrolle, weil die Servos nichts zurückmelden"; color="#C9D5E2"; style=rounded;
+    d1 [label="Marker am\nGreifer", color="#007A99", penwidth=1.6];
+    d2 [label="Ist-Ort aus\ndem Bild"];
+    d3 [label="Abweichung\nSoll gegen Ist", color="#C25E0F", penwidth=1.6];
+    d4 [label="Streuung über\nviele Anfahrten", color="#0B8A3E", penwidth=1.6]; }
+  a1 -> a2 -> a3 -> a4 -> a5;
+  b1 -> b2 -> b3 -> b4 -> b5;
+  c1 -> c2 -> c3 -> c4;
+  d1 -> d2 -> d3 -> d4;
+  {rank=same; a1; a2; a3; a4; a5}  {rank=same; b1; b2; b3; b4; b5}
+  {rank=same; c1; c2; c3; c4}  {rank=same; d1; d2; d3; d4}
+  a1 -> b1 [style=invis];  b1 -> c1 [style=invis];  c1 -> d1 [style=invis];
+}

@@ -1,0 +1,282 @@
+{
+ "quelle": "data/hand_messung_20261212_170518.csv",
+ "positionen": [
+  {
+   "halt": 2,
+   "ziel_marker_mm": [
+    -3.7,
+    132.4,
+    50.0
+   ],
+   "schritte": [
+    {
+     "befehl_mm": [
+      -3.8,
+      157.4,
+      15.0
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1560,
+      779,
+      2320
+     ],
+     "marker_ist_mm": [
+      5.9,
+      133.2,
+      62.8
+     ],
+     "fehler_mm": 16.0
+    },
+    {
+     "befehl_mm": [
+      -12.4,
+      145.6,
+      5.2
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1597,
+      645,
+      2320
+     ],
+     "marker_ist_mm": [
+      -3.5,
+      133.4,
+      59.8
+     ],
+     "fehler_mm": 9.9
+    },
+    {
+     "befehl_mm": [
+      -12.7,
+      145.6,
+      5.4
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1597,
+      645,
+      2320
+     ],
+     "marker_ist_mm": [
+      -3.5,
+      133.4,
+      60.0
+     ],
+     "fehler_mm": 10.0
+    },
+    {
+     "befehl_mm": [
+      -12.6,
+      139.6,
+      5.4
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1598,
+      592,
+      2296
+     ],
+     "marker_ist_mm": [
+      -4.1,
+      131.8,
+      64.3
+     ],
+     "fehler_mm": 14.3
+    },
+    {
+     "befehl_mm": [
+      -12.5,
+      146.2,
+      5.1
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1597,
+      651,
+      2324
+     ],
+     "marker_ist_mm": [
+      -2.9,
+      122.2,
+      49.6
+     ],
+     "fehler_mm": 10.2
+    }
+   ]
+  },
+  {
+   "halt": 3,
+   "ziel_marker_mm": [
+    156.5,
+    -29.9,
+    55.4
+   ],
+   "schritte": [
+    {
+     "befehl_mm": [
+      189.5,
+      -29.7,
+      20.4
+     ],
+     "begrenzt": false,
+     "pulse_us": [
+      588,
+      834,
+      2317
+     ],
+     "marker_ist_mm": [
+      147.7,
+      -26.7,
+      68.9
+     ],
+     "fehler_mm": 16.4
+    },
+    {
+     "befehl_mm": [
+      180.3,
+      -32.7,
+      9.9
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      579,
+      723,
+      2325
+     ],
+     "marker_ist_mm": [
+      146.5,
+      -33.1,
+      60.4
+     ],
+     "fehler_mm": 11.6
+    },
+    {
+     "befehl_mm": [
+      180.2,
+      -29.8,
+      9.9
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      588,
+      722,
+      2325
+     ],
+     "marker_ist_mm": [
+      146.5,
+      -33.1,
+      60.5
+     ],
+     "fehler_mm": 11.7
+    },
+    {
+     "befehl_mm": [
+      178.2,
+      -27.3,
+      8.8
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      596,
+      700,
+      2321
+     ],
+     "marker_ist_mm": [
+      145.4,
+      -32.9,
+      60.9
+     ],
+     "fehler_mm": 12.8
+    },
+    {
+     "befehl_mm": [
+      189.4,
+      -24.8,
+      19.3
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      603,
+      833,
+      2323
+     ],
+     "marker_ist_mm": [
+      148.7,
+      -25.6,
+      64.6
+     ],
+     "fehler_mm": 12.8
+    }
+   ]
+  },
+  {
+   "halt": 4,
+   "ziel_marker_mm": [
+    -2.4,
+    78.5,
+    55.6
+   ],
+   "schritte": [
+    {
+     "befehl_mm": [
+      -2.2,
+      118.5,
+      20.6
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1553,
+      503,
+      2134
+     ],
+     "marker_ist_mm": [
+      3.8,
+      100.7,
+      63.9
+     ],
+     "fehler_mm": 24.5
+    },
+    {
+     "befehl_mm": [
+      -9.5,
+      116.3,
+      24.3
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1590,
+      500,
+      2101
+     ],
+     "marker_ist_mm": [
+      -3.9,
+      98.4,
+      68.9
+     ],
+     "fehler_mm": 23.9
+    },
+    {
+     "befehl_mm": [
+      -8.3,
+      108.4,
+      38.0
+     ],
+     "begrenzt": true,
+     "pulse_us": [
+      1585,
+      500,
+      1988
+     ],
+     "marker_ist_mm": [
+      -4.4,
+      89.8,
+      81.1
+     ],
+     "fehler_mm": 28.0
+    }
+   ]
+  }
+ ]
+}

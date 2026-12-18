@@ -1,0 +1,6 @@
+winkel_grad;radius_mm;x_mm;y_mm;z_soll_mm;ergebnis;begrenzung;dreh_us;links_us;rechts_us;gefahren;z_gemessen_mm;bemerkung
+90.0;147.0;-3.1;116.4;15.0;AUSSER_ENDANSCHLAG;Achse 1 < 500 µs (beta -81.8° < -79.4°);nan;nan;nan;nein;;
+90.0;151.0;-3.1;120.4;15.0;OK;;1558;502;2181;ja;16.0;Geodreieck, Ablesung von Hand
+90.0;154.0;-3.1;123.4;15.0;OK;;1558;517;2190;ja;;
+90.0;157.0;-3.1;126.4;15.0;OK;;1558;532;2199;ja;;
+90.0;160.0;-3.1;129.4;15.0;AUSSER_ENDANSCHLAG;Achse 2 > 2200 µs (alpha Tabelle 25.7° < 26.4°);nan;nan;nan;nein;;

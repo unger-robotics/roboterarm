@@ -1,0 +1,16 @@
+winkel_grad;radius_mm;x_mm;y_mm;z_soll_mm;ergebnis;begrenzung;dreh_us;links_us;rechts_us;gefahren;z_gemessen_mm;bemerkung
+45.0;153.0;105.6;82.7;16.0;AUSSER_ENDANSCHLAG;Achse 1 < 600 µs (beta -72.4° < -71.3°);nan;nan;nan;nein;;
+45.0;160.0;110.5;87.6;16.0;OK;;1069;652;2256;ja;15.0;nachgetragen aus der Eingabe '15 mm' (Programm las die Einheit nicht)
+45.0;170.0;117.6;94.7;16.0;OK;;1069;751;2296;ja;16.0;nachgetragen aus der Eingabe '16 mm' (Programm las die Einheit nicht)
+45.0;180.0;124.7;101.8;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 10.6° < 13.1°);nan;nan;nan;nein;;
+45.0;187.0;129.6;106.7;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 5.3° < 13.1°);nan;nan;nan;nein;;
+90.0;153.0;-2.6;127.5;16.0;AUSSER_ENDANSCHLAG;Achse 1 < 600 µs (beta -72.4° < -71.3°);nan;nan;nan;nein;;
+90.0;160.0;-2.6;134.5;16.0;OK;;1582;652;2256;ja;14.0;nachgetragen aus der Eingabe '14 mm' (Programm las die Einheit nicht)
+90.0;170.0;-2.6;144.5;16.0;OK;;1582;751;2296;ja;17.0;nachgetragen aus der Eingabe '17 mm' (Programm las die Einheit nicht)
+90.0;180.0;-2.6;154.5;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 10.6° < 13.1°);nan;nan;nan;nein;;
+90.0;187.0;-2.6;161.5;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 5.3° < 13.1°);nan;nan;nan;nein;;
+135.0;153.0;-110.8;82.7;16.0;AUSSER_ENDANSCHLAG;Achse 1 < 600 µs (beta -72.4° < -71.3°);nan;nan;nan;nein;;
+135.0;160.0;-115.7;87.6;16.0;OK;;2058;652;2256;ja;14.0;nachgetragen aus der Eingabe '14 mm' (Programm las die Einheit nicht)
+135.0;170.0;-122.8;94.7;16.0;OK;;2058;751;2296;ja;17.0;nachgetragen aus der Eingabe '17 mm' (Programm las die Einheit nicht)
+135.0;180.0;-129.9;101.8;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 10.6° < 13.1°);nan;nan;nan;nein;;
+135.0;187.0;-134.8;106.7;16.0;AUSSER_ENDANSCHLAG;Achse 2 > 2325 µs (alpha Tabelle 5.3° < 13.1°);nan;nan;nan;nein;;

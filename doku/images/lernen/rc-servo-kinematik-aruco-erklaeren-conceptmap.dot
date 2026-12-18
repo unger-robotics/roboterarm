@@ -1,0 +1,37 @@
+digraph conceptmap {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.42, pad=0.15, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fillcolor="#F2F6FA", color="#C9D5E2",
+         fontcolor="#1A2430", fontname="TeX Gyre Pagella", fontsize=14, margin="0.10,0.05"];
+  edge  [color="#5C6E82", fontcolor="#007A99", fontname="TeX Gyre Pagella", fontsize=12,
+         arrowsize=0.7];
+  K  [label="Kegel auf der\nGrundplatte"];
+  B  [label="Kamerabild\n(Pixel)"];
+  PM [label="Passmarken\nArUco 0 bis 3"];
+  H  [label="Homographie", color="#007A99", penwidth=2.2, fontsize=16];
+  KP [label="Kontrollpunkte\nP1 bis P5"];
+  T  [label="Plattenpunkt\n(x | y) in mm"];
+  A  [label="Abstand a zur\nDrehachse"];
+  L  [label="Armlängen\nh₀, r₀, L₁, L₂, d, e"];
+  RK [label="Rückwärts-\nrechnung", color="#007A99", penwidth=2.2, fontsize=16];
+  W  [label="Winkel θ, α, β"];
+  C  [label="Kalibrierung\nje Achse"];
+  PB [label="Pulsbreite"];
+  S  [label="Greifer am\nZielpunkt", color="#0B8A3E", penwidth=1.6];
+  G  [label="Servo meldet\nnichts zurück", color="#C25E0F", penwidth=1.6];
+  {rank=same; K; PM; KP}
+  {rank=same; T; A; L}
+  {rank=same; PB; G}
+  K  -> B  [label=" Kamera nimmt auf"];
+  PM -> H  [label=" 16 Punktpaare"];
+  B  -> H  [label=" Bildpunkt hinein"];
+  KP -> H  [label=" prüfen (T3)", color="#C25E0F", fontcolor="#C25E0F"];
+  H  -> T  [label=" rechnet um"];
+  T  -> RK [label=" Ziel"];
+  A  -> RK [label=" verschiebt"];
+  L  -> RK [label=" gemessen"];
+  RK -> W  [label=" liefert"];
+  W  -> PB [label=" je Achse"];
+  C  -> PB [label=" Gerade"];
+  PB -> S  [label=" stellt ein"];
+  G  -> S  [label=" Ist-Ort offen", color="#C25E0F", fontcolor="#C25E0F"];
+}

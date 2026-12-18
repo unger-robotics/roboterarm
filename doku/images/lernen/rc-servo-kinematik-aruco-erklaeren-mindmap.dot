@@ -1,0 +1,34 @@
+graph mindmap {
+  graph [layout=twopi, root=z, ranksep="1.5 1.35", overlap=false, splines=curved,
+         pad=0.25, bgcolor="white"];
+  node  [shape=plaintext, fontname="TeX Gyre Pagella", fontsize=18, fontcolor="#1A2430"];
+  edge  [penwidth=2];
+  z [label="Vom Bild\nzum Greifer", shape=ellipse, style=filled, fillcolor="#007A99",
+     color="#007A99", fontcolor="white", fontsize=22];
+  a [label="Passmarken", fontcolor="#007A99", fontsize=20];
+  b [label="Homographie", fontcolor="#0B8A3E", fontsize=20];
+  c [label="Kontrollpunkte", fontcolor="#C25E0F", fontsize=20];
+  d [label="Kinematik", fontcolor="#C21E3C", fontsize=20];
+  e [label="Kalibrierung", fontcolor="#0B131E", fontsize=20];
+  f [label="Grenzen", fontcolor="#5C6E82", fontsize=20];
+  z -- a [color="#007A99", penwidth=5]; z -- b [color="#0B8A3E", penwidth=5];
+  z -- c [color="#C25E0F", penwidth=5]; z -- d [color="#C21E3C", penwidth=5];
+  z -- e [color="#0B131E", penwidth=5]; z -- f [color="#5C6E82", penwidth=5];
+  a -- a1 [color="#007A99"]; a1 [label="ArUco"];
+  a -- a2 [color="#007A99"]; a2 [label="Wörterbuch"];
+  a -- a3 [color="#007A99"]; a3 [label="vier Ecken"];
+  b -- b1 [color="#0B8A3E"]; b1 [label="Bild nach Platte"];
+  b -- b2 [color="#0B8A3E"]; b2 [label="16 Punktpaare"];
+  b -- b3 [color="#0B8A3E"]; b3 [label="eine Ebene"];
+  c -- c1 [color="#C25E0F"]; c1 [label="P1 bis P5"];
+  c -- c2 [color="#C25E0F"]; c2 [label="3 mm"];
+  c -- c3 [color="#C25E0F"]; c3 [label="Kontrollmaß"];
+  d -- d1 [color="#C21E3C"]; d1 [label="θ, r, z"];
+  d -- d2 [color="#C21E3C"]; d2 [label="Kosinussatz"];
+  d -- d3 [color="#C21E3C"]; d3 [label="Parallelogramm"];
+  e -- e1 [color="#0B131E"]; e1 [label="Pulsbreite"];
+  e -- e2 [color="#0B131E"]; e2 [label="zwei Stellungen"];
+  f -- f1 [color="#5C6E82"]; f1 [label="Soll statt Ist"];
+  f -- f2 [color="#5C6E82"]; f2 [label="Bogenfehler"];
+  f -- f3 [color="#5C6E82"]; f3 [label="Höhe"];
+}

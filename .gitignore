@@ -1,0 +1,49 @@
+# Virtuelle Umgebung und Python-Cache
+.venv/
+__pycache__/
+*.pyc
+
+# Laufzeitausgaben (werden erzeugt, siehe CLAUDE.md). Rohdaten als CSV und JSON gehören ins Repo
+# (Open Data, doku/20 Abschnitt 2.1); Fotos, Videos und Bilder bleiben lokal.
+data/**
+!data/**/
+!data/**/*.csv
+!data/**/*.json
+plots/
+
+# Obsidian: fensterbezogener Zustand
+doku/.obsidian/workspace*.json
+
+# macOS
+.DS_Store
+
+# LaTeX-Hilfsdateien (latex/Makefile, xelatex)
+*.aux
+*.log
+*.out
+*.toc
+
+# Grafik-PDFs: make erzeugt sie mit rsvg-convert aus der SVG daneben
+# (latex/BUILD-HINWEISE.md §10, Build-Artefakte); versioniert wird nur die SVG.
+doku/images/**/*.pdf
+
+# Rohfotos vom Handy; eingebundene Fotos liegen als JPG unter doku/images/<ordner>/
+*.HEIC
+*.heic
+
+# Aufgabenstellung (Lehrmaterial Loviscach); Quellen liegen außerhalb des Repos
+doku/projekt/RC-Servo-Roboterarm.pdf
+
+# Nur lokal: Anweisungen für Claude Code
+CLAUDE.md
+.claude/
+
+# Unterlagen Dritter (Datenblätter, Anleitungen): nur lokal, Bezugsquellen in doku/datenblatt/README.md
+doku/datenblatt/*.pdf
+doku/datenblatt/*.png
+doku/datenblatt/*.stl
+
+# Nur lokal: KI-Protokoll (Prompts im Wortlaut) und die nachgezeichnete Buchabbildung (Urheberrecht)
+doku/projekt/rc-servo-ki-protokoll.md
+doku/projekt/rc-servo-ki-protokoll.pdf
+doku/images/buecher/schaeuffele-zurawka-v-modell.svg

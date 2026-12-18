@@ -1,0 +1,47 @@
+% ============================================================
+% AMR-VORLAGE für eigenständige XeLaTeX-Dokumente
+% (gleicher Look wie die pandoc-generierten Literaturnotizen)
+%
+% Verwendung in einem Projektordner, z. B. praxis/<projekt>/main.tex:
+%
+%   % !TEX program = xelatex
+%   \documentclass[10pt,a4paper]{article}
+%   \def\AmrPath{../../verstehen/latex/}   % Pfad zu DIESEM Ordner
+%   \input{\AmrPath vorlage}
+%   \title{Mein Titel}
+%   \subtitle{Optionaler Untertitel}
+%   \author{}                               % leer = nur Datum
+%   \date{Stand: Juli 2026}
+%   \begin{document}
+%   \maketitle
+%   \tableofcontents
+%   ...
+%   \end{document}
+%
+% Build: Makefile mit  latexmk -xelatex  (siehe bestehende Projekte)
+% ============================================================
+
+% ---------- Basis-Pakete (entspricht der pandoc-Umgebung) ----------
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{longtable,booktabs,tabularx,multicol}
+\usepackage{microtype}
+
+% ---------- Sprache ----------
+\usepackage{polyglossia}
+\setdefaultlanguage[spelling=new]{german}
+
+% ---------- Verweise ----------
+\usepackage{hyperref}
+
+% ---------- AMR-Stil: Farben, Schriften, Überschriften, Listen,
+%            Tabellen, Zitat-/Code-Panels, Kopf-/Fußzeile, Titel ----------
+\input{\AmrPath amr-notes-style}
+
+% ---------- Zusatz: Hinweis-Box (Merkkasten mit Orange-Akzent) ----------
+% Derselbe Kasten wie die Callouts aus amr-notes-style.tex, Titel in eigener Zeile.
+\newenvironment{hinweisbox}{\begin{callout}{amrorange}{Hinweis}}{\end{callout}}
+\newcommand{\hinweis}[1]{\begin{hinweisbox}#1\end{hinweisbox}}
