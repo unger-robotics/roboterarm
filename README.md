@@ -21,6 +21,17 @@ Die Aufgabe stammt als Idee aus dem Projektrahmen „RC-Servo-Roboterarm“ von 
 
 Hardware-entkoppeltes Python- und Firmware-Repository für **Projekt 2: RC-Servo-Roboterarm** (Stufe 0: Waveshare 17257 + Seeed XIAO ESP32-S3; Stufe 1: 6-DOF SO(101) Follower mit Feetech STS3215; ausbaufähig auf Stufe 2: Leader + Follower).
 
+## Öffentlicher Stand
+
+Dieses Repository ist eine bereinigte Kopie des lokalen Arbeitsstands; die Entwicklung mit voller Historie läuft lokal, hier erscheinen geprüfte Stände. Nicht enthalten sind:
+
+- Unterlagen Dritter: die Aufgabenstellung und die Datenblätter und Anleitungen in `doku/datenblatt/` (dort stehen die Bezugsquellen in `README.md`),
+- das KI-Protokoll mit den Prompts im Wortlaut und eine nachgezeichnete Buchabbildung (Urheberrecht),
+- Fotos und Videos der Messläufe unter `data/` sowie die erzeugten Plots unter `plots/`,
+- lokale Werkzeugeinstellungen.
+
+Code steht unter der MIT-Lizenz, Texte, Grafiken und Messdaten unter CC BY 4.0; Einzelheiten in `LICENSE`.
+
 ## Modulstruktur
 
 ```text
