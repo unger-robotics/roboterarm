@@ -3,7 +3,7 @@ titel: "Messblatt Arm: Längen, Pulsbreiten und Greifer"
 untertitel: "Zum Ausdrucken und Ausfüllen am Aufbau, zu O6, O7 und B4"
 typ: messung
 tags: [rc-servo-roboterarm, messung, kinematik, pulsbreite]
-verwandt: ["[[rc-servo-kinematik-aruco-erklaeren]]", "[[rc-servo-ki-protokoll]]"]
+verwandt: ["[[rc-servo-kinematik-aruco-erklaeren]]"]
 status: entwurf
 ---
 
@@ -13,7 +13,7 @@ status: entwurf
 
 > [!warning] Stand und Marken dieser Notiz
 >
-> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand vom 11.12.2026. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Das KI-Protokoll und die Erklärung „Vom Kamerabild zum Greifpunkt“ liegen seit dem 14.12.2026 ebenfalls im Repo. Pfade wie `roboterarm/…` und `scripts/…`, die Mitschriften unter `firmware/monitor/` und die genannten Commits gehören zum Nachbarprojekt und liegen hier nicht; der Umsetztest heißt hier `experiments/umsetzen.py`. Die Messwerte zu Achse 1 stammen vom MG90S; seit dem 13.12.2026 sitzt dort ein MG996R, die neuen Werte stehen in Dokument 21, Abschnitt „Servotausch an Achse 1“. Die zehn von zehn für B6 vom 11.12.2026 gelten für die damaligen Stellen; nach dem Servotausch gelang der Umsetztest AK-01 am 13.12.2026 zwischen G1 $(0 \mid 144{,}5)$ und A1 $(-87{,}6 \mid 121{,}7)$ zehnmal von zehn (Dokument 21).
+> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand vom 11.12.2026. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Die Erklärung „Vom Kamerabild zum Greifpunkt“ liegt seit dem 14.12.2026 ebenfalls im Repo; das KI-Protokoll (Prompts im Wortlaut) ist nicht veröffentlicht, Verweise darauf nennen nur die Herkunft. Pfade wie `roboterarm/…` und `scripts/…`, die Mitschriften unter `firmware/monitor/` und die genannten Commits gehören zum Nachbarprojekt und liegen hier nicht; der Umsetztest heißt hier `experiments/umsetzen.py`. Die Messwerte zu Achse 1 stammen vom MG90S; seit dem 13.12.2026 sitzt dort ein MG996R, die neuen Werte stehen in Dokument 21, Abschnitt „Servotausch an Achse 1“. Die zehn von zehn für B6 vom 11.12.2026 gelten für die damaligen Stellen; nach dem Servotausch gelang der Umsetztest AK-01 am 13.12.2026 zwischen G1 $(0 \mid 144{,}5)$ und A1 $(-87{,}6 \mid 121{,}7)$ zehnmal von zehn (Dokument 21).
 
 Dieses Blatt ersetzt das Messblatt vom 05.12.2026, das als `druck/rc-servo-messblatt-arm.pdf` vorlag und am 08.12.2026 gelöscht wurde. Von Hand gemessen werden die Längen des Arms und des Koppelgetriebes (Teil A), die Zuordnung der Servos (Teil B) und der Greifer (Teil E); die Gelenkwinkel (Teil C) kommen aus Fotos. Den Drehwinkel der Drehachse und die Lage des Greifpunkts misst die Kamera über Marker 10. Die Messung über Papierkreuze und Sehne entfällt deshalb. Aus den Werten entstehen die Achsentabelle nach F2 (O5), das Spiel des Greifers nach B4 (O6) und die Maße für die Umrechnung.
 

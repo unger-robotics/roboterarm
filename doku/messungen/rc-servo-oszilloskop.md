@@ -3,7 +3,7 @@ titel: "Oszilloskop Siglent SDS1104X-E am Servo-PWM"
 untertitel: "Bedienung, Messungen am PCA9685 und Bildschirmfotos"
 typ: messung
 tags: [rc-servo-roboterarm, oszilloskop, pwm, messtechnik]
-verwandt: ["[[rc-servo-aufgabe-oszillator]]", "[[rc-servo-code-regeln]]", "[[rc-servo-ki-protokoll]]", "[[rc-servo-plaene]]"]
+verwandt: ["[[rc-servo-aufgabe-oszillator]]", "[[rc-servo-code-regeln]]", "[[rc-servo-plaene]]"]
 status: entwurf
 ---
 
@@ -13,7 +13,7 @@ status: entwurf
 
 > [!warning] Stand und Marken dieser Notiz
 >
-> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand vom 03.12.2026. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Das KI-Protokoll liegt seit dem 14.12.2026 ebenfalls im Repo. Das Skript `scripts/oszi_screenshot.py` und der Pfad im Abschnitt zu den Bildschirmfotos gehören zum Nachbarprojekt und liegen hier nicht. Die Notiz beschreibt die Firmware der Etappe 0 mit Einzeichenbefehlen (`n`, `0` bis `3`, `a`, `?`) und `main.cpp` in der damaligen Gliederung; heute läuft Etappe 1 mit dem Zeilenprotokoll aus `firmware/README.md`, und `F_OSZ_HZ` steht in `firmware/lib/pwm/pwm.cpp` (Stand 2026-12-13).
+> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand vom 03.12.2026. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Das KI-Protokoll (Prompts im Wortlaut) ist nicht veröffentlicht. Das Skript `scripts/oszi_screenshot.py` und der Pfad im Abschnitt zu den Bildschirmfotos gehören zum Nachbarprojekt und liegen hier nicht. Die Notiz beschreibt die Firmware der Etappe 0 mit Einzeichenbefehlen (`n`, `0` bis `3`, `a`, `?`) und `main.cpp` in der damaligen Gliederung; heute läuft Etappe 1 mit dem Zeilenprotokoll aus `firmware/README.md`, und `F_OSZ_HZ` steht in `firmware/lib/pwm/pwm.cpp` (Stand 2026-12-13).
 
 Die Notiz zeigt, wie du das Oszilloskop für das Servo-PWM einstellst, was die vier Messungen an Kanal 0 ergeben haben, wie du Bildschirmfotos auf den Mac holst und wie du I$^2$C und CAN mitliest. Die Messwerte stammen aus eigenen Messungen vom 03.12.2026 (Unger 2026), die Gerätedaten aus dem Datenblatt, die Sollwerte aus der Firmware der Etappe 0. Eigene Zusätze der KI tragen die Marke [KI-Ergänzung].
 

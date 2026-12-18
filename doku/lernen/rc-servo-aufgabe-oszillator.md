@@ -3,7 +3,7 @@ titel: "RC-Servo-Roboterarm – Aufgabe Oszillatorabgleich"
 untertitel: "Verständnisprobe nach E7 zur Firmware Etappe 0"
 typ: aufgabe
 tags: [roboterarm, rc-servo, pca9685, firmware, verstaendnisprobe]
-verwandt: ["[[rc-servo-ki-protokoll]]", "[[rc-servo-oszilloskop]]"]
+verwandt: ["[[rc-servo-oszilloskop]]"]
 status: offen
 ---
 
@@ -13,7 +13,7 @@ status: offen
 
 > [!warning] Stand und Marken dieser Notiz
 >
-> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand, den die Zeile oben nennt. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Das KI-Protokoll und der Buchauszug zu Spanner liegen seit dem 14.12.2026 ebenfalls im Repo.
+> Die Notiz stammt aus dem Nachbarprojekt und hat den Stand, den die Zeile oben nennt. Marken wie R6, F7, O5, E6 oder M6 verweisen auf die Notiz `rc-servo-anforderungen`, die es in diesem Repo seit dem 13.12.2026 nicht mehr gibt. Heute gilt: F1 bis F14 heißen `ANF-FW-01` bis `ANF-FW-14` und B7 heißt `ANF-FW-15` (Dokument 17, Abschnitt 4.4), R6 ist `ANF-HW-03`, und die gemessenen Werte stehen in Dokument 21. Die Messreihen M1 bis M6 in Dokument 20 sind etwas anderes als die Zeilen M1 bis M7 der früheren Notiz. Der Buchauszug zu Spanner liegt seit dem 14.12.2026 ebenfalls im Repo; das KI-Protokoll (Prompts im Wortlaut) ist nicht veröffentlicht, Verweise darauf nennen nur die Herkunft.
 >
 > Auch Codeauszüge, Zeilennummern und die Taste `n` zeigen die Firmware von Etappe 0 am 03.12.2026. Heute (Stand 13.12.2026) steht `F_OSZ_HZ = 25848000` in `firmware/lib/pwm/pwm.cpp`, die Prüfung des gelesenen Vorteilers in `firmware/src/pca9685.cpp`. Die Firmware kennt die Taste `n` nicht mehr, nur das Zeilenprotokoll aus `firmware/README.md`.
 
@@ -23,7 +23,7 @@ status: offen
 > - **Quelle „Waveshare (o. J.)“:** Die Angabe \qtyrange{0,5}{2,5}{\milli\second} für $\pm\qty{90}{\degree}$ stammt aus `datenblatt/Waveshare_17257_Robot_Arm_Datenblatt.pdf`. Das ist eine Zusammenstellung ohne Verfasser und Datum, keine Unterlage von Waveshare (vermerkt in `00_INDEX.md`, Zeile `datenblatt/`); als Beleg taugt sie nicht.
 > - **`?` in Aufgabe 3:** Ob `?` in der Firmware von Etappe 0 eine Taste oder ein Befehl war, lässt sich nicht mehr prüfen; ihr Quelltext liegt nicht in diesem Repo. Die Firmware von heute kennt `?` nicht, ihre Befehle stehen in `firmware/README.md`.
 
-Das Aufgabenblatt ist die Verständnisprobe nach E7 zur Firmware aus Etappe 0, wie sie im [[rc-servo-ki-protokoll]] vorgeschlagen ist. Ein Einstellwert (`F_OSZ_HZ`) ändert sich, du sagst die Wirkung vorher und prüfst sie am Oszilloskop und am Arm. Der neue Wert ist seit dem 03.12.2026 eingetragen und gemessen (R16; Messung 2 in [[rc-servo-oszilloskop]]). Die Probe gilt trotzdem: Rechne alle Aufgaben, bevor du eine Lösung aufklappst oder die Spalte Oszilloskop liest, und trag deine Werte in die Tabelle am Ende ein. In Obsidian sind die Lösungen zugeklappt, im PDF stehen sie im Anhang „Lösungen“.
+Das Aufgabenblatt ist die Verständnisprobe nach E7 zur Firmware aus Etappe 0, wie sie im KI-Protokoll (nicht veröffentlicht) vorgeschlagen ist. Ein Einstellwert (`F_OSZ_HZ`) ändert sich, du sagst die Wirkung vorher und prüfst sie am Oszilloskop und am Arm. Der neue Wert ist seit dem 03.12.2026 eingetragen und gemessen (R16; Messung 2 in [[rc-servo-oszilloskop]]). Die Probe gilt trotzdem: Rechne alle Aufgaben, bevor du eine Lösung aufklappst oder die Spalte Oszilloskop liest, und trag deine Werte in die Tabelle am Ende ein. In Obsidian sind die Lösungen zugeklappt, im PDF stehen sie im Anhang „Lösungen“.
 
 ## Ausgangslage
 
