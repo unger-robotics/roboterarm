@@ -1,4 +1,4 @@
-"""OpenCV-Kegelerkennung mit Beleuchtungsnormalisierung, Millimeterpapier-Filter & Set-of-Mark.
+r"""OpenCV-Kegelerkennung mit Beleuchtungsnormalisierung, Millimeterpapier-Filter & Set-of-Mark.
 
 Kombiniert gezielt die vier übertragbaren Vision-Ergebnisse aus den ausgewerteten
 Abschlussarbeiten für die 6 Holzspielkegel (24 x 12 mm, ANF-HW-02):

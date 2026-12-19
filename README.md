@@ -50,7 +50,8 @@ roboterarm/
 │   ├── datenblatt/                          # HAT, PCA9685, RT9193, MP1584, I²C, Waveshare 17257, XIAO, Stativ, Lampe
 │   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/
 ├── Makefile                                 # baut die PDFs der Notizen in doku/<ordner>/ und von doku/docs/01_ bis 21_ (pandoc + xelatex)
-├── latex/                                   # Style, Lua-Filter, Schriften; Stolpersteine in BUILD-HINWEISE.md
+├── latex/                                   # Style, Lua-Filter, Schriften; Stolpersteine in BUILD-HINWEISE.md;
+│                                            #   Werkzeuge gleich mit den Repositorys schreiben_md_pdf und logo (abgeglichen 19.12.2026)
 ├── config/
 │   ├── waveshare_4dof.yaml                  # Stufe 0: gemessene Kinematik, 12 V / 1,4 A, XIAO ESP32-S3, Vision, LLM
 │   └── so101_follower.yaml                  # Stufe 1: 6-DOF SO(101), 12 V STS3215, Block-Read, Peephole, LLM
