@@ -4,13 +4,17 @@ Lizenzen dieses Repositorys
 1. Code: MIT-Lizenz
    ai/, drivers/, experiments/, firmware/, vision/, tests/, config/,
    templates/*.py, requirements.txt, Makefile, latex/Makefile, latex/*.lua,
-   latex/*.py, latex/*.tex, latex/amr-code.theme und latex/fonts.conf.
+   latex/*.py, latex/*.tex, latex/amr-code.theme, latex/fonts.conf und
+   Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py.
 
 2. Texte, Grafiken und Messdaten: Creative Commons Namensnennung 4.0
    International (CC BY 4.0)
    README.md, doku/** (Notizen, daraus gebaute PDFs, Fotos, SVG-Pläne),
    data/** (Rohdaten als CSV und JSON), templates/*.csv, latex/*.md,
-   latex/literatur.bib und latex/AMR-Dashboard-Farbdesign.pdf.
+   latex/literatur.bib, latex/AMR-Dashboard-Farbdesign.pdf und
+   Konstruktion-3D-Druck/** außer berechnen.py (Lernblatt als md und html,
+   CAD-Modelle als .FCStd, .step und .3mf, Zeichnungen als PDF und SVG-Vorlage,
+   FEM-Daten als .inp, .csv, .json und .npz).
    Lizenztext: https://creativecommons.org/licenses/by/4.0/legalcode.de
    Namensnennung: Jan Unger
 

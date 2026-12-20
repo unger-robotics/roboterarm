@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welches Wissen braucht man für die Konstruktion von Robotikteilen?</title><meta name="description" content="Praxisleitfaden für die Konstruktion am RC-Servoarm mit Biegerechner, 12 Lernmodulen, Zeichnungen, FEM-Vergleich und Lesepfad.">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#163449;--body:#243f52;--accent:#066e64;--muted:#4b6473;--line:#d5e2e5;--pale:#eaf5f3;--canvas:#f1f5f6;--anchor:78px;font:17px/1.6 "Open Sans","Segoe UI",system-ui,sans-serif}
+html{scroll-padding-top:var(--anchor);background:var(--canvas);color:var(--body)}
+body{margin:0}
+a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#8bbdb6;overflow-wrap:anywhere}
+a:hover,a:active{color:#a63f18;text-decoration-color:currentColor}
+:focus-visible{outline:3px solid #df8035;outline-offset:3px}
+a,button,input,summary{touch-action:manipulation}
+button,input,select{font:inherit}
+button,summary,select{cursor:pointer}
+[hidden]{display:none!important}
+.skip{position:absolute;left:1rem;top:-150px;background:white;padding:10px;z-index:20}
+.skip:focus{top:1rem}
+.topbar{position:sticky;top:0;background:#142f45;color:#fff;z-index:8;border-bottom:3px solid #199786}
+.bar,.layout{max-width:1450px;margin:auto;padding-inline:clamp(20px,3vw,54px)}
+.bar,.brand,.topnav,.brandmark,.toc-toggle{display:flex;align-items:center}
+.bar{gap:1.55rem;min-height:61px}
+.brand,.topnav a,.toc-toggle,.brand:hover,.toc-toggle:hover{color:white;text-decoration:none}
+.brand{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:720;gap:.72rem;margin-right:auto}
+.brandmark{width:26px;height:26px;color:#67d1bf}
+.topnav{gap:1.35rem}
+.topnav a,.toc-toggle{font-size:.86rem}
+.topnav a:hover,.toc-toggle:hover{color:#94edda;text-decoration:underline}
+.toc-toggle{gap:.42rem;background:none;border:0;padding:10px 0;display:none}
+.layout{display:grid;grid-template-columns:222px minmax(0,1fr);gap:clamp(20px,2.4vw,36px);padding-block:29px 64px}
+aside{min-width:0;align-self:start;position:sticky;top:88px;max-height:calc(100vh - 106px);max-height:calc(100dvh - 106px);overflow-y:auto;scrollbar-width:thin;padding:6px 6px 12px 0}
+.side-title,.small,.eyebrow{font-size:.71rem;font-weight:750;color:var(--accent);text-transform:uppercase;letter-spacing:.12em}
+.side-title{padding:.35rem 0 .45rem .68rem}
+.side-nav a{color:#274555;text-decoration:none;font-size:.86rem;line-height:1.4;display:flex;align-items:baseline;gap:.64rem;border-left:3px solid transparent;padding:.57rem .52rem;font-weight:560}
+.side-nav a span{font-size:.75rem;color:#54727e;min-width:1.10rem;font-variant-numeric:tabular-nums}
+.side-nav a:hover,.side-nav a[aria-current]{background:#dfefec;color:#005e55;border-color:#0a8172}
+.side-nav a[aria-current]{font-weight:730}
+.side-nav a[aria-current] span{color:var(--accent)}
+.side-nav + .side-nav{padding-top:.75rem;margin-top:.85rem;border-top:1px solid #cbdbdf}
+.side-nav.quick a{padding:.42rem .65rem;font-size:.82rem;color:#00665f}
+main{min-width:0;background:white;box-shadow:0 2px 14px #14384d08;border:1px solid #e0eaed;border-radius:12px;padding:clamp(26px,3.8vw,60px)}
+h1,h2,h3,h4{color:var(--ink);font-weight:730;line-height:1.23;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:-.025em;break-after:avoid;break-inside:avoid}
+h1{font-size:clamp(1.95rem,3.1vw,2.75rem);letter-spacing:-.047em;margin:.31em 0 .21em;line-height:1.13}
+h2{font-size:1.62rem;margin:2.35em 0 .7em;border-top:2px solid #c1d9da;padding-top:1.15em}
+h3{font-size:1.23rem;color:#08695f;margin:1.8em 0 .6em}
+h4{font-size:1.07rem;margin:1.55em 0 .6em}
+strong,b{color:var(--ink)}
+p{margin:.85em 0}li{margin:.4em 0}p,li,td,th{overflow-wrap:anywhere;orphans:3;widows:3}
+ul,ol{padding-left:1.35rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(202px,1fr);gap:1.5rem;align-items:center;margin-bottom:1.4rem}
+.hero svg{width:100%;display:block}
+.subtitle{margin:.45rem 0 1.15rem;line-height:1.4;font-weight:520;color:var(--muted);font-size:1.1rem}
+.hero .hook{line-height:1.45;margin:0;font-size:1.03rem}
+.eyebrow{letter-spacing:.09em}
+.intro{font-size:1rem;line-height:1.65}
+.note,.waypoint,.mini{padding:1rem 1.2rem;background:#edf7f5;border-left:4px solid #118777}
+.note{font-size:.92rem;margin:1.05rem 0 1.6rem}
+.meta{color:var(--muted);font-size:.84rem;margin:.75rem 0 .8rem}
+
+
+.jump{font-size:.91rem;line-height:2.05}
+
+code,pre{font: .88em/1.5 ui-monospace,Menlo,"DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f4;color:#20465a}
+code{border-radius:3px;padding:.06em .15em}
+pre{padding:1em}
+.wide{overflow-x:auto;max-width:100%;margin:1rem 0 1.42rem;border-radius:7px;border:1px solid #ccdcdf;overscroll-behavior-x:contain}
+table{width:100%;border-spacing:0;border-collapse:separate;font-size:.88rem;text-align:left;line-height:1.48;font-variant-numeric:tabular-nums}
+td,th{vertical-align:top;padding:.75em .83em}
+td{border-bottom:1px solid var(--line);hyphens:auto}
+tr:last-child td{border-bottom:none}
+thead{display:table-header-group}
+th{background:#1b3d52;color:white;font-size:.94em;font-weight:640}
+th strong,th a{color:white}
+td:first-child{font-weight:590;color:var(--ink)}
+td a{font-weight:560}
+tr:nth-child(even) td{background:#f3f8f8}
+tr:hover td{background:#eff7f5}
+table.layout3:not(.nums) td:first-child{width:24%}
+table.layout3:not(.nums) td:nth-child(2){width:35%}
+table.layout4:not(.nums) td:first-child{width:19%}
+table.layout4:not(.nums) td:nth-child(2){width:21%}
+table.layout4:not(.nums) td:nth-child(3){width:31%}
+.layout5 td:first-child{width:18%}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.nums td{hyphens:none}
+.nums.layout7{min-width:720px}
+.nums.layout6{min-width:610px}
+table.layout5.nums{min-width:550px}
+table.layout4.nums{min-width:485px}
+.wide[tabindex]{scrollbar-color:#97b9ba #eff6f6;scrollbar-width:thin}
+math{font-size:1.03em}
+.math-line{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15em 0;line-height:1.1}
+.math-line.block{display:block;text-align:center;padding:1em .6em;background:#f2f7f8;margin:.8rem 0}
+.math-line.block math{min-width:max-content;margin:auto}
+.filter,.experiment{border:1px solid #bed9d6;border-radius:8px;background:#f2f9f8;padding:1rem 1.25rem;margin:1rem 0 1.5rem;break-inside:avoid}
+.filter{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+
+
+
+
+.js-only{display:none}
+
+.enhanced .controls{display:flex}
+.btn{color:var(--accent);border:1px solid #a7cbc5;background:#fff;border-radius:5px;font-weight:630;font-size:.86rem;padding:.58rem .75rem;min-height:42px}
+.btn:hover{background:#deefec}
+.experiment{line-height:1.45}
+.experiment h4{margin:.18rem 0 .42rem}
+.experiment p{font-size:.88rem;margin:.55rem 0}
+.controls{align-items:center;gap:.35rem 1rem;flex-wrap:wrap;margin-top:.95rem;font-size:.9rem}
+.controls label{display:flex;flex-direction:column;flex:1 1 150px;color:var(--ink);font-weight:570}
+.controls input[type=range]{width:100%;margin:0;accent-color:var(--accent);min-height:42px}
+.controls .v{float:right;color:#03685e;font-variant-numeric:tabular-nums}
+.readouts{display:flex;gap:.7rem 2rem;flex-wrap:wrap;border-top:1px solid #ccdfdf;padding-top:.82rem}
+.readouts div{font-size:.8rem;flex:auto;color:var(--muted)}
+.readouts strong{display:block;font-size:1.18rem;line-height:1.38;color:#006559;font-variant-numeric:tabular-nums}
+.experiment svg{width:100%;display:block;max-width:710px;height:auto;margin:.45rem auto}
+.foot{border-top:1px solid var(--line);padding-top:1.3rem;display:flex;flex-wrap:wrap;gap:.75rem 1.3rem;font-size:.88rem;margin-top:2.5rem}
+.foot a:last-child{margin-left:auto}
+@media(min-width:1051px){.compactonly{display:none}}
+@media screen and (max-width:1180px){
+.layout{grid-template-columns:196px minmax(0,1fr);gap:19px}
+main{padding:30px}
+.eyebrow{font-size:.675rem}
+td,th{padding:.7em}
+}
+@media screen and (max-width:1050px){
+.layout{display:block;padding:18px}
+main{max-width:970px;margin:auto}
+aside{display:none}
+.toc-toggle{display:flex}
+.bar{min-height:57px}
+.topnav{font-size:.8rem}
+
+aside:target,.enhanced aside.open{display:block;position:fixed;top:62px;left:auto;right:10px;width:min(380px,calc(100% - 20px));max-height:calc(100vh - 78px);max-height:calc(100dvh - 78px);border:1px solid var(--line);padding:10px;background:white;box-shadow:0 12px 35px #0e2d4540;border-radius:7px;z-index:9}
+.enhanced aside:not(.open){display:none}
+.side-nav a,.side-nav.quick a{min-height:44px;align-items:center}
+}
+@media screen and (max-width:830px){
+:root{font-size:16px}
+.bar{gap:1.2rem}
+.topnav{gap:1rem}
+.hero{gap:.85rem;grid-template-columns:minmax(0,1.2fr) minmax(205px,.9fr)}
+main{padding:26px}
+.brand{font-size:.71rem}
+}
+@media screen and (max-width:720px){
+.layout{padding:0}
+main{border:0;border-radius:0;padding:22px clamp(16px,4.7vw,32px) 42px}
+.topnav{display:none}
+.bar{padding-inline:1.2rem}
+h2{font-size:1.42rem}
+h3{font-size:1.17rem}
+.hero{display:block}
+.hero svg{margin:1.1rem auto 0;max-width:325px}
+.subtitle{font-size:1rem}
+h1{font-size:2rem}
+.note,.experiment,.filter{padding:1rem}
+table{font-size:.93rem}
+table.stack,table.stack tbody,table.stack tr,table.stack td{width:100%!important;display:block}
+table.stack thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+table.stack td{padding:.38rem .85rem .55rem;border:none;text-align:left!important}
+table.stack td:before{display:block;content:attr(data-label);font-weight:650;font-size:.77rem;letter-spacing:.015em;color:#476679;margin-bottom:.12rem}
+table.stack td:first-child{padding:.68rem .85rem;background:#e6f3f1!important;box-shadow:none;font-size:1.03em}
+table.stack tr{border-bottom:1px solid var(--line);padding-bottom:.42rem}
+table.stack tr:last-child{border:0}
+table.stack td:not(:first-child){background:white}
+table.books code{display:inline-block;padding-inline:.5em}
+table.books td:first-child a{padding:.32rem 0}
+table.nums{font-size:.87rem}
+table.nums.layout3{min-width:405px}
+
+}
+@media screen and (max-width:395px){.brand{letter-spacing:.075em;font-size:.66rem}.brandmark{width:22px}.toc-toggle{font-size:.8rem}.bar{gap:.42rem}.hero svg{max-width:274px}.bar{padding-inline:.95rem}}
+@page{size:A4;margin:16mm 14mm 17mm}
+@media print{
+:root{font:10.1pt/1.42 "Open Sans",Arial,sans-serif;color:black;background:white;--anchor:0}
+body,main,.layout{margin:0;padding:0;box-shadow:none;border:0;background:white;display:block}
+aside,aside:target,.topbar,.foot,.skip,.controls,.filter,.filter[hidden],.enhanced .filter,.enhanced .controls,.compactonly,.skip,.jump{display:none!important}
+.hero{display:grid;grid-template-columns:1.45fr 1fr}
+.hero svg{max-width:65mm}
+h1{font-size:21pt}h2{font-size:16pt;margin:7mm 0 3mm;padding-top:4mm;break-before:page}
+h3{font-size:12pt;margin-top:5mm}h4{font-size:11pt}
+#orientierung-im-projekt,#abschluss-einer-lerneinheit,#quellen-zum-konstruktionsvergleich{break-before:auto}
+table,table.nums,table.books{font-size:8.6pt!important;min-width:0!important;line-height:1.34}
+td,th{padding:1.75mm 1.5mm}
+tr,table.stack tr,svg,.note,.experiment{break-inside:avoid}
+.wide,.math-line,.math-line.block{overflow:visible}
+.wide{border-radius:0}
+.math-line.block math{min-width:0}
+thead{display:table-header-group}
+th{background:#e5efee;color:#15394a}
+td,th{border-bottom:1px solid #b1c8cc}
+a{color:#115757;text-decoration:none}
+table.stack{display:table!important}table.stack tbody{display:table-row-group!important}
+table.stack thead{display:table-header-group!important;position:static;clip-path:none;width:auto;height:auto}
+table.stack tr{display:table-row!important;padding:0}table.stack td{display:table-cell!important;width:auto!important;padding:1.55mm!important}
+table.stack td:before{display:none!important}
+
+h3[hidden]{display:block!important}
+}
+
+.hero h1{font-size:clamp(1.84rem,2.85vw,2.46rem);line-height:1.13}
+.hero .hook{margin-top:1.15rem;font-size:1.01rem;line-height:1.53}
+.hero .hook strong{font-weight:550;color:var(--muted)}
+.hero{margin-bottom:1.4rem}
+.bar .brand{font-size:.77rem}
+.side-nav a{font-size:.85rem}
+.side-nav a span{min-width:1.2rem}
+main{hyphens:auto}
+main a,main code,.eyebrow,main h1,main h2,main h3{hyphens:manual}
+blockquote{border-left:4px solid #0e8877;background:#eff8f6;padding:1.05rem 1.25rem;margin:1.5rem 0}
+blockquote p{margin:0}
+.startbox{background:#e8f4f1}
+.startbox strong{color:#006459}
+.notes{display:flex;flex-wrap:wrap;gap:.45rem 1.5rem;margin:.9rem 0 1.6rem}
+.notes a{font-weight:650;font-size:.88rem;text-decoration-color:#8fc7bd}
+.experiment h4{font-size:1.29rem;line-height:1.35;letter-spacing:-.02em}
+.controls .presets{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.experiment svg{height:auto;max-height:none;max-width:660px}
+.experiment .comparison{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin:1rem 0 .4rem;background:white;border-left:4px solid #117d70;padding:.8rem 1rem}
+.comparison span{display:block}
+.experiment .comparison[data-out="yes"]{border-color:#ad491f}
+.comparison strong{color:var(--accent)}
+.comparison[data-out="yes"] strong{color:#973a17}
+.readouts strong{font-size:1.09rem}
+.meta{line-height:1.5}
+.experiment .reserve{font-size:.84rem;margin:.7rem 0}
+.math-line.block{scrollbar-width:thin}
+.experiment .testbed{font-size:.87rem;font-weight:650;color:#0c5d56}
+.legend{font-size:.81rem;color:#355667;line-height:1.35;display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:.1rem 0 .8rem}
+.legend span{display:flex;align-items:center;gap:.38rem}
+.legend i{display:inline-block;width:25px;border-top:3px solid #05766b}
+.legend span:nth-child(2) i{border-top:2px dashed #7e9ba8}
+.legend span:last-child i{border-top:2px dotted #b34721}
+table.modules tr td:first-child a{color:var(--accent)}
+table.layout4.modules tr td:nth-child(2){width:14%}
+table.layout4.modules tr td:nth-child(3){width:34%}
+.nums td{hyphens:auto}
+.nums td[style*="right"]{white-space:nowrap}
+table.sim{min-width:605px}
+table.sim td:first-child{width:11%}
+table.sim td:nth-child(2){width:28%}
+table.sim td:nth-child(3){width:16%}
+table.sim td:nth-child(4){width:21%}
+table.working tr:nth-child(2) td{background:#e6f4f1}
+table.working tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 #087568}
+@media screen and (max-width:820px){.hero .hook{font-size:1rem}.hero h1{font-size:1.85rem}.topnav{gap:.93rem}.brand{letter-spacing:.085em}.experiment .comparison{display:block}.controls .presets{flex:1 0 100%}}
+@media screen and (max-width:720px){.hero h1{font-size:clamp(1.75rem,7.3vw,2.1rem)}.bar .brand{font-size:.71rem}.controls label{flex:1 0 100%}.controls .presets{margin-bottom:.55rem}.experiment .btn{font-size:.84rem;padding:.38rem .55rem}.hero svg{max-width:330px}.topnav{display:none}.experiment .comparison{padding:.75rem}.readouts{gap:.62rem}.readouts div{min-width:120px}.readouts strong{font-size:1rem}.experiment .legend{font-size:.76rem}.bar{gap:.65rem}.jump{font-size:.91rem}table.stack td{background:white!important}.notes a{padding:.34rem 0}.experiment{padding:.97rem}.math-line.block{font-size:.94rem}.wide{border-radius:5px}}
+@media screen and (max-width:370px){.bar .brand{font-size:.63rem;letter-spacing:.05em}.bar{padding:0 12px}.hero h1{font-size:1.65rem}.hero svg{max-width:280px}.experiment .btn{min-height:44px}}
+@media print{.hero h1{font-size:20pt}.hero .hook{font-size:10.4pt}.notes,.noprint{display:none!important}.experiment svg{max-width:125mm}.hero,.experiment,.startbox{break-inside:avoid}h2{break-before:page}blockquote{padding:2mm 3mm}table.sim{min-width:0!important}.wide{break-inside:auto}.hero h1{color:#142f45}.readouts strong{font-size:10pt}.comparison{border-top:1px solid #217472}.readouts{gap:4mm}.math-line.block{padding:1.4mm}.topbar{display:none}}
+</style></head>
+<body id="oben"><a class="skip" href="#plan">Zum Leitfaden</a>
+<header class="topbar"><div class="bar"><a class="brand" href="#oben"><svg class="brandmark" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 27H17M5 27L7 21H12L14 27M8 16L13 7M12 17L17 9M18 7L24 12M25 10L28 14L26 18M23 13L22 16L24 19"/><circle cx="9.5" cy="18.5" r="3.3"/><circle cx="15.5" cy="6" r="3.3"/></svg>Robotik &nbsp;/&nbsp; Konstruktion</a><nav class="topnav" aria-label="Schnellzugriff"><a href="#balkenrechner">Biegerechner</a><a href="#8-weiterbildungsplan-in-zwölf-modulen">Lernmodule</a><a href="#9-lesepfad-und-quellen">Lesepfad</a></nav><a class="toc-toggle" id="tocKnopf" aria-controls="inhalt" aria-expanded="false" href="#inhalt"><svg width="18" height="14" viewBox="0 0 18 14" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M0 1H18M0 7H18M0 13H18"/></svg>Inhalt</a></div></header>
+<div class="layout"><aside id="inhalt"><nav class="side-nav primary" aria-label="Kapitel"><div class="side-title">Inhalt</div><a href="#oben"><span>00</span>Einstieg</a><a href="#1-vom-greifer-zur-kraft-am-gelenk"><span>01</span>Kraft am Gelenk</a><a href="#2-mathematik-physik-und-bewegung"><span>02</span>Mathematik und Physik</a><a href="#3-steifigkeit-festigkeit-und-lebensdauer"><span>03</span>Biegung und Festigkeit</a><a href="#4-maschinenelemente-und-konstruktionslehre"><span>04</span>Maschinenelemente</a><a href="#5-werkstoffwahl-und-3d-druck"><span>05</span>Filamente und Druck</a><a href="#6-freecad-technische-zeichnung-und-fem"><span>06</span>Zeichnung und FEM</a><a href="#7-werkzeuge-und-dateiformate"><span>07</span>Werkzeuge und Normen</a><a href="#8-weiterbildungsplan-in-zwölf-modulen"><span>08</span>Die zwölf Module</a><a href="#9-lesepfad-und-quellen"><span>09</span>Lesepfad und Quellen</a></nav>
+<nav class="side-nav quick" aria-label="Praxis"><div class="side-title">Praxis am Arm</div><a href="#balkenrechner">Biegerechner</a><a href="#was-liegt-im-freecad-paket-vor">FreeCAD-Paket</a><a href="#messblatt-für-den-ersten-biegeversuch">Messblatt</a></nav></aside>
+<main id="plan"><div class="hero"><div><div class="eyebrow">Praxisleitfaden &nbsp;/&nbsp; 20. Dezember 2026</div>
+<h1 id="welches-wissen-braucht-man-für-die-konstruktion-von-robotikteilen">Welches Wissen braucht man für die Konstruktion von Robotikteilen?</h1><p class="hook"><strong>Wie muss ein Armglied ausgelegt sein, damit der Greifer auch unter Last seine Position erreicht und die Verbindung über viele Bewegungen zuverlässig hält?</strong></p></div><svg viewBox="0 0 344 221" role="img" aria-labelledby="armskizze" xmlns="http://www.w3.org/2000/svg">
+<title id="armskizze">Versuch M1.3. Von der Schulterachse S bis zur senkrechten Schnur misst der Hebelarm a waagerecht. Am Unterarm hängt die Masse von 14 Gramm.</title>
+<defs>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0 H0 V16" stroke="#d4e5e6" fill="none" stroke-width=".8"/></pattern>
+<pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#77989c" stroke-width=".85"/></pattern>
+<marker id="tip" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 4L0 8Z" fill="#087568"/></marker>
+<marker id="weight" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 4L0 8Z" fill="#b34721"/></marker>
+</defs>
+<rect width="344" height="221" rx="8" fill="#f3f9f8"/><rect x="8" y="8" width="328" height="205" fill="url(#grid)"/>
+<g fill="none" stroke="#508989" stroke-width="1" stroke-dasharray="4 4"><path d="M57 25V157M251 25V169"/></g>
+<path d="M57 31H251" stroke="#087568" stroke-width="1.5" marker-start="url(#tip)" marker-end="url(#tip)"/>
+<g font-family="system-ui,sans-serif" font-weight="600" font-size="12" fill="#00685e"><text x="154" y="23" text-anchor="middle">Hebelarm a</text></g>
+<g stroke="#183d51" stroke-width="2" stroke-linejoin="round">
+<path d="M14 181H102V190H14Z" fill="url(#hatch)" stroke="none"/>
+<path d="M14 181H102M22 181V170H90V181M35 170L43 128H70L79 170Z" fill="#cfe2e4"/>
+<path d="M52 119L139 64L150 83L64 139Z" fill="#dfeced"/>
+<path d="M69 121L133 80" stroke="#80aab0" stroke-width="4" stroke-linecap="round"/>
+<path d="M145 64L291 88L288 105L142 84Z" fill="#a2d8d1"/>
+<path d="M165 76L272 94" stroke="#398f85" stroke-width="3" stroke-linecap="round"/>
+<path d="M290 96L315 100L322 113M313 99L327 92" fill="none" stroke-width="5" stroke-linecap="round"/>
+<circle cx="57" cy="128" r="18" fill="#fff"/><circle cx="57" cy="128" r="9" fill="#b1d5d4"/><circle cx="57" cy="128" r="2" fill="#163a4e"/>
+<circle cx="144" cy="74" r="14" fill="#fff"/><circle cx="144" cy="74" r="6" fill="#b1d5d4"/>
+<circle cx="290" cy="96" r="9" fill="#fff"/><circle cx="290" cy="96" r="3" fill="#b1d5d4"/>
+</g>
+<g fill="none" stroke="#b34721" stroke-width="2"><path d="M251 92V136"/><circle cx="251" cy="92" r="3.5" fill="#fff"/><path d="M251 165V198" marker-end="url(#weight)"/></g>
+<rect x="230" y="134" width="42" height="31" rx="4" fill="#b34721"/>
+<g font-family="system-ui,sans-serif" font-weight="650" font-size="13"><text x="251" y="154" text-anchor="middle" fill="#fff">14 g</text><text x="263" y="195" fill="#a43f1b">F<tspan font-size="9" dy="3">G</tspan></text><text x="26" y="123" fill="#153d54">S</text><text x="203" y="62" fill="#153d54">Unterarm</text></g>
+<path d="M215 66L209 80" fill="none" stroke="#183d51"/>
+<text x="15" y="208" fill="#385e6c" font-family="system-ui,sans-serif" font-size="11">M1.3  ·  Skizze ohne Maßstab</text>
+</svg>
+</div>
+<div class="notes"><a href="#balkenrechner">Biegerechner</a><a href="#was-liegt-im-freecad-paket-vor">FreeCAD-Paket</a><a href="#messblatt-für-den-ersten-biegeversuch">Messblatt</a></div>
+<p class="intro">Am RC-Servoarm lässt sich diese Frage in drei Schritten beantworten. Zuerst klärt eine Messung, wie weit der Greifer nachgibt. Dann zeigt ein einzeln geprüfter Stab, welchen Anteil die Biegung haben kann. Erst am montierten Arm lässt sich beurteilen, wie sich das Bauteil zusammen mit Servo, Gelenken und Greifer verhält.</p>
+<blockquote class="startbox">
+<p><strong>Entscheidung am Beispiel.</strong> Darf sich ein Vollstab bei 2 N Endkraft höchstens 0,50 mm absenken, scheidet die Variante mit 4 mm Dicke rechnerisch aus. Die Variante mit 8 mm erreicht rund 0,39 mm und kommt für den Versuch infrage. Die Grenze ist eine Lernannahme. Wie lange das Druckteil hält, bleibt zu prüfen.</p>
+</blockquote>
+<p>Die mechanische Konstruktion verbindet Maschinenbau, Robotik und Mechatronik. Beim 3D-Druck kommt eine weitere Frage hinzu. Wie verändern Druckrichtung, Wandaufbau und Temperatur die Eigenschaften des fertigen Teils?</p>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Konstruktionsfrage</th>
+<th scope="col">Fachgebiet</th>
+<th scope="col">Ergebnis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Konstruktionsfrage">Wo und in welcher Richtung greifen Kräfte an?</td>
+<td data-label="Fachgebiet">Physik und Statik</td>
+<td data-label="Ergebnis">Freikörperbild mit Kräften und Momenten</td>
+</tr>
+<tr class="even">
+<td data-label="Konstruktionsfrage">Wie weit gibt das Teil nach?</td>
+<td data-label="Fachgebiet">Elastostatik</td>
+<td data-label="Ergebnis">Berechnete und gemessene Verschiebung in mm</td>
+</tr>
+<tr class="odd">
+<td data-label="Konstruktionsfrage">Wo könnte es versagen?</td>
+<td data-label="Fachgebiet">Festigkeitslehre und Werkstoffkunde</td>
+<td data-label="Ergebnis">Kritische Stelle, Lastfall und geeigneter Vergleichswert</td>
+</tr>
+<tr class="even">
+<td data-label="Konstruktionsfrage">Wie passen die Teile zusammen?</td>
+<td data-label="Fachgebiet">Maschinenelemente und Konstruktionslehre</td>
+<td data-label="Ergebnis">Gelenkschnitt, Maße und Toleranzen</td>
+</tr>
+<tr class="odd">
+<td data-label="Konstruktionsfrage">Erreicht der Greifer sein Ziel auch in Bewegung?</td>
+<td data-label="Fachgebiet">Kinematik, Dynamik und Regelung</td>
+<td data-label="Ergebnis">Bahn, Zeitverlauf, Antriebsmoment und Positionsfehler</td>
+</tr>
+<tr class="even">
+<td data-label="Konstruktionsfrage">Wie lässt sich die Funktion wiederholt herstellen?</td>
+<td data-label="Fachgebiet">Fertigung und Messtechnik</td>
+<td data-label="Ergebnis">Druckprofil, Prüfanweisung und Messprotokoll</td>
+</tr>
+</tbody>
+</table></div>
+<p class="jump"><strong>Direkteinstieg</strong> · <a href="#biegeversuch-mit-4-und-8-mm">Biegeversuch</a> · <a href="#welches-filament-passt-zu-welcher-aufgabe">Filamentwahl</a> · <a href="#was-muss-auf-die-zeichnung">Technische Zeichnung</a> · <a href="#was-rechnet-die-fem">FEM</a> · <a href="#8-weiterbildungsplan-in-zw%C3%B6lf-modulen">Zwölf Module</a> · <a href="#messblatt-f%C3%BCr-den-ersten-biegeversuch">Messblatt</a> · <a href="#9-lesepfad-und-quellen">Lesepfad</a></p>
+<h2 id="1-vom-greifer-zur-kraft-am-gelenk">1. Vom Greifer zur Kraft am Gelenk</h2>
+<h3 id="was-die-halteprobe-tatsächlich-zeigt">Was die Halteprobe tatsächlich zeigt</h3>
+<p>Bei der Halteprobe <strong>M1.1 vom 16. Dezember 2026</strong> hing eine Gesamtmasse von 14 g am Greifer. Der wirksame Hebelarm betrug 130 mm. Die beiden Reihen mit jeweils drei Läufen erfassten unterschiedliche Größen.</p>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Messreihe</th>
+<th scope="col">Beobachtung</th>
+<th scope="col">Aussage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Messreihe">A · Höhe und Strom</td>
+<td data-label="Beobachtung">Nach 5 s unter Last sank die abgelesene Höhe von 140 auf 139 mm. Die Netzteilanzeige stieg von 17 auf 18 mA.</td>
+<td data-label="Aussage">Die Messkante bewegte sich um 1 mm. Die Stromanzeige erfasst den gesamten versorgten Aufbau.</td>
+</tr>
+<tr class="even">
+<td data-label="Messreihe">B · Rückstellung</td>
+<td data-label="Beobachtung">Vor der Belastung 141 mm, unter Last 139 mm, 5 s nach Entlastung wieder 141 mm.</td>
+<td data-label="Aussage">Die Absenkung betrug 2 mm. Bei einer Skalenteilung von 1 mm war anschließend kein Restversatz erkennbar.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die beiden Absenkungen bleiben getrennt. Das Lineal erfasst die Bewegung der Messkante am ganzen Arm. Dazu können die Biegung der Glieder, das Spiel im Getriebe, die Nachgiebigkeit der Halterung und die Reaktion des Servos beitragen. Ein separater Biegeversuch hilft, den Anteil des Armglieds einzugrenzen.</p>
+<h3 id="m13--was-ändert-ein-längerer-hebelarm">M1.3 · Was ändert ein längerer Hebelarm?</h3>
+<p>Ein <strong>Freikörperbild</strong> zeigt das gedanklich freigeschnittene Bauteil mit allen äußeren Kräften und Momenten. In der Seitenansicht greift die Gewichtskraft senkrecht nach unten an. Der wirksame Hebelarm <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span> ist der kürzeste Abstand der Schulterachse zur Wirkungslinie dieser Kraft. Bei einer senkrechten Schnur wird er waagerecht gemessen.</p>
+<p>Die Masse umfasst Gewicht, Faden und Schlaufe. Mit der angenommenen Erdbeschleunigung <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mn>9</mn><mo>,</mo><mn>81</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow></mrow><annotation encoding="application/x-tex">g = 9{,}81\,\mathrm{m/s^2}</annotation></semantics></math></span> folgt für die Gewichtskraft</p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>G</mi></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>014</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">g</mi></mrow><mo>⋅</mo><mn>9</mn><mo>,</mo><mn>81</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">/</mi><msup><mi mathvariant="normal">s</mi><mn mathvariant="normal">2</mn></msup></mrow><mo>=</mo><mn>0</mn><mo>,</mo><mn>13734</mn><mspace width="0.167em"></mspace><mi mathvariant="normal">N</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">F_G=m g=0{,}014\,\mathrm{kg}\cdot 9{,}81\,\mathrm{m/s^2}=0{,}13734\,\mathrm{N}.</annotation></semantics></math></span></p>
+<p>Für den Betrag des zusätzlichen Schulterdrehmoments gilt <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>S</mi></msub><mo>=</mo><msub><mi>F</mi><mi>G</mi></msub><mi>a</mi></mrow><annotation encoding="application/x-tex">M_S=F_G a</annotation></semantics></math></span>.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Vergleich · Hebelarm a"><table class="layout3 nums">
+<thead>
+<tr class="header">
+<th style="text-align: right;" scope="col">Hebelarm <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math></span></th>
+<th style="text-align: right;" scope="col">Vorhersage bei 14 g</th>
+<th scope="col">Bedeutung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;" data-label="Hebelarm a">100 mm</td>
+<td style="text-align: right;" data-label="Vorhersage bei 14 g">13,73 N·mm</td>
+<td data-label="Bedeutung">Erster Vergleichspunkt</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;" data-label="Hebelarm a">130 mm</td>
+<td style="text-align: right;" data-label="Vorhersage bei 14 g">17,85 N·mm</td>
+<td data-label="Bedeutung">Stellung aus der Halteprobe</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;" data-label="Hebelarm a">150 mm</td>
+<td style="text-align: right;" data-label="Vorhersage bei 14 g">20,60 N·mm</td>
+<td data-label="Bedeutung">50 % mehr Zusatzmoment als bei 100 mm</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Versuchsauftrag.</strong> Bei gleicher Armstellung die Last an verschiedenen Punkten des Unterarms anbringen. Für jeden Punkt den tatsächlichen Hebelarm, die Höhe vor und unter Last sowie die Höhe nach Entlastung festhalten. Falls ein Kraftmesser die Gewichtslast ersetzt, die Zugrichtung einzeichnen und den senkrechten Abstand zur neuen Wirkungslinie bestimmen. Mit der gemessenen Kraft rechnen.</p>
+<p><strong>Auswertung.</strong> Die Tabelle enthält berechnete Momente. Ein aus denselben Größen erzeugtes Diagramm prüft die Rechnung. Eine unabhängige Beobachtung liefert die gemessene Höhenänderung. Für das gesamte Haltemoment kommen die Eigengewichte der Glieder und des Greifers mit ihren jeweiligen Hebelarmen hinzu.</p>
+<h2 id="2-mathematik-physik-und-bewegung">2. Mathematik, Physik und Bewegung</h2>
+<h3 id="welche-mathematik-wird-zuerst-gebraucht">Welche Mathematik wird zuerst gebraucht?</h3>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Kenntnis</th>
+<th scope="col">Aufgabe am Roboterarm</th>
+<th scope="col">Selbstkontrolle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Kenntnis">Einheiten, Potenzen und Umstellen</td>
+<td data-label="Aufgabe am Roboterarm">Masse in Kraft umrechnen und aus einer zulässigen Absenkung die Dicke bestimmen</td>
+<td data-label="Selbstkontrolle">17,85 N·mm entsprechen 0,01785 N·m.</td>
+</tr>
+<tr class="even">
+<td data-label="Kenntnis">Geometrie und Trigonometrie</td>
+<td data-label="Aufgabe am Roboterarm">Hebelarme aus Längen und Winkeln berechnen</td>
+<td data-label="Selbstkontrolle">Bei senkrechter Gewichtskraft zählt die waagerechte Projektion.</td>
+</tr>
+<tr class="odd">
+<td data-label="Kenntnis">Vektoren und Gleichungen</td>
+<td data-label="Aufgabe am Roboterarm">Kräfte zerlegen und Lagerreaktionen aus dem Gleichgewicht ermitteln</td>
+<td data-label="Selbstkontrolle">Die Summen aller Kräfte und Momente verschwinden im statischen Gleichgewicht.</td>
+</tr>
+<tr class="even">
+<td data-label="Kenntnis">Funktionen und Diagramme</td>
+<td data-label="Aufgabe am Roboterarm">Die Absenkung über Kraft und Dicke auftragen</td>
+<td data-label="Selbstkontrolle">Eine Verdopplung der Kraft verdoppelt im linearen Modell die Absenkung.</td>
+</tr>
+<tr class="odd">
+<td data-label="Kenntnis">Statistik und Messunsicherheit</td>
+<td data-label="Aufgabe am Roboterarm">Wiederholungen, Streuung, Auflösung und systematische Abweichungen beurteilen</td>
+<td data-label="Selbstkontrolle">Mehrere Messungen an einer Probe und mehrere unabhängig gedruckte Proben getrennt auswerten.</td>
+</tr>
+<tr class="even">
+<td data-label="Kenntnis">Matrizen und Koordinatensysteme</td>
+<td data-label="Aufgabe am Roboterarm">Positionen zwischen Gelenk, Greifer und Kamera umrechnen</td>
+<td data-label="Selbstkontrolle">Eine bekannte Stellung vorwärts und rückwärts umrechnen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Kenntnis">Differential- und Integralrechnung</td>
+<td data-label="Aufgabe am Roboterarm">Aus dem Winkelverlauf Geschwindigkeit und Beschleunigung bestimmen, verteilte Lasten zusammenfassen</td>
+<td data-label="Selbstkontrolle">Bei gleichförmiger Drehung um eine feste Achse bleibt die Winkelgeschwindigkeit konstant.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für den Einstieg genügen Einheiten, Algebra und eine maßstäbliche Skizze. Matrizen werden bei mehreren Koordinatensystemen wichtig. Für die spätere Simulation kommen lineare Gleichungssysteme und die numerische Lösung von Bewegungsgleichungen hinzu.</p>
+<h3 id="welche-kräfte-entstehen-beim-anfahren">Welche Kräfte entstehen beim Anfahren?</h3>
+<p><strong>Statik</strong> behandelt den ruhenden Arm. Die Gleichgewichtsbedingungen <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mover><mi>F</mi><mo accent="true">→</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum \vec F=0</annotation></semantics></math></span> und <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>∑</mo><mover><mi>M</mi><mo accent="true">→</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sum \vec M=0</annotation></semantics></math></span> liefern die Lagerreaktionen. Ein außergewöhnlich langer Hebelarm kann auch bei kleiner Nutzlast ein großes Moment erzeugen.</p>
+<p><strong>Kinematik</strong> beschreibt die Bewegung geometrisch. Für zwei Glieder in einer Ebene sei <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">q_1</annotation></semantics></math></span> der Winkel zur Waagerechten und <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mn>2</mn></msub><annotation encoding="application/x-tex">q_2</annotation></semantics></math></span> der zweite Winkel relativ zum ersten Glied. Dann ergeben sich die Koordinaten der Spitze aus</p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><msub><mi>l</mi><mn>1</mn></msub><mo>cos</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>cos</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo></mrow><annotation encoding="application/x-tex">x=l_1\cos q_1+l_2\cos(q_1+q_2),</annotation></semantics></math></span></p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><msub><mi>l</mi><mn>1</mn></msub><mo>sin</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>l</mi><mn>2</mn></msub><mo>sin</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>q</mi><mn>2</mn></msub><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">y=l_1\sin q_1+l_2\sin(q_1+q_2).</annotation></semantics></math></span></p>
+<p><strong>Rechenprobe.</strong> Für zwei angenommene Gliedlängen von je 100 mm und die Winkel 0° und 90° liegt die Spitze bei (100 mm, 100 mm). Bei 0° und 0° liegt sie bei (200 mm, 0 mm). Eine senkrechte Last an der Spitze erzeugt in der zweiten Stellung das doppelte Schulterdrehmoment. Die Beispielmaße sind frei gewählt.</p>
+<p><strong>Dynamik</strong> berücksichtigt zusätzlich die Trägheit. Für einen starren Körper um eine feste Achse beträgt das zur Winkelbeschleunigung benötigte Moment <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>J</mi></msub><mo>=</mo><mi>J</mi><mi>α</mi></mrow><annotation encoding="application/x-tex">M_J=J\alpha</annotation></semantics></math></span>. Dabei ist <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>J</mi><annotation encoding="application/x-tex">J</annotation></semantics></math></span> das Massenträgheitsmoment in kg·m² und <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span> die Winkelbeschleunigung in rad/s². Für mehrere bewegte Glieder kommen Kopplungen zwischen den Gelenken hinzu.</p>
+<p><strong>Mechatronik</strong> verbindet Mechanik, Elektronik und Regelung. Bei identischer Zielstellung einmal langsam und einmal schneller anfahren. Sollwinkel, tatsächliche Spitzenposition, Versorgungsspannung, Strom und Zeit bis zur Beruhigung gemeinsam erfassen. Für die Wiederholgenauigkeit die Streuung der Endpositionen vergleichen. Für die Genauigkeit zusätzlich die Abweichung vom Sollpunkt bestimmen.</p>
+<h2 id="3-steifigkeit-festigkeit-und-lebensdauer">3. Steifigkeit, Festigkeit und Lebensdauer</h2>
+<h3 id="welche-anforderung-ist-entscheidend">Welche Anforderung ist entscheidend?</h3>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Eigenschaft</th>
+<th scope="col">Frage</th>
+<th scope="col">Geeigneter Nachweis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Eigenschaft">Steifigkeit</td>
+<td data-label="Frage">Bleibt die Absenkung im erlaubten Bereich?</td>
+<td data-label="Geeigneter Nachweis">Verschiebung in mm bei festgelegter Last, Temperatur und Zeit</td>
+</tr>
+<tr class="even">
+<td data-label="Eigenschaft">Statische Festigkeit</td>
+<td data-label="Frage">Kommt es zu bleibender Verformung, Riss oder Bruch?</td>
+<td data-label="Geeigneter Nachweis">Beanspruchung mit geeigneten Werkstoff- oder Bauteilwerten derselben Belastungsart vergleichen</td>
+</tr>
+<tr class="odd">
+<td data-label="Eigenschaft">Stabilität</td>
+<td data-label="Frage">Kann ein schlankes, gedrücktes Teil seitlich ausknicken?</td>
+<td data-label="Geeigneter Nachweis">Geometrie, Lagerung, Drucklast und Anfangsverformung untersuchen</td>
+</tr>
+<tr class="even">
+<td data-label="Eigenschaft">Ermüdung</td>
+<td data-label="Frage">Wie verändert sich das Bauteil bei wiederholter Bewegung?</td>
+<td data-label="Geeigneter Nachweis">Definierte Lastwechsel, Anzahl der Zyklen und Abbruchkriterien dokumentieren</td>
+</tr>
+<tr class="odd">
+<td data-label="Eigenschaft">Kriechen</td>
+<td data-label="Frage">Wandert die Greiferspitze unter konstanter Last mit der Zeit?</td>
+<td data-label="Geeigneter Nachweis">Verschiebung über die Haltezeit und Rückstellung nach Entlastung aufzeichnen</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ein Bauteil kann nach dem Entlasten vollständig zurückfedern und während des Greifens trotzdem zu weit nachgeben. Deshalb beginnt die Auslegung mit einer messbaren Anforderung an die Funktion.</p>
+<h3 id="biegeversuch-mit-4-und-8-mm">Biegeversuch mit 4 und 8 mm</h3>
+<p>Für den Vergleich dient ein <strong>Kragarm</strong>, also ein einseitig fest eingespannter Balken mit freiem Ende. Die Kürzel V4 und V8 bezeichnen rechteckige Vollstäbe. Die Dicke <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span> liegt in Biegerichtung. Die folgenden Werte gehören zum separaten Rechenmodell. Sie erlauben keine Aussage über die zulässige Last des realen Servos.</p>
+<div class="wide"><table class="layout2 stack">
+<thead>
+<tr class="header">
+<th scope="col">Eingangsgröße</th>
+<th scope="col">Modellannahme</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Eingangsgröße">Freie Länge <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></span></td>
+<td data-label="Modellannahme">100 mm von der Einspannung bis zum Lastangriff</td>
+</tr>
+<tr class="even">
+<td data-label="Eingangsgröße">Breite <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math></span> und Dicke <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math></span></td>
+<td data-label="Modellannahme">20 mm breit, 4 oder 8 mm dick</td>
+</tr>
+<tr class="odd">
+<td data-label="Eingangsgröße">Endkraft <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math></span></td>
+<td data-label="Modellannahme">Insgesamt 2 N quer zur Längsachse, in der 3D-Rechnung über die freie Stirnfläche verteilt</td>
+</tr>
+<tr class="even">
+<td data-label="Eingangsgröße">Elastizitätsmodul <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></span></td>
+<td data-label="Modellannahme">2 000 N/mm² als angenommener Wert für die Materialsteifigkeit</td>
+</tr>
+<tr class="odd">
+<td data-label="Eingangsgröße">Querkontraktionszahl <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math></span></td>
+<td data-label="Modellannahme">0,35 für die 3D-Rechnung. Sie beschreibt die seitliche Dehnung bei Längsbelastung.</td>
+</tr>
+<tr class="even">
+<td data-label="Eingangsgröße">Gültigkeitsbereich</td>
+<td data-label="Modellannahme">Kleine Verformungen, gleichmäßiger Vollquerschnitt, richtungsunabhängiges und linear elastisches Material. Eigengewicht und Gelenkspiel bleiben unberücksichtigt.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="handrechnung-für-v4">Handrechnung für V4</h3>
+<ol type="1">
+<li><strong>Biegemoment.</strong> An der Einspannung ist das Moment am größten. Sein Betrag ist <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>F</mi><mi>L</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><mn>100</mn><mo>=</mo><mn>200</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">N</mi><mspace width="0.167em"></mspace><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">M=FL=2\cdot100=200\,\mathrm{N\,mm}</annotation></semantics></math></span>.</li>
+<li><strong>Flächenträgheitsmoment.</strong> Je mehr Querschnittsfläche weit von der Biegeachse entfernt liegt, desto größer wird das Flächenträgheitsmoment. Für den rechteckigen Querschnitt gilt <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup><mi>/</mi><mn>12</mn><mo>=</mo><mn>20</mn><mo>⋅</mo><msup><mn>4</mn><mn>3</mn></msup><mi>/</mi><mn>12</mn><mo>=</mo><mn>106</mn><mo>,</mo><mn>67</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">4</mn></msup></mrow></mrow><annotation encoding="application/x-tex">I=bh^3/12=20\cdot4^3/12=106{,}67\,\mathrm{mm^4}</annotation></semantics></math></span>.</li>
+<li><strong>Widerstandsmoment.</strong> Für die äußerste Faser gilt <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mi>I</mi><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>h</mi><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>b</mi><msup><mi>h</mi><mn>2</mn></msup><mi>/</mi><mn>6</mn><mo>=</mo><mn>53</mn><mo>,</mo><mn>33</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">3</mn></msup></mrow></mrow><annotation encoding="application/x-tex">W=I/(h/2)=bh^2/6=53{,}33\,\mathrm{mm^3}</annotation></semantics></math></span>.</li>
+<li><strong>Biegespannung.</strong> Der Betrag der maximalen Nennspannung beträgt <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mi mathvariant="normal">b</mi></msub><mo>=</mo><mi>M</mi><mi>/</mi><mi>W</mi><mo>=</mo><mn>3</mn><mo>,</mo><mn>75</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">2</mn></msup></mrow><mo>=</mo><mn>3</mn><mo>,</mo><mn>75</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">a</mi></mrow></mrow><annotation encoding="application/x-tex">\sigma_\mathrm{b}=M/W=3{,}75\,\mathrm{N/mm^2}=3{,}75\,\mathrm{MPa}</annotation></semantics></math></span>.</li>
+<li><strong>Absenkung.</strong> Die Balkenformel nach Euler und Bernoulli liefert am freien Ende <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup><mi>/</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mi>E</mi><mi>I</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>3</mn><mo>,</mo><mn>125</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow></mrow><annotation encoding="application/x-tex">f=FL^3/(3EI)=3{,}125\,\mathrm{mm}</annotation></semantics></math></span>.</li>
+</ol>
+<p>Nach Einsetzen des Querschnitts wird sichtbar, warum die Dicke so stark wirkt.</p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mfrac><mrow><mn>4</mn><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mi>E</mi><mi>b</mi><msup><mi>h</mi><mn>3</mn></msup></mrow></mfrac><mspace width="2.0em"></mspace><msub><mi>σ</mi><mi mathvariant="normal">b</mi></msub><mo>=</mo><mfrac><mrow><mn>6</mn><mi>F</mi><mi>L</mi></mrow><mrow><mi>b</mi><msup><mi>h</mi><mn>2</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">f=\frac{4FL^3}{Ebh^3}\qquad \sigma_\mathrm{b}=\frac{6FL}{bh^2}</annotation></semantics></math></span></p>
+<div class="wide" tabindex="0" role="region" aria-label="Vergleich · Größe bei 2 N"><table class="layout4 nums working">
+<thead>
+<tr class="header">
+<th scope="col">Größe bei 2 N</th>
+<th style="text-align: right;" scope="col">V4 · 4 mm</th>
+<th style="text-align: right;" scope="col">V8 · 8 mm</th>
+<th scope="col">Wirkung der Verdopplung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Größe bei 2 N">Flächenträgheitsmoment</td>
+<td style="text-align: right;" data-label="V4 · 4 mm">106,67 mm⁴</td>
+<td style="text-align: right;" data-label="V8 · 8 mm">853,33 mm⁴</td>
+<td data-label="Wirkung der Verdopplung">achtfach</td>
+</tr>
+<tr class="even">
+<td data-label="Größe bei 2 N">Widerstandsmoment</td>
+<td style="text-align: right;" data-label="V4 · 4 mm">53,33 mm³</td>
+<td style="text-align: right;" data-label="V8 · 8 mm">213,33 mm³</td>
+<td data-label="Wirkung der Verdopplung">vierfach</td>
+</tr>
+<tr class="odd">
+<td data-label="Größe bei 2 N">Biegespannung</td>
+<td style="text-align: right;" data-label="V4 · 4 mm">3,7500 MPa</td>
+<td style="text-align: right;" data-label="V8 · 8 mm">0,9375 MPa</td>
+<td data-label="Wirkung der Verdopplung">ein Viertel</td>
+</tr>
+<tr class="even">
+<td data-label="Größe bei 2 N">Absenkung nach Balkenformel</td>
+<td style="text-align: right;" data-label="V4 · 4 mm">3,1250 mm</td>
+<td style="text-align: right;" data-label="V8 · 8 mm">0,3906 mm</td>
+<td data-label="Wirkung der Verdopplung">ein Achtel</td>
+</tr>
+<tr class="odd">
+<td data-label="Größe bei 2 N">Volumen des Vollstabs</td>
+<td style="text-align: right;" data-label="V4 · 4 mm">8 cm³</td>
+<td style="text-align: right;" data-label="V8 · 8 mm">16 cm³</td>
+<td data-label="Wirkung der Verdopplung">doppelt</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bei gleicher Dichte verdoppelt sich auch die Masse. Das erhöht am bewegten Arm den Momentenbedarf. Für eine leichtere Lösung lohnt sich ein zusätzlicher Vergleich mit einem verrippten oder hohlen Profil. Dann sind Querschnitt, Gewicht und Druckbarkeit neu zu bewerten.</p>
+<h3 id="interaktiver-versuch--wie-dick-muss-der-stab-sein">Interaktiver Versuch · Wie dick muss der Stab sein?</h3>
+<p><strong>Aufgabe.</strong> Die Dicke von 4 auf 8 mm ändern und die Endkraft zunächst bei 2 N belassen. Danach bei gleicher Dicke die Kraft halbieren. Die Anzeige berechnet die Balkenformel. Die gespeicherten Werte der dreidimensionalen Simulation bleiben unverändert.</p>
+<section class="experiment" aria-labelledby="biegetest" id="balkenrechner">
+<div class="small">Rechenversuch · Vollstab</div>
+<h4 id="biegetest">Welche Dicke hält die Absenkung unter 0,50 mm?</h4>
+<p>Der Rechner verwendet die Balkenformel für eine freie Länge von 100 mm, eine Breite von 20 mm und einen Elastizitätsmodul von 2 000 N/mm². Bohrungen und Eigengewicht bleiben unberücksichtigt.</p>
+<div class="controls js-only">
+<label><span>Dicke <output class="v" id="dVal" for="d">4,0 mm</output></span><input id="d" type="range" min="4" max="8" step="0.1" value="4"></label>
+<label><span>Endkraft <output class="v" id="kVal" for="k">2,0 N</output></span><input id="k" type="range" min="0" max="2" step="0.1" value="2"></label>
+<div class="presets"><button class="btn" type="button" data-mm="4">V4 · 2 N</button>
+<button class="btn" type="button" data-mm="7.4">7,4 mm · 2 N</button><button class="btn" type="button" data-mm="8">V8 · 2 N</button></div>
+</div>
+<p class="testbed" id="trialText">Dicke 4,0 mm · Endkraft 2,0 N</p>
+<svg viewBox="0 0 520 140" aria-label="Biegelinie und unbelastete Lage des einseitig eingespannten Balkens" role="img" xmlns="http://www.w3.org/2000/svg">
+<g fill="none" stroke="#71919c" stroke-width="1"><path d="M37 9V113" stroke-width="3"/><path d="M37 12l-10 10M37 25l-10 10M37 38l-10 10M37 51l-10 10M37 64l-10 10M37 77l-10 10M37 90l-10 10M37 103l-10 10"/><path d="M38 43H452" stroke-dasharray="6 4"/></g>
+<path stroke="#b34721" stroke-dasharray="2.5 4" stroke-width="1.5" d="M296 53H459" fill="none"/><path id="deflection" d="M38 43 C176 43 314 74.25 452 105.5" stroke="#05766b" fill="none" stroke-width="4" stroke-linecap="round"/>
+<g id="last" transform="translate(452 105.5)"><path d="M0 -33V-5" fill="none" stroke="#b34721" stroke-width="2.4"/><path d="M-5 -10H5L0 0Z" fill="#b34721"/><text id="svgF" x="9" y="-18" fill="#a64424" font-size="12" font-weight="600">2,0 N</text></g>
+<g fill="#385e6c" font-size="12"><text x="54" y="23">Ohne Last</text><text x="55" y="123">Einspannung</text><text text-anchor="end" x="451" y="126">Freies Ende</text></g></svg>
+<div class="legend"><span><i></i>Biegelinie</span><span><i></i>Unbelastet</span><span><i></i>0,50 mm am Ende</span></div>
+<div class="readouts" aria-live="polite">
+<div>Absenkung am Ende<strong id="fVal">3,1250 mm</strong></div>
+<div>Biegespannung am Fuß<strong id="stressVal">3,7500 MPa</strong></div>
+<div>Biegemoment am Fuß<strong id="momentVal">200 N·mm</strong></div>
+</div>
+<p class="comparison" id="judge" data-out="yes" role="status"><strong id="statusText">Beispielgrenze überschritten</strong><span id="diffText">2,6250 mm über 0,50 mm</span></p>
+<p class="reserve" id="lowText">Bei einer um 0,1 mm geringeren Ist-Dicke von 3,9 mm beträgt die Absenkung 3,3716 mm.</p>
+<noscript><p>Für die Schieberegler ist JavaScript erforderlich. Die Tabellen und die Kontrollrechnung sind auch ohne JavaScript lesbar.</p></noscript>
+<p class="meta">Die senkrechte Auslenkung ist zur besseren Sichtbarkeit vergrößert. Die Zahlen sind theoretische Vergleichswerte. Die FEM-Ergebnisse in den Tabellen bleiben unverändert.</p>
+</section>
+
+<p><strong>Kontrollrechnung ohne Rechner.</strong> Als Beispiel soll die Absenkung höchstens 0,50 mm betragen. Umstellen der Balkenformel ergibt</p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mroot><mfrac><mrow><mn>4</mn><mi>F</mi><msup><mi>L</mi><mn>3</mn></msup></mrow><mrow><mi>E</mi><mi>b</mi><msub><mi>f</mi><mrow><mi mathvariant="normal">z</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi></mrow></msub></mrow></mfrac><mn>3</mn></mroot><mo>=</mo><mroot><mrow><mn>400</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">m</mi><mn mathvariant="normal">3</mn></msup></mrow></mrow><mn>3</mn></mroot><mo>≈</mo><mn>7</mn><mo>,</mo><mn>368</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">m</mi></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">h_\mathrm{min}=\sqrt[3]{\frac{4FL^3}{Eb f_\mathrm{zul}}}=\sqrt[3]{400\,\mathrm{mm^3}}\approx 7{,}368\,\mathrm{mm}.</annotation></semantics></math></span></p>
+<div class="wide" tabindex="0" role="region" aria-label="Vergleich · Angenommene tatsächliche Dicke"><table class="layout3 nums">
+<thead>
+<tr class="header">
+<th scope="col">Angenommene tatsächliche Dicke</th>
+<th style="text-align: right;" scope="col">Absenkung bei 2 N</th>
+<th scope="col">Urteil zur Beispielgrenze</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Angenommene tatsächliche Dicke">7,3 mm</td>
+<td style="text-align: right;" data-label="Absenkung bei 2 N">0,5141 mm</td>
+<td data-label="Urteil zur Beispielgrenze">überschritten</td>
+</tr>
+<tr class="even">
+<td data-label="Angenommene tatsächliche Dicke">7,4 mm</td>
+<td style="text-align: right;" data-label="Absenkung bei 2 N">0,4936 mm</td>
+<td data-label="Urteil zur Beispielgrenze">eingehalten</td>
+</tr>
+<tr class="odd">
+<td data-label="Angenommene tatsächliche Dicke">7,5 mm</td>
+<td style="text-align: right;" data-label="Absenkung bei 2 N">0,4741 mm</td>
+<td data-label="Urteil zur Beispielgrenze">eingehalten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Konsequenz für die Zeichnung.</strong> Bei 7,4 ± 0,1 mm kann die Dicke auf 7,3 mm sinken. Damit wäre die Vorgabe im Rechenmodell verfehlt. Bei 7,5 ± 0,1 mm bleibt der ungünstigste Dickenwert bei 7,4 mm. Die verbleibende rechnerische Reserve von rund 0,0064 mm ist sehr klein. Werkstoffstreuung, Einspannung und Messunsicherheit sind darin noch unberücksichtigt. Für den ersten Vergleich mit dem vorhandenen Modell ist V8 die aussagekräftigere Probe.</p>
+<h2 id="4-maschinenelemente-und-konstruktionslehre">4. Maschinenelemente und Konstruktionslehre</h2>
+<h3 id="vom-loch-zur-funktionierenden-verbindung">Vom Loch zur funktionierenden Verbindung</h3>
+<p>Eine Bohrung kann eine Schraube durchlassen, einen Bolzen führen oder eine Lagerbuchse aufnehmen. Daraus ergeben sich unterschiedliche Anforderungen an Durchmesser, Lage, Oberfläche und umgebende Wand. Zuerst muss feststehen, welche Teile sich relativ zueinander bewegen dürfen.</p>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Bauteil oder Verbindung</th>
+<th scope="col">Benötigtes Wissen</th>
+<th scope="col">Prüfaufgabe am Roboter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Schraube</td>
+<td data-label="Benötigtes Wissen">Vorspannkraft, Anziehdrehmoment, Reibung, Setzen</td>
+<td data-label="Prüfaufgabe am Roboter">Kontaktfläche unter dem Schraubenkopf untersuchen. Bleibt die Klemmung nach einer Haltezeit erhalten?</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Gewindeeinsatz</td>
+<td data-label="Benötigtes Wissen">Einbauverfahren, Vorloch, Wandstärke, Auszugs- und Verdrehwiderstand</td>
+<td data-label="Prüfaufgabe am Roboter">Nach Herstellergeometrie ein Probestück fertigen. Auf Risse, Schiefstand und Mitdrehen prüfen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Kugellager</td>
+<td data-label="Benötigtes Wissen">Radial- und Axiallast, Lagersitz, Spiel, Lebensdauer</td>
+<td data-label="Prüfaufgabe am Roboter">Geplante Lasten und Schwenkwinkel mit den Herstellerangaben abgleichen.</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Gleitlager</td>
+<td data-label="Benötigtes Wissen">Flächenpressung, Gleitgeschwindigkeit, Verschleiß, Schmierung</td>
+<td data-label="Prüfaufgabe am Roboter">Buchse und Gegenfläche auswählen. Spiel und Reibung vor und nach einer Bewegungsreihe vergleichen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Welle</td>
+<td data-label="Benötigtes Wissen">Drehmomentübertragung, Biegung, Torsion, Kerbwirkung</td>
+<td data-label="Prüfaufgabe am Roboter">Am angetriebenen Gelenk den Weg des Drehmoments bis zur Nabe einzeichnen.</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Achse oder Bolzen</td>
+<td data-label="Benötigtes Wissen">Lagerkräfte, Biegung, Scherung und Sicherung</td>
+<td data-label="Prüfaufgabe am Roboter">Für ein frei drehendes Gelenk die Abstützung und axiale Sicherung skizzieren.</td>
+</tr>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Zahnräder</td>
+<td data-label="Benötigtes Wissen">Modul, Zähnezahlen, Übersetzung, Zahnkräfte, Flankenspiel</td>
+<td data-label="Prüfaufgabe am Roboter">Drehrichtung und Übersetzung bestimmen. Umkehrspiel an der Spitze messen.</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Zahnriemen</td>
+<td data-label="Benötigtes Wissen">Riementeilung, Vorspannung, Zugkräfte und Lagerlast</td>
+<td data-label="Prüfaufgabe am Roboter">Vorsehen, wie der Riemen gespannt werden kann und wo die Zugkräfte wirken.</td>
+</tr>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Feder</td>
+<td data-label="Benötigtes Wissen">Federkennlinie, Vorspannung und nutzbarer Weg</td>
+<td data-label="Prüfaufgabe am Roboter">Bei einer linearen Feder die Kraftänderung aus Federkonstante und Weg bestimmen.</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Kupplung</td>
+<td data-label="Benötigtes Wissen">Drehmoment, Fluchtfehler, Versatz und Verdrehsteifigkeit</td>
+<td data-label="Prüfaufgabe am Roboter">Die zulässigen Wellenversätze prüfen und die Wirkung von Spiel auf die Position abschätzen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Bauteil oder Verbindung">Gehäuse oder Servohalter</td>
+<td data-label="Benötigtes Wissen">Versteifung, Montage, Wärmeabfuhr und Kabelweg</td>
+<td data-label="Prüfaufgabe am Roboter">Schraubwerkzeug, Stecker, Kabelbewegung und Kollisionsfreiheit in beiden Endlagen prüfen.</td>
+</tr>
+<tr class="even">
+<td data-label="Bauteil oder Verbindung">Passung</td>
+<td data-label="Benötigtes Wissen">Grenzmaße, Spiel, Übergang oder Übermaß</td>
+<td data-label="Prüfaufgabe am Roboter">Größtes und kleinstes Spiel bestimmen. Gedrucktes Passstück vor der Baugruppe messen.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Welle oder Achse?</strong> Eine Welle überträgt ein Drehmoment. Eine Achse trägt oder führt drehende Teile und kann selbst mitdrehen. Entscheidend für die Zuordnung ist die Funktion im Kraftfluss.</p>
+<h3 id="rechenprobe-für-eine-spielpassung">Rechenprobe für eine Spielpassung</h3>
+<p>Ein vereinfachtes Beispiel verwendet eine Bohrung von 6,10 bis 6,20 mm und einen Bolzen von 5,98 bis 6,00 mm. Die Maße dienen der Übung und stellen keine allgemeine Empfehlung für gedruckte Lager dar.</p>
+<ul>
+<li>Kleinstes Durchmesserspiel aus kleinster Bohrung und größtem Bolzen ergibt 6,10 − 6,00 = <strong>0,10 mm</strong>.</li>
+<li>Größtes Durchmesserspiel aus größter Bohrung und kleinstem Bolzen ergibt 6,20 − 5,98 = <strong>0,22 mm</strong>.</li>
+</ul>
+<p>Bei ideal runden, konzentrischen Teilen beträgt der radiale Spalt die Hälfte des jeweiligen Durchmesserspiels. Unrunde Bohrungen, raue Oberflächen oder gegeneinander versetzte Lagerstellen können die Bewegung auch bei passenden Durchmesserwerten behindern.</p>
+<h2 id="5-werkstoffwahl-und-3d-druck">5. Werkstoffwahl und 3D-Druck</h2>
+<h3 id="welche-kennwerte-entscheiden">Welche Kennwerte entscheiden?</h3>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Kennwert</th>
+<th scope="col">Einheit oder Prüfbedingung</th>
+<th scope="col">Bedeutung für den Entwurf</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Kennwert">Elastizitätsmodul <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>E</mi><annotation encoding="application/x-tex">E</annotation></semantics></math></span></td>
+<td data-label="Einheit oder Prüfbedingung">MPa oder N/mm²</td>
+<td data-label="Bedeutung für den Entwurf">Wie stark verformt sich das Material im elastischen Bereich?</td>
+</tr>
+<tr class="even">
+<td data-label="Kennwert">Zug- oder Biegefestigkeit</td>
+<td data-label="Einheit oder Prüfbedingung">MPa, mit Prüfverfahren und Probenrichtung</td>
+<td data-label="Bedeutung für den Entwurf">Welche Beanspruchung erreichte die jeweilige Probe im Versuch? Zug- und Biegewerte getrennt beurteilen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Kennwert">Bruchdehnung</td>
+<td data-label="Einheit oder Prüfbedingung">%</td>
+<td data-label="Bedeutung für den Entwurf">Wie weit dehnt sich eine Zugprobe bis zum Bruch?</td>
+</tr>
+<tr class="even">
+<td data-label="Kennwert">Dichte</td>
+<td data-label="Einheit oder Prüfbedingung">g/cm³</td>
+<td data-label="Bedeutung für den Entwurf">Welche Masse trägt das Gelenk bei diesem Materialvolumen?</td>
+</tr>
+<tr class="odd">
+<td data-label="Kennwert">Kriechverhalten</td>
+<td data-label="Einheit oder Prüfbedingung">Dehnung oder Weg bei angegebener Last, Zeit und Temperatur</td>
+<td data-label="Bedeutung für den Entwurf">Wie verändert sich die Position während einer längeren Haltephase?</td>
+</tr>
+<tr class="even">
+<td data-label="Kennwert">Wärmeformbeständigkeit</td>
+<td data-label="Einheit oder Prüfbedingung">°C unter definierter Prüflast</td>
+<td data-label="Bedeutung für den Entwurf">Wie empfindlich ist die Form gegenüber Wärme unter den Prüfbedingungen? Die zulässige Einsatztemperatur muss separat beurteilt werden.</td>
+</tr>
+<tr class="odd">
+<td data-label="Kennwert">Ermüdungsverhalten</td>
+<td data-label="Einheit oder Prüfbedingung">Beanspruchungsamplitude, Mittelspannung und Lastspielzahl</td>
+<td data-label="Bedeutung für den Entwurf">Welche wiederholte Beanspruchung decken die vorliegenden Versuche ab?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Für die Auslegung zählt der Kennwert einer vergleichbaren Probe. Datenblattwerte eines spritzgegossenen Prüfkörpers lassen sich nur eingeschränkt auf eine gedruckte Halterung übertragen. Auch eine hohe Zugfestigkeit garantiert keine kleine Durchbiegung.</p>
+<h3 id="welches-filament-passt-zu-welcher-aufgabe">Welches Filament passt zu welcher Aufgabe?</h3>
+<p>Die Tabelle dient der Vorauswahl für den Filamentdruck. Die konkrete Materialsorte, das Druckprofil und der Versuch entscheiden über die Eignung.</p>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Filament</th>
+<th scope="col">Sinnvoller erster Einsatz</th>
+<th scope="col">Was vor dem Einsatz zu prüfen ist</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Filament">PLA · Polylactid</td>
+<td data-label="Sinnvoller erster Einsatz">Maßprobe, Bohrlehre, steifer Vergleichsstab bei Raumtemperatur</td>
+<td data-label="Was vor dem Einsatz zu prüfen ist">Wärme in Motornähe, Kerben und Stoßbelastung</td>
+</tr>
+<tr class="even">
+<td data-label="Filament">PETG · glykolmodifizierter Polyester</td>
+<td data-label="Sinnvoller erster Einsatz">Halter oder Gehäuse mit Bedarf an Zähigkeit</td>
+<td data-label="Was vor dem Einsatz zu prüfen ist">Tatsächliche Steifigkeit, Kriechen unter Schraubenköpfen und Temperatur</td>
+</tr>
+<tr class="odd">
+<td data-label="Filament">ASA · Acrylester-Styrol-Acrylnitril</td>
+<td data-label="Sinnvoller erster Einsatz">Außengehäuse mit Sonneneinstrahlung</td>
+<td data-label="Was vor dem Einsatz zu prüfen ist">Verzug, Maßhaltigkeit und Anforderungen des Herstellers an den Druckprozess</td>
+</tr>
+<tr class="even">
+<td data-label="Filament">PA · Polyamid</td>
+<td data-label="Sinnvoller erster Einsatz">Verschleißbeanspruchte Führung oder beweglicher Anschlag als Versuchsteil</td>
+<td data-label="Was vor dem Einsatz zu prüfen ist">Feuchteaufnahme, Maßänderung, Reibpaarung und Verschleiß</td>
+</tr>
+<tr class="odd">
+<td data-label="Filament">TPU · thermoplastisches Polyurethan</td>
+<td data-label="Sinnvoller erster Einsatz">Greiferauflage, elastischer Anschlag oder Kabelschutz</td>
+<td data-label="Was vor dem Einsatz zu prüfen ist">Härte, Rückstellung, Reibung und bleibende Verformung</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Anisotropie</strong> bedeutet, dass Eigenschaften von der Richtung abhängen. Je nach Druckaufbau kann die Probe quer zum Schichtverbund weniger Zugkraft aufnehmen als in Richtung der Druckbahnen. Beim Kragarm liegen die größten Biegenormalspannungen an den äußeren Fasern nahe der Einspannung. Dort ist zu prüfen, ob die Zugseite durch lange Bahnen gestützt wird oder ob die Belastung Schichten auseinanderzieht.</p>
+<p><strong>Kriechen</strong> ist die zeitabhängige Verformung unter anhaltender Belastung. Wenn sich der Arm bei gleichbleibender Last langsam weiter absenkt, kann Kriechen beteiligt sein. Bei einer verschraubten Kunststoffaufnahme kann zusätzlich die Vorspannkraft sinken. Das Abnehmen der Spannung bei festgehaltener Dehnung heißt <strong>Spannungsrelaxation</strong>.</p>
+<h3 id="wie-wird-der-druckversuch-vergleichbar">Wie wird der Druckversuch vergleichbar?</h3>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Einfluss</th>
+<th scope="col">Im Protokoll festhalten</th>
+<th scope="col">Kontrollfrage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Einfluss">Druckrichtung</td>
+<td data-label="Im Protokoll festhalten">Lage der Bauteilachsen zur Bauplatte und Richtung der Bahnen</td>
+<td data-label="Kontrollfrage">Wie liegen die Schichten zur Zugseite?</td>
+</tr>
+<tr class="even">
+<td data-label="Einfluss">Schichthöhe und Außenwände</td>
+<td data-label="Im Protokoll festhalten">Höhe in mm, Bahnbreite, Wandzahl, Deck- und Bodenschichten</td>
+<td data-label="Kontrollfrage">Wie viel Material liegt weit von der neutralen Faser entfernt?</td>
+</tr>
+<tr class="odd">
+<td data-label="Einfluss">Fülldichte und Füllmuster</td>
+<td data-label="Im Protokoll festhalten">Prozentwert, Muster, Vorschau des geschnittenen Querschnitts und Istmasse</td>
+<td data-label="Kontrollfrage">Wie unterscheidet sich der Innenaufbau vom gerechneten Vollstab?</td>
+</tr>
+<tr class="even">
+<td data-label="Einfluss">Düsentemperatur und Schichthaftung</td>
+<td data-label="Im Protokoll festhalten">Düsen- und Betttemperatur, Kühlung, Geschwindigkeit und Bruchbild, falls vorhanden</td>
+<td data-label="Kontrollfrage">Gibt es Hinweise auf schlecht verbundene Schichten?</td>
+</tr>
+<tr class="odd">
+<td data-label="Einfluss">Materialfeuchte</td>
+<td data-label="Im Protokoll festhalten">Hersteller, Sorte, Charge, Lagerung und gegebenenfalls Trocknung nach Datenblatt</td>
+<td data-label="Kontrollfrage">Sind die Materialzustände vergleichbar?</td>
+</tr>
+<tr class="even">
+<td data-label="Einfluss">Bauteilgeometrie</td>
+<td data-label="Im Protokoll festhalten">Tatsächliche Dicke, Breite, Radien, Bohrungen und freie Länge</td>
+<td data-label="Kontrollfrage">Kann die Maßabweichung den Unterschied erklären?</td>
+</tr>
+<tr class="odd">
+<td data-label="Einfluss">Umgebung und Belastungszeit</td>
+<td data-label="Im Protokoll festhalten">Raum- oder Bauteiltemperatur, Lastdauer und Dauer der Entlastung</td>
+<td data-label="Kontrollfrage">Sind alle Werte zum selben Zeitpunkt und bei vergleichbarer Temperatur erfasst?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Versuchsfolge.</strong> In der ersten Reihe nur die Dicke ändern. In der zweiten Reihe mit einer Dicke die Druckrichtung vergleichen. Danach die Zahl der Außenwände verändern und die Masse mit erfassen. Beim Materialvergleich zwischen PLA und PETG die jeweils geeigneten Druckprofile dokumentieren. So bleibt erkennbar, welche Kombination aus Werkstoff und Herstellverfahren untersucht wurde.</p>
+<h2 id="6-freecad-technische-zeichnung-und-fem">6. FreeCAD, technische Zeichnung und FEM</h2>
+<h3 id="welche-datei-beantwortet-welche-frage">Welche Datei beantwortet welche Frage?</h3>
+<p>Das <strong>CAD-Modell</strong> beschreibt die Geometrie. CAD steht für rechnergestütztes Konstruieren. Die <strong>technische Zeichnung</strong> legt fest, welche Merkmale bei Fertigung und Prüfung einzuhalten sind. Die <strong>Finite-Elemente-Methode</strong>, kurz FEM, berechnet eine Näherung für das Verhalten unter festgelegten Lasten und Randbedingungen.</p>
+<p>In FreeCAD entsteht die Geometrie beispielsweise aus einer bemaßten Skizze und einer Aufpolsterung. Die vorhandenen Vollstäbe verwenden einen parametrischen Quader. Länge, Breite und Höhe lassen sich als Maße ändern. Der Arbeitsbereich <strong>TechDraw</strong> erzeugt daraus Ansichten und Bemaßungen. Der Arbeitsbereich <strong>FEM</strong> verwaltet unter anderem Material, Einspannung, Lasten, Netz und Ergebnisse.</p>
+<h3 id="was-muss-auf-die-zeichnung">Was muss auf die Zeichnung?</h3>
+<ul>
+<li><strong>Funktion und Bezug.</strong> Die Einspannseite und die Fläche für die Dickenmessung eindeutig kennzeichnen. Die Seitenansicht muss zeigen, welche Richtung die Dicke bezeichnet.</li>
+<li><strong>Gestalt.</strong> Ansichten und bei Bedarf Schnitte für Bohrungen, Einsätze, Lagersitze und Radien wählen. Funktionsmaße nur einmal eindeutig festlegen.</li>
+<li><strong>Maße und Grenzwerte.</strong> Länge, Breite, Dicke und ihre erforderlichen Toleranzen angeben. Bei zwei Bohrungen auch Durchmesser und Lage zu geeigneten Bezügen festlegen.</li>
+<li><strong>Herstellung.</strong> Werkstoff, Ausführung, erforderliche Nacharbeit und funktionswichtige Druckvorgaben in Zeichnung oder verknüpfter Fertigungsanweisung nennen.</li>
+<li><strong>Identifikation.</strong> Benennung, Zeichnungsnummer, Änderungsstand, Maßstab, Maßeinheit und Datum im Schriftfeld festhalten.</li>
+</ul>
+<p><strong>Wichtig für den Versuch.</strong> Das vorhandene Modell bildet 100 mm freie Länge ab. Wenn die Probe 20 mm tief zwischen Backen eingespannt wird, benötigt sie bei stirnseitigem Lastangriff insgesamt 120 mm Länge. Wer einen 100-mm-Stab um 20 mm einspannt, erhält nur 80 mm freie Länge. Die berechnete Absenkung sinkt dann auf <span class="math-line inline"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>80</mn><mi>/</mi><mn>100</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mn>0</mn><mo>,</mo><mn>512</mn></mrow><annotation encoding="application/x-tex">(80/100)^3=0{,}512</annotation></semantics></math></span> des ursprünglichen Werts. Für V4 wären das 1,600 mm statt 3,125 mm.</p>
+<h3 id="was-rechnet-die-fem">Was rechnet die FEM?</h3>
+<p>Die FEM unterteilt den Körper in kleine Elemente. Die Elemente teilen sich Knoten, an denen das Programm hier die Verschiebungen bestimmt. Daraus berechnet es Dehnungen und Spannungen. Das Ergebnis hängt von Geometrie, Materialmodell, Lastangriff, Einspannung und Netz ab.</p>
+<ol type="1">
+<li>Geometrie und Einheiten kontrollieren. Die linke Stirnfläche ist im Beispiel in allen drei Raumrichtungen festgehalten.</li>
+<li>Material zuweisen und die Last von <strong>insgesamt 2 N</strong> auf die rechte Stirnfläche verteilen.</li>
+<li>Volumennetz erzeugen und an Bohrungen oder starken Geometrieänderungen gezielt verfeinern.</li>
+<li>Gleichgewicht prüfen. Die Einspannung muss betragsmäßig 2 N und 200 N·mm aufnehmen.</li>
+<li>Die <strong>mittlere Absenkung der belasteten Stirnfläche</strong> über mehrere Netzstufen vergleichen. Die größte lokale Spannung benötigt eine eigene Konvergenzprüfung.</li>
+<li>Zuerst die Vollstäbe mit der Handrechnung prüfen. Anschließend den Einfluss der Bohrungen und der realen Einspannung untersuchen.</li>
+</ol>
+<div class="wide" tabindex="0" role="region" aria-label="Vergleich · Modell"><table class="layout5 nums sim">
+<thead>
+<tr class="header">
+<th scope="col">Modell</th>
+<th scope="col">Geometrie</th>
+<th style="text-align: right;" scope="col">Balkenformel</th>
+<th style="text-align: right;" scope="col">3D-FEM · mittlere Absenkung</th>
+<th style="text-align: right;" scope="col">3D-FEM · maximale Vergleichsspannung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Modell">V4</td>
+<td data-label="Geometrie">4 mm, voll</td>
+<td style="text-align: right;" data-label="Balkenformel">3,1250 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · mittlere Absenkung">3,0552 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · maximale Vergleichsspannung">3,691 MPa</td>
+</tr>
+<tr class="even">
+<td data-label="Modell">V8</td>
+<td data-label="Geometrie">8 mm, voll</td>
+<td style="text-align: right;" data-label="Balkenformel">0,3906 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · mittlere Absenkung">0,3847 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · maximale Vergleichsspannung">0,909 MPa</td>
+</tr>
+<tr class="odd">
+<td data-label="Modell">B4</td>
+<td data-label="Geometrie">4 mm, zwei Bohrungen</td>
+<td style="text-align: right;" data-label="Balkenformel">–</td>
+<td style="text-align: right;" data-label="3D-FEM · mittlere Absenkung">3,1340 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · maximale Vergleichsspannung">7,205 MPa</td>
+</tr>
+<tr class="even">
+<td data-label="Modell">B8</td>
+<td data-label="Geometrie">8 mm, zwei Bohrungen</td>
+<td style="text-align: right;" data-label="Balkenformel">–</td>
+<td style="text-align: right;" data-label="3D-FEM · mittlere Absenkung">0,3960 mm</td>
+<td style="text-align: right;" data-label="3D-FEM · maximale Vergleichsspannung">1,983 MPa</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Einordnung der Ergebnisse.</strong> Die Werte stammen aus den vier gespeicherten Netzstudien. Die FEM liegt bei V4 rund 2,23 % und bei V8 rund 1,50 % unter der jeweiligen Balkenrechnung. Beim letzten Verfeinern änderte sich die mittlere Absenkung in allen vier Fällen um weniger als 0,23 %. Diese Zahl beschreibt die Netzänderung im Modell. Sie sagt nichts über die Abweichung vom realen Druckteil aus.</p>
+<p><strong>Warum die Bohrungen wichtig sind.</strong> Bei B4 steigt die mittlere Absenkung gegenüber V4 nur um rund 2,6 %. Der höchste ausgewertete Spannungswert steigt dagegen von 3,691 auf 7,205 MPa. Die beiden freien Bohrungen mit je 3,4 mm Durchmesser wirken örtlich als Kerben. Ihre Mittelpunkte liegen 10 und 90 mm von der Einspannung entfernt, jeweils mittig zur Breite. Ein eingesetzter Bolzen würde den Kraftfluss verändern und erfordert ein anderes Modell.</p>
+<p>Die von-Mises-Vergleichsspannung fasst mehrere Spannungskomponenten in einem Wert zusammen. Hier stammt das Maximum aus gemittelten Knotenspannungen. Für einen Schichtbruch kann eine andere Größe maßgebend sein, etwa die Zugspannung quer zu den Schichten. Für eine belastbare Aussage zur Festigkeit fehlen passende richtungsabhängige Grenzwerte und Versuche.</p>
+<h3 id="was-liegt-im-freecad-paket-vor">Was liegt im FreeCAD-Paket vor?</h3>
+<p>Im vorhandenen <a href="Roboterarm-FreeCAD-FEM/README.md">FreeCAD-Paket zum Biegeversuch</a> liegen V4 und V8 direkt im Hauptordner. B4 und B8 befinden sich im Unterordner <code>Zusatz-mit-Bohrungen</code>.</p>
+<div class="wide"><table class="layout2 stack">
+<thead>
+<tr class="header">
+<th scope="col">Unterlage</th>
+<th scope="col">Inhalt und Verwendung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Unterlage"><code>.FCStd</code></td>
+<td data-label="Inhalt und Verwendung">Vier parametrische FreeCAD-Modelle mit TechDraw-Seite und FEM-Analyse, einschließlich Werkstoff, Netz, Einspannung, Last und Ergebnissen</td>
+</tr>
+<tr class="even">
+<td data-label="Unterlage"><a href="Roboterarm-FreeCAD-FEM/01-Vergleich-und-Zeichnungen.pdf">Vergleich und Zeichnungen als PDF</a></td>
+<td data-label="Inhalt und Verwendung">S. 1–3 erläutern die Rechnung. S. 4–7 enthalten die technischen Zeichnungen. Für Maßstab 1:1 mit 100 % drucken und das 100-mm-Maß prüfen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Unterlage"><code>.step</code> und <code>.3mf</code></td>
+<td data-label="Inhalt und Verwendung">CAD-Austauschmodell und Dreiecksnetz in mm für die Druckvorbereitung. Die 3MF-Dateien im Paket enthalten kein Druckprofil.</td>
+</tr>
+<tr class="even">
+<td data-label="Unterlage"><code>FEM/</code></td>
+<td data-label="Inhalt und Verwendung">Netzstudien, Knotentabellen, Ergebnisfelder und Eingabedateien für einen optionalen CalculiX-Lauf</td>
+</tr>
+<tr class="odd">
+<td data-label="Unterlage"><code>Quellen/berechnen.py</code></td>
+<td data-label="Inhalt und Verwendung">Python-Programm, das die gespeicherten Ergebnisse für die vier vorgesehenen Geometrien berechnet hat</td>
+</tr>
+<tr class="even">
+<td data-label="Unterlage"><code>README.md</code></td>
+<td data-label="Inhalt und Verwendung">Bedienung, Modellannahmen, Rechenweg und Hinweise zur Neuberechnung</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nach einer CAD-Änderung</strong> die Zeichnung samt Schriftfeld prüfen, die Lastflächen kontrollieren, neu vernetzen und erneut rechnen. Das Python-Programm übernimmt Änderungen an der FCStd-Datei nicht automatisch. FreeCAD unterstützt den Gleichungslöser CalculiX. Im vorhandenen Paket wurde dessen Eingabeexport geprüft. Ein zusätzlicher CalculiX-Rechenlauf ist nicht dokumentiert.</p>
+<h2 id="7-werkzeuge-und-dateiformate">7. Werkzeuge und Dateiformate</h2>
+<h3 id="wie-lässt-sich-die-arbeit-mit-kicad-auf-freecad-übertragen">Wie lässt sich die Arbeit mit KiCad auf FreeCAD übertragen?</h3>
+<p>Für dieses Lernprojekt übernimmt <strong>FreeCAD</strong> die mechanische Konstruktion. <strong>KiCad</strong> bleibt die Entwicklungsumgebung für Schaltplan und Leiterplatte. Beide Programme sind quelloffen. Die Modellierung und die Fertigungsdaten hängen vom jeweiligen Fachgebiet ab.</p>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Aufgabe</th>
+<th scope="col">Elektronik mit KiCad</th>
+<th scope="col">Mechanik mit FreeCAD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Aufgabe">Entwurf</td>
+<td data-label="Elektronik mit KiCad">Schaltplan mit Bauteilen und Netzen</td>
+<td data-label="Mechanik mit FreeCAD">Skizze mit Maßen und geometrischen Bedingungen</td>
+</tr>
+<tr class="even">
+<td data-label="Aufgabe">Räumliche Ausführung</td>
+<td data-label="Elektronik mit KiCad">Leiterplattenkontur, Bauteilposition und Leiterbahnen</td>
+<td data-label="Mechanik mit FreeCAD">Volumenkörper, Bohrungen, Rippen und Baugruppe</td>
+</tr>
+<tr class="odd">
+<td data-label="Aufgabe">Bearbeitbare Dateien</td>
+<td data-label="Elektronik mit KiCad"><code>.kicad_pro</code> für Projekteinstellungen, <code>.kicad_sch</code> für den Schaltplan, <code>.kicad_pcb</code> für das Layout</td>
+<td data-label="Mechanik mit FreeCAD"><code>.FCStd</code> für Geometrie, Konstruktionsschritte und gegebenenfalls Zeichnungen und Analysen</td>
+</tr>
+<tr class="even">
+<td data-label="Aufgabe">Automatisierung</td>
+<td data-label="Elektronik mit KiCad"><code>kicad-cli</code> für Prüfungen und Exporte, bei Bedarf Python und passende Schnittstelle</td>
+<td data-label="Mechanik mit FreeCAD">FreeCAD-Python, Makros oder separate parametrische Modelle mit CadQuery</td>
+</tr>
+<tr class="odd">
+<td data-label="Aufgabe">Übergabe zwischen den Fachgebieten</td>
+<td data-label="Elektronik mit KiCad">Bestückte Leiterplatte als STEP-Modell exportieren</td>
+<td data-label="Mechanik mit FreeCAD">STEP-Modell einlesen, Schraublöcher und Bauraum prüfen</td>
+</tr>
+<tr class="even">
+<td data-label="Aufgabe">Prüfung</td>
+<td data-label="Elektronik mit KiCad">Elektrische Regeln und Layoutregeln</td>
+<td data-label="Mechanik mit FreeCAD">Maße, Kollisionsfreiheit, Bewegung, Festigkeit und Montage</td>
+</tr>
+<tr class="odd">
+<td data-label="Aufgabe">Fertigung</td>
+<td data-label="Elektronik mit KiCad">Typisch Gerber- und Bohrdaten, bei Bestückung zusätzlich Stückliste und Positionsdaten</td>
+<td data-label="Mechanik mit FreeCAD">3MF oder STL an den Slicer, anschließend druckerspezifische Maschinendaten</td>
+</tr>
+<tr class="even">
+<td data-label="Aufgabe">Änderungsverfolgung</td>
+<td data-label="Elektronik mit KiCad">Git für die Versionsverwaltung, GitHub bei Bedarf als Plattform</td>
+<td data-label="Mechanik mit FreeCAD">Git für Skripte und Dokumentation, zusammengehörige CAD- und Exportstände kennzeichnen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Praxisaufgabe am Servohalter.</strong> Die Leiterplatte aus KiCad als STEP importieren. Befestigungsbohrungen, Stecker, Kabelbiegeraum und Werkzeugzugang prüfen. Fehlende 3D-Modelle der Bauteile ergänzen oder den benötigten Platz ausdrücklich als Reservierung modellieren. Danach den Halter in beiden Endlagen des Arms auf Kollision kontrollieren.</p>
+<h3 id="welche-dateien-sind-wirklich-erforderlich">Welche Dateien sind wirklich erforderlich?</h3>
+<div class="wide"><table class="layout2 stack">
+<thead>
+<tr class="header">
+<th scope="col">Datei oder Werkzeug</th>
+<th scope="col">Wann sinnvoll?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Datei oder Werkzeug"><code>.FCStd</code></td>
+<td data-label="Wann sinnvoll?">Bearbeitbares Original dieses FreeCAD-Projekts. Bei einer skriptbasierten Konstruktion zusätzlich das erzeugende Skript sichern.</td>
+</tr>
+<tr class="even">
+<td data-label="Datei oder Werkzeug"><code>.py</code> oder <code>.FCMacro</code></td>
+<td data-label="Wann sinnvoll?">Wenn Parameter, Prüfungen oder Exporte automatisch erzeugt und später reproduziert werden sollen</td>
+</tr>
+<tr class="odd">
+<td data-label="Datei oder Werkzeug">STEP</td>
+<td data-label="Wann sinnvoll?">Bei Austausch von Volumengeometrie. Den vollständigen parametrischen Modellbaum im Original aufbewahren.</td>
+</tr>
+<tr class="even">
+<td data-label="Datei oder Werkzeug">PDF</td>
+<td data-label="Wann sinnvoll?">Für bemaßte Zeichnungen, Prüfmerkmale und die Weitergabe eines festen Änderungsstands</td>
+</tr>
+<tr class="odd">
+<td data-label="Datei oder Werkzeug">3MF</td>
+<td data-label="Wann sinnvoll?">Für den Slicer. Eine Modelldatei kann nur Geometrie enthalten. Ein gespeichertes Slicer-Projekt kann zusätzlich Profile und Einstellungen enthalten.</td>
+</tr>
+<tr class="even">
+<td data-label="Datei oder Werkzeug">STL</td>
+<td data-label="Wann sinnvoll?">Als Ausweichformat für Dreiecksnetze. Beim Import die Längeneinheit anhand eines bekannten Maßes prüfen.</td>
+</tr>
+<tr class="odd">
+<td data-label="Datei oder Werkzeug">G-Code oder maschinenspezifisches Format</td>
+<td data-label="Wann sinnvoll?">Nach Auswahl von Drucker, Düse, Material und Druckprofil. Vor der Fertigung die Schichtvorschau prüfen.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Der <strong>Slicer</strong> zerlegt das Modell in Schichten und plant die Druckbahnen. Für das Projekt eignen sich etwa PrusaSlicer oder OrcaSlicer. Python oder MATLAB dienen der Rechnung und Messauswertung. C++ mit PlatformIO kann die Mikrocontroller-Ansteuerung übernehmen. Markdown eignet sich für Versuchsprotokolle und Entscheidungen.</p>
+<p><strong>KI sinnvoll einsetzen.</strong> Codex oder Claude Code können ein Skript für wiederkehrende Varianten erstellen. Die Aufgabenbeschreibung braucht Maße, Einheiten, Bezugssystem, erlaubte Parameter und prüfbare Sollwerte. Für V4 und V8 eignet sich dieser Auftrag.</p>
+<blockquote>
+<p>Erzeuge in FreeCAD zwei getrennte Vollstäbe mit 100 mm Länge in X, 20 mm Breite in Y und 4 beziehungsweise 8 mm Dicke in Z. Prüfe vor dem Export die Außenmaße und die Volumina von 8 000 und 16 000 mm³. Stoppe den Export bei Abweichungen. Dokumentiere die Parameter und speichere jede Variante unter einem eigenen Namen.</p>
+</blockquote>
+<p>Anschließend die Maße am erneut geöffneten Modell, an der Zeichnung und in der exportierten Datei vergleichen.</p>
+<h3 id="welche-norm-hilft-bei-welcher-aufgabe">Welche Norm hilft bei welcher Aufgabe?</h3>
+<div class="wide"><table class="layout2 stack">
+<thead>
+<tr class="header">
+<th scope="col">Referenz</th>
+<th scope="col">Anwendungsbereich</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Referenz"><a href="https://www.dinmedia.de/de/norm/din-en-iso-astm-52900/344258696">DIN EN ISO/ASTM 52900:2022-03</a></td>
+<td data-label="Anwendungsbereich">Grundlagen und Begriffe der additiven Fertigung</td>
+</tr>
+<tr class="even">
+<td data-label="Referenz"><a href="https://www.dinmedia.de/de/norm/din-en-iso-astm-52910/314069785">DIN EN ISO/ASTM 52910:2020-02</a></td>
+<td data-label="Anwendungsbereich">Anforderungen, Richtlinien und Empfehlungen zur Konstruktion für die additive Fertigung</td>
+</tr>
+<tr class="odd">
+<td data-label="Referenz"><a href="https://www.dinmedia.de/de/norm/din-en-iso-129-1/333197796">DIN EN ISO 129-1:2022-02</a></td>
+<td data-label="Anwendungsbereich">Grundlagen zur Angabe von Maßen und Toleranzen. Die funktional erforderlichen Grenzwerte ergeben sich aus dem Entwurf.</td>
+</tr>
+<tr class="even">
+<td data-label="Referenz"><a href="https://www.iso.org/standard/83105.html">ISO 10303-1:2024</a></td>
+<td data-label="Anwendungsbereich">Überblick und Grundprinzipien der Normenreihe ISO 10303 zum Austausch von Produktdaten, bekannt als STEP</td>
+</tr>
+<tr class="odd">
+<td data-label="Referenz"><a href="https://www.iso.org/standard/90283.html">ISO/IEC 25422:2025</a></td>
+<td data-label="Anwendungsbereich">Zentrale Spezifikation und Erweiterungen des Dateiformats 3MF</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Übersicht ordnet die veröffentlichten Anwendungsbereiche ein. Eine vollständige Normprüfung der Zeichnungen war kein Bestandteil des Beispiels.</p>
+<h2 id="8-weiterbildungsplan-in-zwölf-modulen">8. Weiterbildungsplan in zwölf Modulen</h2>
+<p>Die Kennungen <strong>M01 bis M12</strong> bezeichnen die Konstruktionsthemen. Die zweistelligen Nummern in der zweiten Spalte verweisen auf die 20 Lernmodule des Gesamtplans. <strong>M1.1 und M1.3</strong> sind dagegen einzelne Messversuche am Servoarm.</p>
+<div class="wide"><table class="layout4 stack modules">
+<thead>
+<tr class="header">
+<th scope="col">Modul</th>
+<th scope="col">Gesamtplan</th>
+<th scope="col">Praktische Aufgabe</th>
+<th scope="col">Nachweis zum Abschluss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Modul">M01 · Kräfte und Drehmomente</td>
+<td data-label="Gesamtplan">02, 05</td>
+<td data-label="Praktische Aufgabe">Die 14-g-Last versetzen oder mit dem Kraftmesser senkrecht zur Hebelrichtung ziehen.</td>
+<td data-label="Nachweis zum Abschluss">Drei wirksame Hebelarme, Kräfte und berechnete Momente mit Einheiten</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M02 · Statik und Schwerpunkt</td>
+<td data-label="Gesamtplan">02, 07</td>
+<td data-label="Praktische Aufgabe">Greifer, Last und Armglieder getrennt freischneiden. Zwei Armstellungen vergleichen.</td>
+<td data-label="Nachweis zum Abschluss">Kräfteplan mit Schwerpunktlagen und nachvollziehbarem Schulterdrehmoment</td>
+</tr>
+<tr class="odd">
+<td data-label="Modul">M03 · Elastizität und Biegung</td>
+<td data-label="Gesamtplan">03, 10</td>
+<td data-label="Praktische Aufgabe">V4 und V8 bei gleicher freier Länge berechnen und messen.</td>
+<td data-label="Nachweis zum Abschluss">Kraft-Weg-Diagramm und begründeter Vergleich mit dem theoretischen Faktor 8</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M04 · Festigkeitslehre</td>
+<td data-label="Gesamtplan">03, 10, 20</td>
+<td data-label="Praktische Aufgabe">Kritische Stellen an V4 und B4 markieren. Passende Werkstoffdaten und Grenzen des Nachweises ermitteln.</td>
+<td data-label="Nachweis zum Abschluss">Gegenüberstellung von Nennspannung, lokaler Spannung und möglicher Versagensart</td>
+</tr>
+<tr class="odd">
+<td data-label="Modul">M05 · Werkstoffkunde</td>
+<td data-label="Gesamtplan">03, 19</td>
+<td data-label="Praktische Aufgabe">Je eine Serie aus PLA und PETG bei gleicher Geometrie vergleichen.</td>
+<td data-label="Nachweis zum Abschluss">Masse, Kurzzeitabsenkung und Verhalten während der Haltezeit</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M06 · Fertigungstechnik</td>
+<td data-label="Gesamtplan">19, 20</td>
+<td data-label="Praktische Aufgabe">Druckrichtung und Wandzahl in getrennten Reihen ändern.</td>
+<td data-label="Nachweis zum Abschluss">Dokumentiertes Druckprofil, Istmaße und Vergleich mehrerer Proben</td>
+</tr>
+<tr class="odd">
+<td data-label="Modul">M07 · Maschinenelemente</td>
+<td data-label="Gesamtplan">05, 07, 19</td>
+<td data-label="Praktische Aufgabe">Eine feste Schraubverbindung und eine bewegliche Bolzenverbindung entwerfen.</td>
+<td data-label="Nachweis zum Abschluss">Zwei Schnittzeichnungen mit Kraftfluss, Grenzmaßen und Sicherung</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M08 · FreeCAD und Python</td>
+<td data-label="Gesamtplan">11, 18, 19</td>
+<td data-label="Praktische Aufgabe">Den Servoarm parametrisch modellieren und eine Maßänderung automatisieren.</td>
+<td data-label="Nachweis zum Abschluss">Wieder geöffnete Modelle mit geprüften Maßen, TechDraw-Zeichnung und reproduzierbarem Export</td>
+</tr>
+<tr class="odd">
+<td data-label="Modul">M09 · Kinematik</td>
+<td data-label="Gesamtplan">05, 06</td>
+<td data-label="Praktische Aufgabe">Aus zwei Winkelpaaren die Spitzenposition berechnen und am Raster kontrollieren.</td>
+<td data-label="Nachweis zum Abschluss">Soll- und Istkoordinaten, Abweichungen und zugehörige Hebelarme</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M10 · Dynamik</td>
+<td data-label="Gesamtplan">07, 08</td>
+<td data-label="Praktische Aufgabe">Dieselbe Zielposition mit zwei Bewegungsprofilen anfahren.</td>
+<td data-label="Nachweis zum Abschluss">Zeitverlauf, Überschwingen, Strom und Endposition für beide Profile</td>
+</tr>
+<tr class="odd">
+<td data-label="Modul">M11 · FEM</td>
+<td data-label="Gesamtplan">03, 10, 11, 20</td>
+<td data-label="Praktische Aufgabe">Reaktionskräfte und Netzstudie prüfen, anschließend Rechnung, FEM und Messung vergleichen.</td>
+<td data-label="Nachweis zum Abschluss">Tabelle mit identischen Lastfällen und erklärten Abweichungen</td>
+</tr>
+<tr class="even">
+<td data-label="Modul">M12 · Systementwicklung</td>
+<td data-label="Gesamtplan">19, 20</td>
+<td data-label="Praktische Aufgabe">Eigenes Armglied mit Halter, Gelenk und Greifer aufbauen.</td>
+<td data-label="Nachweis zum Abschluss">Prüfbericht zu Funktion, Position, Wiederholbarkeit und noch offenen Dauerprüfungen</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Empfohlener Einstieg.</strong> M01 und M02 am vorhandenen Arm bearbeiten. Für M03 die vorbereiteten Modelle verwenden. Wer die Probe selbst fertigt, zieht die Maßänderung aus M08 und die Druckdokumentation aus M06 vor. M04 und M11 anschließend gemeinsam auswerten. M12 führt die Einzelergebnisse am montierten System zusammen.</p>
+<h3 id="einheitliche-lernmethode-für-jedes-modul">Einheitliche Lernmethode für jedes Modul</h3>
+<ol type="1">
+<li><strong>Funktion klären.</strong> Welche physikalische Wirkung entscheidet über Erfolg oder Misserfolg? Prüfgröße und Zielwert festlegen.</li>
+<li><strong>Zusammenhang herleiten.</strong> Skizze anfertigen, Größen mit Einheiten versehen und die Annahmen der Formel nennen.</li>
+<li><strong>Von Hand rechnen.</strong> Eine Vorhersage und einen einfachen Grenzfall berechnen, etwa die Absenkung bei null Zusatzlast.</li>
+<li><strong>Konstruieren.</strong> Das Teil in FreeCAD modellieren. Bei KI-Unterstützung Parameter, Kontrollmaße und Grenzfälle vorgeben.</li>
+<li><strong>Simulieren.</strong> Mit Python, MATLAB oder FEM genau die Größe bestimmen, die später gemessen wird.</li>
+<li><strong>Fertigen.</strong> Material, Druckprofil, Ausrichtung, Revisionsstand und Istmaße dokumentieren.</li>
+<li><strong>Messen.</strong> Aufbau, Nullwert, Belastungsdauer, Wiederholungen und Rohwerte erfassen.</li>
+<li><strong>Vergleichen.</strong> Abweichung berechnen und die Aussagekraft des Messverfahrens beurteilen.</li>
+<li><strong>Verbessern.</strong> Einen Einfluss gezielt ändern und die Wiederholungsprüfung unter gleichen Bedingungen durchführen.</li>
+<li><strong>Dokumentieren.</strong> Entscheidung, Begründung, offene Fragen und den nächsten Versuch festhalten.</li>
+</ol>
+<h3 id="messblatt-für-den-ersten-biegeversuch">Messblatt für den ersten Biegeversuch</h3>
+<p><strong>Aufbau.</strong> Die Probe fest und reproduzierbar einspannen. Die freie Länge bis zur Wirkungslinie der Kraft messen. Eine Ablesung an der Einspannung hilft, eine Bewegung der Vorrichtung zu erkennen. Die Kraft schrittweise aufbringen. Bei Rissen, nachlassender Klemmung oder unerwartetem Verhalten den Versuch beenden.</p>
+<p><strong>Messmittel.</strong> Bei 1 N ergibt die Balkenrechnung für V8 nur 0,1953 mm Absenkung. Eine Millimeterskala kann diese Änderung nicht zuverlässig unterscheiden. Für diesen Versuch bietet sich eine Messuhr mit 0,01 mm Auflösung an. Messkraft, Steifigkeit der Halterung und tatsächliche Messunsicherheit zusätzlich prüfen.</p>
+<p><strong>Vorschlag für eine Vergleichsreihe.</strong> Je Probe zunächst drei Lastwechsel mit gleicher Haltezeit durchführen. Beispielsweise jeweils 5 s nach Belastung und 5 s nach Entlastung ablesen. Für Kriechen eine gesonderte längere Zeitreihe planen. Mit mehreren unabhängig gedruckten Proben lässt sich die Streuung der Fertigung untersuchen.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Vergleich · Probe und Lauf"><table class="layout7 nums">
+<thead>
+<tr class="header">
+<th scope="col">Probe und Lauf</th>
+<th scope="col">Istmaße b × h × L in mm</th>
+<th style="text-align: right;" scope="col">Kraft in N</th>
+<th style="text-align: right;" scope="col">Nullwert in mm</th>
+<th style="text-align: right;" scope="col">Unter Last in mm</th>
+<th style="text-align: right;" scope="col">Entlastet in mm</th>
+<th style="text-align: right;" scope="col">Haltezeit in s</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Probe und Lauf">V4 · 1</td>
+<td data-label="Istmaße b × h × L in mm">…</td>
+<td style="text-align: right;" data-label="Kraft in N">…</td>
+<td style="text-align: right;" data-label="Nullwert in mm">…</td>
+<td style="text-align: right;" data-label="Unter Last in mm">…</td>
+<td style="text-align: right;" data-label="Entlastet in mm">…</td>
+<td style="text-align: right;" data-label="Haltezeit in s">…</td>
+</tr>
+<tr class="even">
+<td data-label="Probe und Lauf">V8 · 1</td>
+<td data-label="Istmaße b × h × L in mm">…</td>
+<td style="text-align: right;" data-label="Kraft in N">…</td>
+<td style="text-align: right;" data-label="Nullwert in mm">…</td>
+<td style="text-align: right;" data-label="Unter Last in mm">…</td>
+<td style="text-align: right;" data-label="Entlastet in mm">…</td>
+<td style="text-align: right;" data-label="Haltezeit in s">…</td>
+</tr>
+<tr class="odd">
+<td data-label="Probe und Lauf">…</td>
+<td data-label="Istmaße b × h × L in mm">…</td>
+<td style="text-align: right;" data-label="Kraft in N">…</td>
+<td style="text-align: right;" data-label="Nullwert in mm">…</td>
+<td style="text-align: right;" data-label="Unter Last in mm">…</td>
+<td style="text-align: right;" data-label="Entlastet in mm">…</td>
+<td style="text-align: right;" data-label="Haltezeit in s">…</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die Absenkung ist der Betrag der Differenz zwischen Lastwert und Nullwert. Der verbleibende Versatz ergibt sich aus der Ablesung nach Entlastung gegenüber dem Nullwert. Für einen von null verschiedenen Rechenwert gilt</p>
+<p><span class="math-line block"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">w</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow><mo>=</mo><mfrac><mrow><msub><mi>f</mi><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>−</mo><msub><mi>f</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></mrow><msub><mi>f</mi><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub></mfrac><mo>⋅</mo><mn>100</mn><mspace width="0.167em"></mspace><mi>%</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathrm{Abweichung}=\frac{f_\mathrm{Messung}-f_\mathrm{Rechnung}}{f_\mathrm{Rechnung}}\cdot100\,\%.</annotation></semantics></math></span></p>
+<p><strong>Entscheidung im Lernversuch.</strong> Liegt der Messwert einschließlich der angesetzten Unsicherheit vollständig unter oder auf dem zulässigen Höchstwert, gilt die Anforderung für diesen Versuch als erfüllt. Liegt das gesamte Intervall darüber, ist sie verfehlt. Schneidet es die Grenze, bleibt das Ergebnis offen. So würde etwa ein angenommener Messwert von 0,48 ± 0,04 mm den Bereich 0,44 bis 0,52 mm abdecken. Für die Beispielgrenze von 0,50 mm wäre das Urteil offen.</p>
+<p>Die <strong>Verifikation</strong> prüft, ob der Stab die festgelegte Absenkung einhält. Die <strong>Validierung</strong> klärt anschließend am vollständigen Arm, ob der Greifer das Werkstück unter den vorgesehenen Einsatzbedingungen zuverlässig erreicht, hält und ablegt.</p>
+<h2 id="9-lesepfad-und-quellen">9. Lesepfad und Quellen</h2>
+<h3 id="welche-seiten-helfen-bei-der-nächsten-entscheidung">Welche Seiten helfen bei der nächsten Entscheidung?</h3>
+<p>Die Fachbibliothek des Gesamtplans verzeichnet 60 Titel. Die folgenden zwei Lehrbücher sind als geplante Ergänzungen berücksichtigt. Alle Seitenzahlen beziehen sich auf die genannten Lehrbuchausgaben.</p>
+<ul>
+<li><strong>Gross, Hauger, Schröder und Wall</strong> · <a href="https://link.springer.com/book/10.1007/978-3-662-68423-8">Technische Mechanik 2 – Elastostatik</a>, 15. Auflage 2024. <a href="https://link.springer.com/content/pdf/bfm%3A978-3-662-68423-8/1">Verlagsverzeichnis</a>.</li>
+<li><strong>Spura, Fleischer, Wittel und Jannasch</strong> · <a href="https://link.springer.com/book/10.1007/978-3-658-46492-9">Roloff/Matek Maschinenelemente</a>, 27. Auflage 2025. <a href="https://link.springer.com/content/pdf/bfm%3A978-3-658-46492-9/1">Verlagsverzeichnis</a>.</li>
+</ul>
+<div class="wide"><table class="layout3 stack">
+<thead>
+<tr class="header">
+<th scope="col">Schritt</th>
+<th scope="col">Fundstelle</th>
+<th scope="col">Aufgabe nach der Lektüre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-label="Schritt">1 · Hebelarm und Schwerpunkt</td>
+<td data-label="Fundstelle">Vorhandener Gross TM1, 16. Aufl., Abschn. 3.1.2 und 3.1.4 ab S. 44 und 49, Abschn. 4.2 ab S. 85</td>
+<td data-label="Aufgabe nach der Lektüre">Freikörperbild der 14-g-Probe und getrennte Momente von Last und Eigengewicht</td>
+</tr>
+<tr class="even">
+<td data-label="Schritt">2 · Elastizität und Biegung</td>
+<td data-label="Fundstelle">Gross TM2, <a href="https://link.springer.com/chapter/10.1007/978-3-662-68423-8_1">Kap. 1</a> ab S. 1, <a href="https://link.springer.com/chapter/10.1007/978-3-662-68423-8_4">Kap. 4</a>, Abschn. 4.2–4.5 ab S. 80, 96, 100 und 103</td>
+<td data-label="Aufgabe nach der Lektüre">V4 und V8 mit dem tatsächlichen Querschnitt berechnen</td>
+</tr>
+<tr class="odd">
+<td data-label="Schritt">3 · Spannung und Festigkeit</td>
+<td data-label="Fundstelle">Gross TM2, <a href="https://link.springer.com/chapter/10.1007/978-3-662-68423-8_3">Abschn. 3.3</a> ab S. 73 und Roloff/Matek, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_3">Abschn. 3.7.2–3.7.3</a> ab S. 76 und 78</td>
+<td data-label="Aufgabe nach der Lektüre">Nennspannung, örtliche Spannung und Lastwechsel unterscheiden</td>
+</tr>
+<tr class="even">
+<td data-label="Schritt">4 · Toleranzen und Passungen</td>
+<td data-label="Fundstelle">Roloff/Matek, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_2">Kap. 2</a>, S. 23–40, besonders Abschn. 2.2.3 und 2.2.5 ab S. 31 und 33</td>
+<td data-label="Aufgabe nach der Lektüre">Grenzmaße für die Dicke und Spiel einer Bolzenverbindung ermitteln</td>
+</tr>
+<tr class="odd">
+<td data-label="Schritt">5 · Schraube oder Bolzen</td>
+<td data-label="Fundstelle">Roloff/Matek, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_8">Kap. 8</a>, Abschn. 8.2.2 und 8.3.1 ab S. 250 und 258, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_9">Kap. 9</a>, Abschn. 9.2.2 und 9.2.3 ab S. 312 und 316</td>
+<td data-label="Aufgabe nach der Lektüre">Eine Klemmstelle und ein bewegliches Gelenk im Schnitt darstellen</td>
+</tr>
+<tr class="even">
+<td data-label="Schritt">6 · Achse, Welle und Lager</td>
+<td data-label="Fundstelle">Roloff/Matek, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_11">Kap. 11</a> ab S. 391, <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_14">Kap. 14</a> ab S. 551 und <a href="https://link.springer.com/chapter/10.1007/978-3-658-46492-9_15">Kap. 15</a> ab S. 611</td>
+<td data-label="Aufgabe nach der Lektüre">Lagerreaktionen bestimmen und Wälz- oder Gleitlager begründet auswählen</td>
+</tr>
+<tr class="odd">
+<td data-label="Schritt">7 · Verdrehung und Bewegung</td>
+<td data-label="Fundstelle">Gross TM2, <a href="https://link.springer.com/chapter/10.1007/978-3-662-68423-8_5">Abschn. 5.2</a> ab S. 161 und vorhandener Mareczek, Band 1, Kap. 5 ab S. 209</td>
+<td data-label="Aufgabe nach der Lektüre">Die elastische Verdrehung der Welle und das Beschleunigungsmoment getrennt bewerten</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Abgleich mit dem Gesamtplan.</strong> Nach der dort verwendeten Bewertung verbessern die Ergänzungen die Lernmöglichkeiten für M04 und M07. Acht von zwölf Themen gelten dann als gut abgedeckt. M05, M06 und M11 brauchen zusätzlich Materialdaten, Druckversuche und praktische FEM-Übungen. Für M08 bleibt eine Lücke im Buchbestand, die sich mit der FreeCAD-Dokumentation und eigener Modellarbeit bearbeiten lässt.</p>
+<h3 id="herkunft-und-aussagekraft">Herkunft und Aussagekraft</h3>
+<ul>
+<li><strong>Eigene Messungen.</strong> Die Halteprobe M1.1 steht mit statischen Lastmomenten im <a href="../doku/messungen/rc-servo-arm-3d.html">3D-Modell des Arms</a>, die Messungen am Arm im <a href="../doku/messungen/rc-servo-messblatt-arm.md">Messblatt</a>.</li>
+<li><strong>Theorie.</strong> <a href="https://engineeringstatics.org/moment-of-force.html">Engineering Statics zur Momentenbildung</a> und <a href="https://www.ce.memphis.edu/4122/notes/pdfs/beam_deflections_and_slopes.pdf">University of Memphis zu Balkenformeln</a> ergänzen die Lehrbücher. Die Grenzwerte und Zahlenbeispiele für Dicke, Passung und Messunsicherheit sind didaktische Annahmen.</li>
+<li><strong>Simulation.</strong> Abschnitt 6 verwendet die jeweils feinste Netzstufe der vier Dateien <code>FEM/Netzstudie.json</code> des verlinkten FreeCAD-Pakets. Es liegen hier keine gemessenen Absenkungen gedruckter V4- oder V8-Proben vor.</li>
+<li><strong>Fachliteratur zum Kriechen.</strong> Adibeig, Vakili-Tahami und Saeimi-Sadigh (2023) untersuchten experimentell und numerisch den Einfluss von Aufbau- und Bahnrichtung auf gedruckte PLA-Proben. <a href="https://pubmed.ncbi.nlm.nih.gov/37467555/">Publikation und Zusammenfassung</a>. Die dort untersuchten Proben liefern keine Grenzwerte für diesen Roboterarm.</li>
+<li><strong>Druckpraxis.</strong> Prusa erläutert <a href="https://help.prusa3d.com/de/filament-material-guide">Filamente</a>, <a href="https://help.prusa3d.com/de/article/schichten-und-konturen_1748">Schichten und Konturen</a> und <a href="https://help.prusa3d.com/de/article/projekte-als-3mf-speichern_1773">3MF-Projekte</a>. Die Herstellerinformationen dienen der Orientierung. Konkrete Druckparameter richten sich nach dem verwendeten Produkt.</li>
+<li><strong>Software.</strong> <a href="https://www.freecad.org/features/">FreeCAD und Python</a>, <a href="https://www.freecad.org/news/tutorial-getting-started-with-techdraw/">Einstieg in TechDraw</a>, <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/FEM_CalculiX.md">FreeCAD FEM und CalculiX</a>, <a href="https://docs.kicad.org/master/de/kicad/kicad.html">KiCad-Projektdateien</a> und <a href="https://docs.kicad.org/master/en/cli/cli.html">KiCad-Kommandozeile</a>.</li>
+</ul>
+<footer class="foot"><a href="#balkenrechner">Zum Biegerechner</a><a href="#oben">Nach oben ↑</a></footer></main></div>
+<script>(function(){
+'use strict';
+const byId=id=>document.getElementById(id);
+const menu=byId('inhalt'),toggle=byId('tocKnopf');
+const links=Array.from(document.querySelectorAll('.side-nav.primary a'));
+function openMenu(open){
+ menu.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));
+}
+toggle.addEventListener('click',event=>{event.preventDefault();openMenu(!menu.classList.contains('open'));if(menu.classList.contains('open'))links[0].focus({preventScroll:true});});
+document.addEventListener('click',ev=>{
+ if(toggle.contains(ev.target))return;
+ if(ev.target.closest('a')||!menu.contains(ev.target))openMenu(false);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&menu.classList.contains('open')){openMenu(false);toggle.focus({preventScroll:true});}});
+const entries=links.map(el=>[el,byId(decodeURIComponent(el.hash.slice(1)))]);
+let scheduled=false;
+function step(){
+ scheduled=false;
+ let cur=entries[0][0];
+ for(const [el,item] of entries)if(item&&item.getBoundingClientRect().top<=Math.min(190,window.innerHeight/3))cur=el;
+ if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-4)cur=entries[entries.length-1][0];
+ if(cur.hasAttribute('aria-current'))return;
+ links.forEach(l=>l.removeAttribute('aria-current'));cur.setAttribute('aria-current','location');
+}
+function track(){if(!scheduled){scheduled=true;requestAnimationFrame(step);}}
+window.addEventListener('scroll',track,{passive:true});window.addEventListener('resize',track);
+const val=(x,d)=>x.toFixed(d).replace('.',',');
+function calculate(){
+ const force=Number(byId('k').value),thick=Number(byId('d').value);
+ const moment=force*100,delta=4*force*100**3/(2000*20*thick**3),stress=6*moment/(20*thick**2);
+ byId('dVal').textContent=val(thick,1)+' mm';byId('kVal').textContent=val(force,1)+' N';
+ byId('fVal').textContent=val(delta,4)+' mm';byId('stressVal').textContent=val(stress,4)+' MPa';byId('momentVal').textContent=val(moment,0)+' N·mm';
+ const limit=0.5;
+ const judge=byId('judge');
+ judge.dataset.out=delta>limit?'yes':'no';
+ byId('statusText').textContent=delta>limit?'Beispielgrenze überschritten':'Beispielgrenze eingehalten';
+ byId('diffText').textContent=val(Math.abs(delta-limit),4)+' mm '+(delta>limit?'über':'unter')+' 0,50 mm';
+ byId('trialText').textContent='Dicke '+val(thick,1)+' mm  ·  Endkraft '+val(force,1)+' N';
+ const low=thick-0.1,defLow=delta*(thick/low)**3;
+ byId('lowText').textContent='Bei einer um 0,1 mm geringeren Ist-Dicke von '+val(low,1)+' mm beträgt die Absenkung '+val(defLow,4)+' mm. '+(defLow>limit&&delta<=limit?'Damit wäre die Beispielgrenze überschritten.':'');
+ const tip=43+20*delta;
+ byId('last').setAttribute('transform','translate(452 '+tip+')');byId('last').setAttribute('opacity',force===0?'0':'1');
+ byId('svgF').textContent=val(force,1)+' N';
+ byId('deflection').setAttribute('d','M38 43 C176 43 314 '+(43+10*delta)+' 452 '+tip);
+}
+['d','k'].forEach(id=>byId(id).addEventListener('input',calculate));
+document.querySelectorAll('button[data-mm]').forEach(btn=>btn.addEventListener('click',function(){byId('d').value=this.dataset.mm;byId('k').value=2;calculate();}));
+calculate();document.documentElement.classList.add('enhanced');track();
+})();
+</script>
+</body></html>

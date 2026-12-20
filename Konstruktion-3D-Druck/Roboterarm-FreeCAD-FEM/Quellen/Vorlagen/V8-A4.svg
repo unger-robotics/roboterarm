@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" version="1.1">
+<rect x="14" y="10" width="273" height="190" stroke="#163244" stroke-width="0.45" fill="none"/>
+<path d="M14 25L287 25" stroke="#235388" stroke-width="0.35" fill="none"/>
+<text x="19" y="19.5" font-family="DejaVu Sans" font-size="3.2" font-weight="bold" fill="#235388">ROBOTIK    /    MECHANISCHE KONSTRUKTION</text>
+<text x="209" y="19.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">EINZELTEIL     /     RA–V8     /     01</text>
+<text x="19" y="34" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#235388">01    Vorderansicht</text>
+<text x="19" y="84" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#235388">02    Draufsicht</text>
+<text x="176" y="34" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#235388">03    Räumliche Ansicht</text>
+<path d="M170 30L170 155" stroke="#78939F" stroke-width="0.17" fill="none"/>
+<path d="M175 106L282 106" stroke="#78939F" stroke-width="0.17" fill="none"/>
+<text x="176" y="115" font-family="DejaVu Sans" font-size="3.15" font-weight="bold" fill="#235388">Hinweise zum Vergleich</text>
+<text x="176" y="123.0" font-family="DejaVu Sans" font-size="3.0" font-weight="normal" fill="#163244">Ebene Grundfläche auf dem Druckbett.</text>
+<text x="176" y="129.6" font-family="DejaVu Sans" font-size="3.0" font-weight="normal" fill="#163244">Längsrichtung X, Breite Y, Dicke Z.</text>
+<text x="176" y="136.2" font-family="DejaVu Sans" font-size="3.0" font-weight="normal" fill="#163244">Vollquerschnitt ohne Bohrungen.</text>
+<text x="176" y="142.8" font-family="DejaVu Sans" font-size="3.0" font-weight="normal" fill="#163244">Die linke Stirnfläche ist im Modell fest.</text>
+<text x="176" y="149.4" font-family="DejaVu Sans" font-size="3.0" font-weight="normal" fill="#163244">Am rechten Ende wirken insgesamt 2 N nach unten.</text>
+<path d="M14 161L287 161" stroke="#163244" stroke-width="0.45" fill="none"/>
+<path d="M125 161L125 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M191 161L191 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M241 161L241 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M125 180L287 180" stroke="#163244" stroke-width="0.25" fill="none"/>
+<text x="19" y="169" font-family="DejaVu Sans" font-size="2.9" font-weight="bold" fill="#235388">ROBOTERARM    /    BIEGEVERSUCH</text>
+<text x="19" y="182" font-family="DejaVu Sans" font-size="5.5" font-weight="bold" fill="#163244">Vollstab  ·  8 mm</text>
+<text x="19" y="194" font-family="DejaVu Sans" font-size="3.1" font-weight="normal" fill="#163244">Lernmodell für den Vergleich der Biegesteifigkeit</text>
+<text x="128" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">WERKSTOFFVORSCHLAG</text>
+<text x="128" y="173.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">PETG  /  FFF</text>
+<text x="128" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">ZEICHNUNGSNUMMER</text>
+<text x="128" y="192.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">RA-V8-01</text>
+<text x="194" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">MASSTAB  /  EINHEIT</text>
+<text x="194" y="173.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">1:1   /   mm</text>
+<text x="194" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">STAND</text>
+<text x="194" y="192.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">20.12.2026</text>
+<text x="244" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">FORMAT  /  BLATT</text>
+<text x="244" y="173.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">A4   /   1 von 1</text>
+<text x="244" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#235388">STATUS</text>
+<text x="244" y="192.5" font-family="DejaVu Sans" font-size="3.35" font-weight="bold" fill="#163244">Studie</text>
+<text x="19" y="154" font-family="DejaVu Sans" font-size="2.75" font-weight="normal" fill="#163244">Weitere Toleranzen sind offen. Keine Fertigungsfreigabe.</text>
+</svg>

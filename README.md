@@ -28,9 +28,10 @@ Dieses Repository ist eine bereinigte Kopie des lokalen Arbeitsstands; die Entwi
 - Unterlagen Dritter: die Aufgabenstellung und die Datenblätter und Anleitungen in `doku/datenblatt/` (dort stehen die Bezugsquellen in `README.md`),
 - das KI-Protokoll mit den Prompts im Wortlaut und eine nachgezeichnete Buchabbildung (Urheberrecht),
 - Fotos und Videos der Messläufe unter `data/` sowie die erzeugten Plots unter `plots/`,
+- die Gesamt-PDF zum Lernblatt in `Konstruktion-3D-Druck/` (Lernblatt, Zeichnungen und FEM liegen einzeln vor),
 - lokale Werkzeugeinstellungen.
 
-Code steht unter der MIT-Lizenz, Texte, Grafiken und Messdaten unter CC BY 4.0; Einzelheiten in `LICENSE`.
+Code steht unter der MIT-Lizenz, Texte, Grafiken, Messdaten und CAD-Modelle unter CC BY 4.0; Einzelheiten in `LICENSE`.
 
 ## Modulstruktur
 
@@ -49,6 +50,8 @@ roboterarm/
 │   ├── leitfaeden/                          # Normen für Schaltpläne in Kfz und Robotik
 │   ├── datenblatt/                          # HAT, PCA9685, RT9193, MP1584, I²C, Waveshare 17257, XIAO, Stativ, Lampe
 │   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/
+├── Konstruktion-3D-Druck/                   # Lernblatt Robotikteile konstruieren (md + html);
+│                                            #   Roboterarm-FreeCAD-FEM/: Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py
 ├── Makefile                                 # baut die PDFs der Notizen in doku/<ordner>/ und von doku/docs/01_ bis 21_ (pandoc + xelatex)
 ├── latex/                                   # Style, Lua-Filter, Schriften; Stolpersteine in BUILD-HINWEISE.md;
 │                                            #   Werkzeuge gleich mit den Repositorys schreiben_md_pdf und logo (abgeglichen 19.12.2026)
