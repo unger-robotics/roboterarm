@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
   <title id="tit">Protokoll des Sortierlaufs</title>
   <desc id="des">Simulierte Planerschritte und Beispielquoten. Keine Messung am Arm.</desc>
   <defs>
