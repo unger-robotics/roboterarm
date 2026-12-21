@@ -19,7 +19,7 @@ Lizenzen dieses Repositorys
    CAD-Modelle als .FCStd, .step und .3mf, Zeichnungen als PDF und SVG-Vorlage,
    FEM-Daten als .inp, .csv, .json und .npz) sowie Laborheft/** außer
    Skripten, Notebook, Referenzstand und Schriften (START.md,
-   Projektleitfaden, LaTeX-Quelltext des Laborhefts, SVG-Tafeln und ihr PDF,
+   Projektleitfaden, Laborheft als LaTeX-Quelltext und PDF, SVG-Tafeln und ihr PDF,
    Arbeitsmappe als .xlsx, Druckvorlagen als PDF, Leerbilder als PNG,
    Tabellen und Messdaten als CSV, Prüfberichte, Simulationsprotokoll als
    JSON und PNG).

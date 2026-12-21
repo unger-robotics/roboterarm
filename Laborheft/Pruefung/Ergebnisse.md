@@ -1,6 +1,6 @@
 # Prüfbericht · RC-Servo-Roboterarm · Ausgabe 3
 
-**Wie stimmen Heft, Grafiken, Notebook und Projektstand überein?** Stand 21.12.2026. Abgleich mit der [Eingangsprüfung](../Quellen/PRUEFUNG.md), dem [Aufgabenblatt](../Quellen/RC-Servo-Roboterarm.pdf), der bisherigen LaTeX-Fassung und dem [GitHub-Stand 4ecfa8c](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Die Eingangsprüfung bezieht sich auf die frühere PDF. Ihre Aussagen zum 24-mA-Wert und zur fehlenden TEX-Datei sind bereits seit der ersten [LaTeX-Übertragung](LaTeX-Ausgabe2.md) überholt.
+**Wie stimmen Heft, Grafiken, Notebook und Projektstand überein?** Stand 21.12.2026. Abgleich mit der Eingangsprüfung (`Quellen/PRUEFUNG.md`), dem Aufgabenblatt (`Quellen/RC-Servo-Roboterarm.pdf`; beide nur in der lokalen Fassung), der bisherigen LaTeX-Fassung und dem [GitHub-Stand 4ecfa8c](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Die Eingangsprüfung bezieht sich auf die frühere PDF. Ihre Aussagen zum 24-mA-Wert und zur fehlenden TEX-Datei sind bereits seit der ersten [LaTeX-Übertragung](LaTeX-Ausgabe2.md) überholt.
 
 ## Befunde und Entscheidungen
 

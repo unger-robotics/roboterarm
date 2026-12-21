@@ -36,7 +36,7 @@ Danach in JupyterLab den Python-Kernel wählen und alle Zellen der Reihe nach au
 | [Simulation](Simulation/data/llm_logs/decision_log_20261221_152242.json) | Archivierter Regelplanerlauf mit drei schematischen Szenenbildern |
 | [Projektleitfaden](Projektleitfaden.md) | Werkstatt, Messmethoden, optionale GitHub-Aufrufe, lokale KI und Auswertungsregeln |
 | [Prüfbericht](Pruefung/Ergebnisse.md) | Befunde, Änderungen, ausgeführte Tests und noch offene Praxisversuche |
-| [Aufgabe](Quellen/RC-Servo-Roboterarm.pdf) und [Eingangsprüfung](Quellen/PRUEFUNG.md) | Unveränderte Unterlagen zur Aufgabenstellung und zur vorigen Ausgabe |
+| Aufgabe und Eingangsprüfung | `Quellen/RC-Servo-Roboterarm.pdf` und `Quellen/PRUEFUNG.md`, unveränderte Unterlagen zur Aufgabenstellung und zur vorigen Ausgabe, nur in der lokalen Fassung |
 
 ## Welches Schaubild passt zum Versuch?
 
@@ -53,4 +53,4 @@ Die Grafiken sind schematisch. Ausschließlich [Blatt 14](M5/Handwahl-A4.pdf) un
 
 ## Grenzen
 
-Das Paket enthält alle Laborunterlagen. Python-Rechnungen und die mitgelieferten Beispiele arbeiten eigenständig. Die Antriebssoftware und die Firmware verbleiben im [separaten GitHub-Projekt](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Für den Bildtest enthält M5/Referenz den Detektor, die Kalibrierfunktionen und die YAML aus diesem Stand. Zum Starten des GitHub-Planers ist das vollständige Repository mit seinen Abhängigkeiten erforderlich. Für den optionalen Modellvergleich werden Ollama und das lokale Modell benötigt. Das Öffnen des Notebooks aktiviert keinen Antrieb. Das Paket enthält ein Werkstattfoto und Projektunterlagen. Vor einer öffentlichen Weitergabe private Inhalte prüfen. Im öffentlichen GitHub-Projekt fehlen deshalb das Laborheft als PDF, das Werkstattfoto und der Ordner Quellen. Der LaTeX-Quelltext setzt dort anstelle des Fotos einen Platzhalter.
+Das Paket enthält alle Laborunterlagen. Python-Rechnungen und die mitgelieferten Beispiele arbeiten eigenständig. Die Antriebssoftware und die Firmware verbleiben im [separaten GitHub-Projekt](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Für den Bildtest enthält M5/Referenz den Detektor, die Kalibrierfunktionen und die YAML aus diesem Stand. Zum Starten des GitHub-Planers ist das vollständige Repository mit seinen Abhängigkeiten erforderlich. Für den optionalen Modellvergleich werden Ollama und das lokale Modell benötigt. Das Öffnen des Notebooks aktiviert keinen Antrieb. Das Paket enthält ein Werkstattfoto und Projektunterlagen. Vor einer öffentlichen Weitergabe private Inhalte prüfen. Im öffentlichen GitHub-Projekt fehlen deshalb das Werkstattfoto und der Ordner Quellen. Das Laborheft-PDF dort ist ohne Foto gesetzt und zeigt auf Blatt 21 einen Platzhalter.

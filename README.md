@@ -28,7 +28,7 @@ Dieses Repository ist eine bereinigte Kopie des lokalen Arbeitsstands; die Entwi
 - Unterlagen Dritter: die Aufgabenstellung und die Datenblätter und Anleitungen in `doku/datenblatt/` (dort stehen die Bezugsquellen in `README.md`),
 - das KI-Protokoll mit den Prompts im Wortlaut und eine nachgezeichnete Buchabbildung (Urheberrecht),
 - Fotos und Videos der Messläufe unter `data/` sowie die erzeugten Plots unter `plots/`,
-- das Laborheft als PDF und das Werkstattfoto darin (der LaTeX-Quelltext liegt in `Laborheft/Laborheft/`, `Laborheft/START.md` beschreibt den Inhalt) sowie Aufgabenstellung und Eingangsprüfung zum Laborheft,
+- das Werkstattfoto des Laborhefts (das PDF in `Laborheft/Laborheft/` zeigt dort einen Platzhalter) sowie Aufgabenstellung und Eingangsprüfung zum Laborheft,
 - lokale Werkzeugeinstellungen.
 
 Code steht unter der MIT-Lizenz, Texte, Grafiken, Messdaten und CAD-Modelle unter CC BY 4.0; Einzelheiten in `LICENSE`.
@@ -52,7 +52,7 @@ roboterarm/
 │   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/
 ├── Konstruktion-3D-Druck/                   # Lernblatt Robotikteile konstruieren (md + html), Lernblatt Zeichnung und FEM (pdf);
 │                                            #   Roboterarm-FreeCAD-FEM/: Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py
-├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX-Quelltext, sechs SVG-Tafeln,
+├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX und PDF, sechs SVG-Tafeln,
 │                                            #   M5 (Druckvorlagen, Leerfeld-, Stapel- und Bildvergleich), M6 (Sortierläufe), Messdaten,
 │                                            #   Rechenhilfen (xlsx, Kameraplan.py, Notebook), Prüfung (Selbsttest, Berichte), Simulation
 ├── Makefile                                 # baut die PDFs der Notizen in doku/<ordner>/ und von doku/docs/01_ bis 21_ (pandoc + xelatex)

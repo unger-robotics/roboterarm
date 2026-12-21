@@ -37,7 +37,7 @@ Die Zahlentabellen, Rechnungen und TikZ-Diagramme sind von Hand gepflegt. Bei ge
 
 ## Foto, Schriften und Druck
 
-- `bilder/werkstatt.png` ist der Fotoausschnitt aus dem bisherigen Heft. Ein eigenes quadratisches Foto kann ihn unter demselben Namen ersetzen.
+- `bilder/werkstatt.png` ist der Fotoausschnitt aus dem bisherigen Heft. Ein eigenes quadratisches Foto kann ihn unter demselben Namen ersetzen. Im öffentlichen GitHub-Projekt fehlt der Ordner `bilder`; das PDF dort ist ohne Foto gesetzt.
 - `schriften/` enthält IBM Plex Sans und DM Mono mit den Lizenztexten der SIL Open Font License 1.1. Die Dateien werden direkt aus diesem Ordner geladen.
 - Die TEX-Datei allein lässt sich ebenfalls setzen. Ohne die Zusatzordner erscheinen Latin Modern und ein beschrifteter Platzhalter anstelle des Fotos.
 - Blatt 14 und 22 auf A4 quer mit **100 % / Tatsächliche Größe** drucken. Automatische Seitenanpassung ausschalten. Die 100-mm-Strecke vor der Benutzung mit einem Lineal prüfen. Beide Vorlagen verwenden die Vorderkante der Bodenplatte als Bezug für y = 0.
