@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+  <title id="tit">Mathematik am Roboterarm</title>
+  <desc id="des">Wie lassen sich Lastmoment, Absenkung und Greifposition aus Messwerten berechnen? Gerechnet wird mit den Einheiten des Laborhefts. Das Kamerabeispiel ist synthetisch.</desc>
+  <defs>
+    <style>
+.t{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;fill:#09264d}
+.fett{font-weight:700}
+.mitte{text-anchor:middle}
+.ende{text-anchor:end}
+.gesperrt{letter-spacing:2.2px}
+.blau{fill:#104776}
+.petrol{fill:#007b8a}
+.signal{fill:#d91537}
+.wein{fill:#a10d2b}
+.ocker{fill:#99430a}
+.grau{fill:#315776}
+.weiss{fill:#ffffff}
+    </style>
+    <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eff9ff"/>
+      <stop offset="100%" stop-color="#d1eaf9"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebfaf7"/>
+      <stop offset="100%" stop-color="#caeeea"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f5fe"/>
+      <stop offset="50%" stop-color="#91bfd3"/>
+      <stop offset="100%" stop-color="#517a9c"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557590"/>
+      <stop offset="50%" stop-color="#1d4262"/>
+      <stop offset="100%" stop-color="#0b2745"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7cd7ef"/>
+      <stop offset="50%" stop-color="#2389c5"/>
+      <stop offset="100%" stop-color="#166497"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f82c46"/>
+      <stop offset="100%" stop-color="#ca0b2c"/>
+    </linearGradient>
+    <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a20927"/>
+      <stop offset="33%" stop-color="#fa505d"/>
+      <stop offset="67%" stop-color="#d11638"/>
+      <stop offset="100%" stop-color="#820d26"/>
+    </linearGradient>
+  </defs>
+  <g id="Hintergrund" inkscape:groupmode="layer" inkscape:label="Hintergrund" sodipodi:insensitive="true">
+    <rect x="0" y="0" width="1920" height="1080" fill="#fcfeff"/>
+  </g>
+  <g id="Kopfzeile" inkscape:groupmode="layer" inkscape:label="Kopfzeile">
+    <text class="t fett mitte gesperrt blau" x="960" y="30" font-size="21">PROJEKT 2   ·   WAVESHARE 17257   /   03 VON 05</text>
+    <text class="t fett mitte" x="960" y="86" font-size="57">Mathematik am Roboterarm</text>
+    <text class="t fett mitte" x="960" y="131" font-size="34">Wie lassen sich Lastmoment, Absenkung und Greifposition aus Messwerten berechnen?</text>
+  </g>
+  <g id="Abschnitt-3-1" inkscape:groupmode="layer" inkscape:label="3.1 Kraft und Hebelarm" transform="translate(24 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.1</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 3–4</text>
+    <text class="t fett" x="79" y="46" font-size="31">Kraft und Hebelarm</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <g transform="translate(32 86)">
+      <rect x="21" y="132" rx="2" width="88" height="10" fill="url(#dark)" stroke="#153a5d" stroke-width="2"/>
+      <rect x="40" y="70" rx="6" width="53" height="64" fill="url(#arm)" stroke="#153a5d" stroke-width="2.4"/>
+      <g transform="translate(66 74) rotate(-24.6417)">
+        <rect x="-12" y="-12" rx="12" width="143.92" height="24" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -8.4L114.92 -8.4" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <rect x="28.78" y="-4.56" rx="4.08" width="62.36" height="9.12" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
+        <circle cx="16.79" cy="0" r="3.8" fill="#153a5d"/>
+        <circle cx="103.13" cy="0" r="3.8" fill="#153a5d"/>
+      </g>
+      <g transform="translate(175 24) rotate(3.1005)">
+        <rect x="-12.5" y="-12.5" rx="12.5" width="265.35" height="25" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -8.75L235.35 -8.75" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <rect x="57.68" y="-4.75" rx="4.25" width="124.98" height="9.5" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
+        <circle cx="33.65" cy="0" r="3.8" fill="#153a5d"/>
+        <circle cx="206.7" cy="0" r="3.8" fill="#153a5d"/>
+      </g>
+      <g transform="translate(69 53) rotate(-22.8588)">
+        <rect x="-3.5" y="-3.5" rx="3.5" width="117.69" height="7" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -2.45L105.69 -2.45" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+      </g>
+      <circle cx="66" cy="74" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="66" cy="74" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M63.2 74L68.8 74" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="175" cy="24" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="175" cy="24" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M172.2 24L177.8 24" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="416" cy="37" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="416" cy="37" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M413.2 37L418.8 37" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <rect x="423" y="29" rx="4" width="53" height="16" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <path d="M467 30L477 22H507V31H485L478 36L485 41H507V50H478L466 42" fill="url(#arm)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="266" cy="28.93" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="326" cy="32.18" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="366" cy="34.35" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <path d="M326 32.18L326 77" fill="none" stroke="#153a5d" stroke-width="2.7"/>
+      <rect x="299" y="76" rx="4" width="54" height="31" fill="url(#dark)" stroke="#09264d" stroke-width="1.5"/>
+      <text class="t fett mitte weiss" x="326" y="99" font-size="21">14 g</text>
+      <path d="M326 110L326 143" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M66 84L66 143" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M66 124L326 124" fill="none" stroke="#007b8a" stroke-width="2.4"/>
+      <path d="M326 124 L316.24 129.08 L316.24 118.92 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+      <path d="M66 124 L75.76 118.92 L75.76 129.08 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+      <text class="t fett mitte petrol" x="196" y="114" font-size="21">r = 130 mm</text>
+      <path d="M370 55L370 99" fill="none" stroke="#d91537" stroke-width="3.8"/>
+      <path d="M370 99 L364 87.47 L376 87.47 Z" fill="#d91537" stroke="#d91537" stroke-width="1"/>
+      <text class="t fett signal" x="380" y="85" font-size="23">F</text>
+      <text class="t fett" x="23" y="61" font-size="23">S</text>
+      <text class="t fett blau" x="406" y="96" font-size="20">S = Schulter</text>
+      <text class="t blau" x="406" y="125" font-size="20">r = Hebelarm</text>
+    </g>
+    <text class="t fett mitte" x="215" y="285" font-size="28">F = m · g</text>
+    <text class="t fett mitte" x="393" y="285" font-size="28">M = F · r</text>
+    <path d="M304 263L304 287" fill="none" stroke="#399dc5" stroke-width="2.1"/>
+    <text class="t mitte" x="304" y="319" font-size="24.5">0,014 kg × 9,81 m/s² = 0,13734 N</text>
+    <text class="t fett mitte petrol" x="304" y="351" font-size="25.5">0,13734 N × 130 mm ≈ 17,85 N·mm</text>
+    <rect x="15" y="370" rx="10" width="578" height="45" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="400.61" font-size="23.5">M ist das Zusatzmoment an der Schulter.</text>
+  </g>
+  <g id="Abschnitt-3-2" inkscape:groupmode="layer" inkscape:label="3.2 Steifigkeit des Arms" transform="translate(656 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.2</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 5</text>
+    <text class="t fett" x="79" y="46" font-size="31">Steifigkeit des Arms</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <path d="M90 217L384 217" fill="none" stroke="#abcddc" stroke-width="1.2"/>
+    <text class="t ende grau" x="78" y="224" font-size="18">0,0</text>
+    <path d="M90 181L384 181" fill="none" stroke="#abcddc" stroke-width="1.2"/>
+    <text class="t ende grau" x="78" y="188" font-size="18">0,5</text>
+    <path d="M90 145L384 145" fill="none" stroke="#abcddc" stroke-width="1.2"/>
+    <text class="t ende grau" x="78" y="152" font-size="18">1,0</text>
+    <path d="M90 109L384 109" fill="none" stroke="#abcddc" stroke-width="1.2"/>
+    <text class="t ende grau" x="78" y="116" font-size="18">1,5</text>
+    <path d="M90 217L388 217" fill="none" stroke="#09264d" stroke-width="2"/>
+    <path d="M388 217 L380.02 221.16 L380.02 212.84 Z" fill="#09264d" stroke="#09264d" stroke-width="1"/>
+    <path d="M90 217L90 91" fill="none" stroke="#09264d" stroke-width="2"/>
+    <path d="M90 91 L94.16 98.98 L85.84 98.98 Z" fill="#09264d" stroke="#09264d" stroke-width="1"/>
+    <path d="M192 217L192 173.8" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <circle cx="192" cy="173.8" r="6" fill="#007b8a" stroke="#ffffff" stroke-width="1.7"/>
+    <text class="t mitte grau" x="192" y="240" font-size="19">0,10</text>
+    <path d="M345 217L345 109" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <circle cx="345" cy="109" r="6" fill="#007b8a" stroke="#ffffff" stroke-width="1.7"/>
+    <text class="t mitte grau" x="345" y="240" font-size="19">0,25</text>
+    <path d="M192 173.8L345 109" fill="none" stroke="#007b8a" stroke-width="4"/>
+    <text class="t fett" x="103" y="100" font-size="19">Δh (mm)</text>
+    <text class="t fett ende" x="392" y="207" font-size="19">F (N)</text>
+    <text class="t fett blau" x="416" y="121" font-size="22">Beispiel</text>
+    <text class="t fett" x="416" y="159" font-size="22.5">ΔF = 0,15 N</text>
+    <text class="t" x="416" y="194" font-size="21.5">Absenkung</text>
+    <text class="t" x="416" y="221" font-size="20.5">steigt um 0,9 mm</text>
+    <text class="t fett mitte" x="304" y="285" font-size="25">Nachgiebigkeit c aus zwei Laststufen</text>
+    <text class="t mitte" x="304" y="319" font-size="24.5">c = (1,5 − 0,6) mm / (0,25 − 0,10) N</text>
+    <text class="t fett mitte petrol" x="304" y="351" font-size="26">c = 6,0 mm/N</text>
+    <rect x="15" y="370" rx="10" width="578" height="45" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="400.78" font-size="24">Steifigkeit k = 1/c ≈ 0,167 N/mm</text>
+  </g>
+  <g id="Abschnitt-3-3" inkscape:groupmode="layer" inkscape:label="3.3 Gelenkwinkel und Lage" transform="translate(1288 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.3</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 6</text>
+    <text class="t fett" x="79" y="46" font-size="31">Gelenkwinkel und Lage</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <path d="M90 229L517 229" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M517 229 L508.13 233.62 L508.13 224.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M106 234L106 83" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M106 83 L110.62 91.87 L101.38 91.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text class="t fett" x="82" y="98" font-size="22">z</text>
+    <text class="t fett" x="523" y="236" font-size="22">R</text>
+    <path d="M110.1 99.8L230.69 99.8" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M230.69 84.14L352.69 84.14" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M364.4 204.68L364.4 229" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 3"/>
+    <path d="M291.44 189.48L364.4 189.48" fill="none" stroke="#315776" stroke-width="2.6"/>
+    <path d="M364.4 189.48L364.4 204.68" fill="none" stroke="#315776" stroke-width="2.6"/>
+    <path d="M110.1 99.8L230.69 84.14" fill="none" stroke="#09264d" stroke-width="15"/>
+    <path d="M110.1 99.8L230.69 84.14" fill="none" stroke="#3a99c4" stroke-width="10"/>
+    <path d="M230.69 84.14L291.44 189.48" fill="none" stroke="#09264d" stroke-width="15"/>
+    <path d="M230.69 84.14L291.44 189.48" fill="none" stroke="#3a99c4" stroke-width="10"/>
+    <circle cx="110.1" cy="99.8" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+    <circle cx="110.1" cy="99.8" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+    <path d="M107.72 99.8L112.48 99.8" fill="none" stroke="#09264d" stroke-width="1.5"/>
+    <circle cx="230.69" cy="84.14" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+    <circle cx="230.69" cy="84.14" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+    <path d="M228.31 84.14L233.07 84.14" fill="none" stroke="#09264d" stroke-width="1.5"/>
+    <circle cx="291.44" cy="189.48" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+    <circle cx="291.44" cy="189.48" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+    <path d="M289.06 189.48L293.82 189.48" fill="none" stroke="#09264d" stroke-width="1.5"/>
+    <circle cx="364.4" cy="204.68" r="6.6" fill="#d91537" stroke="#ffffff" stroke-width="1.6"/>
+    <text class="t fett" x="73" y="126" font-size="21">S</text>
+    <path d="M180.1 99.8A70 70 0 0 0 179.52 90.79" fill="none" stroke="#d91537" stroke-width="2.6"/>
+    <path d="M251.67 120.52A42 42 0 0 0 272.69 84.14" fill="none" stroke="#d91537" stroke-width="2.7"/>
+    <text class="t fett signal" x="176" y="126" font-size="23">α</text>
+    <text class="t fett signal" x="271" y="126" font-size="23">β</text>
+    <text class="t fett" x="290" y="162" font-size="20">80 mm</text>
+    <text class="t fett" x="125" y="76" font-size="20">80 mm</text>
+    <text class="t fett signal" x="382" y="214" font-size="22">Greifpunkt</text>
+    <text class="t fett blau" x="382" y="113" font-size="22" style="line-height:1.454545"><tspan sodipodi:role="line" x="382" y="113">α = 7,40°</tspan><tspan sodipodi:role="line" x="382" y="145">β = −60,03°</tspan></text>
+    <text class="t fett mitte" x="304" y="284" font-size="24">α und β beziehen sich auf die Waagerechte.</text>
+    <text class="t fett mitte petrol" x="304" y="318" font-size="24" style="line-height:1.333333"><tspan sodipodi:role="line" x="304" y="318">R = 50,7 + 80 cos α + 80 cos β  ≈  170 mm</tspan><tspan sodipodi:role="line" x="304" y="350">z = 75 + 80 sin α + 80 sin β  ≈  16 mm</tspan></text>
+    <rect x="15" y="370" rx="10" width="578" height="45" fill="#e7f2f9"/>
+    <text class="t fett mitte" x="304" y="400.12" font-size="22.1">Modellmaße in mm. Winkel sind keine Servobefehle.</text>
+  </g>
+  <g id="Abschnitt-3-4" inkscape:groupmode="layer" inkscape:label="3.4 Höhenkorrektur im Kamerabild" transform="translate(24 609)">
+    <rect x="0" y="0" rx="14" width="924" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.4</text>
+    <text class="t fett ende blau" x="905" y="44" font-size="20">S. 9, 23</text>
+    <text class="t fett" x="79" y="46" font-size="31">Höhenkorrektur im Kamerabild</text>
+    <rect x="15" y="69" rx="10" width="349" height="280" fill="url(#blau)"/>
+    <path d="M57 292L333 292" fill="none" stroke="#09264d" stroke-width="2.8"/>
+    <path d="M118 102L118 292" fill="none" stroke="#104776" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <path d="M118 102L241 226" fill="none" stroke="#007b8a" stroke-width="2.8"/>
+    <g transform="translate(241 289) scale(0.82)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <path d="M241 226L241 292" fill="none" stroke="#09264d" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <path d="M241 226L306 292" fill="none" stroke="#007b8a" stroke-width="2.7" stroke-dasharray="5 5"/>
+    <circle cx="241" cy="226" r="5" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+    <path d="M74 116L74 292" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M74 292 L68.92 282.24 L79.08 282.24 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M74 116 L79.08 125.76 L68.92 125.76 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text class="t fett blau" x="45" y="209" font-size="22">H</text>
+    <path d="M208 226L208 292" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M208 292 L203.38 283.13 L212.62 283.13 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M208 226 L212.62 234.87 L203.38 234.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text class="t fett ende blau" x="198" y="267" font-size="21">h</text>
+    <circle cx="118" cy="292" r="5.5" fill="#09264d"/>
+    <text class="t fett mitte" x="118" y="315" font-size="20">C</text>
+    <circle cx="241" cy="292" r="5.5" fill="#d91537"/>
+    <text class="t fett mitte signal" x="241" y="315" font-size="20">Q</text>
+    <circle cx="306" cy="292" r="5.5" fill="#007b8a"/>
+    <text class="t fett mitte petrol" x="306" y="315" font-size="20">P</text>
+    <text class="t mitte grau" x="189" y="338" font-size="18">Höhe h überzeichnet</text>
+    <text class="t fett" x="388" y="99" font-size="25">Notebook-Beispiel · (520 | 126) px</text>
+    <text class="t" x="388" y="133" font-size="24" style="line-height:1.333333"><tspan sodipodi:role="line" x="388" y="133">Tischprojektion P = (60 | 137) mm</tspan><tspan sodipodi:role="line" x="388" y="165">Kameralot C = (0 | 92) mm</tspan></text>
+    <text class="t" x="388" y="198" font-size="22.9">Handklick auf Oberseite · H = 400 mm, h = 24 mm</text>
+    <text class="t fett blau" x="388" y="243" font-size="27">Q = C + (P − C) · (1 − h/H)</text>
+    <text class="t" x="388" y="280" font-size="24">1 − 24/400 = 0,94</text>
+    <text class="t fett signal" x="388" y="323" font-size="28">Q = (56,40 | 134,30) mm</text>
+    <rect x="15" y="365" rx="10" width="894" height="45" fill="#fff0cc"/>
+    <text class="t fett mitte ocker" x="462" y="395.78" font-size="24">Korrektur hier 4,50 mm · GitHub-Beispiel auf Tafel 5</text>
+    <rect x="81" y="78" rx="8" width="74" height="19" fill="url(#dark)" stroke="#09264d" stroke-width="1.3"/>
+    <rect x="105" y="95" rx="2" width="26" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.2"/>
+    <circle cx="118" cy="102" r="3" fill="#007b8a"/>
+    <text class="t fett blau" x="171" y="101" font-size="19">Blick senkrecht</text>
+  </g>
+  <g id="Abschnitt-3-5" inkscape:groupmode="layer" inkscape:label="3.5 Radius und Feldwinkel berechnen" transform="translate(972 609)">
+    <rect x="0" y="0" rx="14" width="924" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.5</text>
+    <text class="t fett ende blau" x="905" y="44" font-size="20">S. 6, 11</text>
+    <text class="t fett" x="79" y="46" font-size="31">Radius und Feldwinkel berechnen</text>
+    <rect x="15" y="69" rx="10" width="380" height="280" fill="url(#mint)"/>
+    <path d="M333.86 218.95A157.47 157.47 0 0 0 46.14 218.95" fill="none" stroke="#a7deda" stroke-width="20.49"/>
+    <path d="M337.99 217.11A162 162 0 0 0 42.01 217.11" fill="none" stroke="#498da6" stroke-width="1.3"/>
+    <path d="M271 142.7A162 162 0 0 0 218.13 123.46" fill="none" stroke="#007b8a" stroke-width="6"/>
+    <path d="M161.87 123.46A162 162 0 0 0 109 142.7" fill="none" stroke="#007b8a" stroke-width="6"/>
+    <circle cx="322.7" cy="190.08" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <circle cx="304.55" cy="168.45" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <circle cx="282.92" cy="150.3" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <circle cx="97.08" cy="150.3" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <circle cx="75.45" cy="168.45" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <circle cx="57.3" cy="190.08" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+    <path d="M185 283L375 283" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M375 283 L366.13 287.62 L366.13 278.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M190 292L190 98" fill="none" stroke="#104776" stroke-width="2.1"/>
+    <path d="M190 98 L194.62 106.87 L185.38 106.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <circle cx="190" cy="283" r="6" fill="#09264d"/>
+    <text class="t fett ende" x="178" y="289" font-size="20">B</text>
+    <text class="t fett" x="381" y="290" font-size="19">x</text>
+    <text class="t fett" x="197" y="105" font-size="19">y</text>
+    <path d="M190 283L246.22 130.72" fill="none" stroke="#d91537" stroke-width="2.7"/>
+    <path d="M190 283L97.08 150.3" fill="none" stroke="#104776" stroke-width="2.1" stroke-dasharray="6 5"/>
+    <circle cx="246.22" cy="130.72" r="8.5" fill="#d91537" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="97.08" cy="150.3" r="8.5" fill="#007b8a" stroke="#ffffff" stroke-width="2"/>
+    <text class="t fett signal" x="259.22" y="131.72" font-size="21">Q</text>
+    <text class="t fett ende petrol" x="92.08" y="136.3" font-size="21">A</text>
+    <path d="M243.46 283A53.45 53.45 0 0 0 208.51 232.85" fill="none" stroke="#104776" stroke-width="2.3"/>
+    <path d="M208.51 232.85 L220.44 231.54 L216.42 241.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text class="t fett mitte blau" x="269.38" y="257.89" font-size="20">69,74°</text>
+    <text class="t fett mitte blau" x="205" y="330" font-size="20">B = Basis, Q = Kegel, A = Ablage</text>
+    <text class="t fett" x="418" y="100" font-size="24">Basis B = (−2,60 | −25,50) mm</text>
+    <text class="t" x="418" y="137" font-size="23" style="line-height:1.478261"><tspan sodipodi:role="line" x="418" y="137">Δx = 56,40 − (−2,60) = 59,00 mm</tspan><tspan sodipodi:role="line" x="418" y="171">Δy = 134,30 − (−25,50) = 159,80 mm</tspan></text>
+    <text class="t fett petrol" x="418" y="216" font-size="26" style="line-height:1.5"><tspan sodipodi:role="line" x="418" y="216">R = √(Δx² + Δy²) ≈ 170,34 mm</tspan><tspan sodipodi:role="line" x="418" y="255">θ = atan2(Δy, Δx) ≈ 69,74°</tspan></text>
+    <text class="t" x="418" y="295" font-size="22.5" style="line-height:1.333333"><tspan sodipodi:role="line" x="418" y="295">Der Winkel zählt ab der positiven x-Achse</tspan><tspan sodipodi:role="line" x="418" y="325">gegen den Uhrzeigersinn.</tspan></text>
+    <rect x="15" y="365" rx="10" width="894" height="45" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="462" y="395.78" font-size="24">Der Kegel liegt im Suchbereich 60°–80° und im Greifring.</text>
+  </g>
+  <g id="Verbinder" inkscape:groupmode="layer" inkscape:label="Verbinder">
+    <path d="M632 189L656 189" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="656" cy="189" r="6" fill="#d91537"/>
+    <path d="M1264 189L1288 189" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="1288" cy="189" r="6" fill="#d91537"/>
+    <path d="M948 645L972 645" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="972" cy="645" r="6" fill="#d91537"/>
+  </g>
+  <g id="Quellen" inkscape:groupmode="layer" inkscape:label="Quellen">
+    <text class="t grau" x="28" y="1063" font-size="18">Quellen  ·  Halteprobe M1.1  ·  GitHub 4ecfa8c, Kinematik Stufe 0  ·  3.4 und 3.5 sind synthetische Notebook-Beispiele.</text>
+    <text class="t ende grau" x="1892" y="1063" font-size="18">Seitenangaben beziehen sich auf das Laborheft.</text>
+  </g>
+</svg>

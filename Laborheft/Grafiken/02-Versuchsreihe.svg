@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+  <title id="tit">Vom Halteversuch zum Sortierlauf</title>
+  <desc id="des">Welche Messung zeigt, ob der nächste Schritt mit dem Roboterarm gelingt? Sechs Versuche zu Mechanik, Positionierung, Zeitmessung, Kamerakalibrierung und Sortierung.</desc>
+  <defs>
+    <style>
+.t{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;fill:#09264d}
+.fett{font-weight:700}
+.mitte{text-anchor:middle}
+.ende{text-anchor:end}
+.gesperrt{letter-spacing:2.2px}
+.blau{fill:#104776}
+.petrol{fill:#007b8a}
+.signal{fill:#d91537}
+.wein{fill:#a10d2b}
+.ocker{fill:#99430a}
+.grau{fill:#315776}
+.weiss{fill:#ffffff}
+    </style>
+    <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eff9ff"/>
+      <stop offset="100%" stop-color="#d1eaf9"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f5fe"/>
+      <stop offset="50%" stop-color="#91bfd3"/>
+      <stop offset="100%" stop-color="#517a9c"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557590"/>
+      <stop offset="50%" stop-color="#1d4262"/>
+      <stop offset="100%" stop-color="#0b2745"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7cd7ef"/>
+      <stop offset="50%" stop-color="#2389c5"/>
+      <stop offset="100%" stop-color="#166497"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#62d3d0"/>
+      <stop offset="50%" stop-color="#1099a2"/>
+      <stop offset="100%" stop-color="#006d84"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f82c46"/>
+      <stop offset="100%" stop-color="#ca0b2c"/>
+    </linearGradient>
+    <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a20927"/>
+      <stop offset="33%" stop-color="#fa505d"/>
+      <stop offset="67%" stop-color="#d11638"/>
+      <stop offset="100%" stop-color="#820d26"/>
+    </linearGradient>
+    <linearGradient id="Gruen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#156e64"/>
+      <stop offset="33%" stop-color="#64dda9"/>
+      <stop offset="67%" stop-color="#22a77e"/>
+      <stop offset="100%" stop-color="#0c6e51"/>
+    </linearGradient>
+    <linearGradient id="Blau" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19568b"/>
+      <stop offset="33%" stop-color="#4ebafd"/>
+      <stop offset="67%" stop-color="#1975cd"/>
+      <stop offset="100%" stop-color="#103f78"/>
+    </linearGradient>
+    <linearGradient id="Gelb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c4870b"/>
+      <stop offset="33%" stop-color="#fff08a"/>
+      <stop offset="67%" stop-color="#fec535"/>
+      <stop offset="100%" stop-color="#b77705"/>
+    </linearGradient>
+    <linearGradient id="Lila" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#503589"/>
+      <stop offset="33%" stop-color="#a18be4"/>
+      <stop offset="67%" stop-color="#8557be"/>
+      <stop offset="100%" stop-color="#482779"/>
+    </linearGradient>
+    <linearGradient id="Schwarz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0c1828"/>
+      <stop offset="33%" stop-color="#6b7e91"/>
+      <stop offset="67%" stop-color="#2b4052"/>
+      <stop offset="100%" stop-color="#152039"/>
+    </linearGradient>
+  </defs>
+  <g id="Hintergrund" inkscape:groupmode="layer" inkscape:label="Hintergrund" sodipodi:insensitive="true">
+    <rect x="0" y="0" width="1920" height="1080" fill="#fcfeff"/>
+  </g>
+  <g id="Kopfzeile" inkscape:groupmode="layer" inkscape:label="Kopfzeile">
+    <text class="t fett mitte gesperrt blau" x="960" y="30" font-size="21">PROJEKT 2   ·   WAVESHARE 17257   /   02 VON 05</text>
+    <text class="t fett mitte" x="960" y="86" font-size="57">Vom Halteversuch zum Sortierlauf</text>
+    <text class="t fett mitte" x="960" y="131" font-size="34">Welche Messung zeigt, ob der nächste Schritt mit dem Roboterarm gelingt?</text>
+  </g>
+  <g id="Abschnitt-M1" inkscape:groupmode="layer" inkscape:label="M1 Lastmoment bestimmen" transform="translate(24 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M1</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 3–4</text>
+    <text class="t fett" x="79" y="46" font-size="31">Lastmoment bestimmen</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <g transform="translate(29 86)">
+      <rect x="21" y="132" rx="2" width="88" height="10" fill="url(#dark)" stroke="#153a5d" stroke-width="2"/>
+      <rect x="40" y="70" rx="6" width="53" height="64" fill="url(#arm)" stroke="#153a5d" stroke-width="2.4"/>
+      <g transform="translate(66 74) rotate(-24.6417)">
+        <rect x="-12" y="-12" rx="12" width="143.92" height="24" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -8.4L114.92 -8.4" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <rect x="28.78" y="-4.56" rx="4.08" width="62.36" height="9.12" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
+        <circle cx="16.79" cy="0" r="3.8" fill="#153a5d"/>
+        <circle cx="103.13" cy="0" r="3.8" fill="#153a5d"/>
+      </g>
+      <g transform="translate(175 24) rotate(3.1005)">
+        <rect x="-12.5" y="-12.5" rx="12.5" width="265.35" height="25" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -8.75L235.35 -8.75" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <rect x="57.68" y="-4.75" rx="4.25" width="124.98" height="9.5" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
+        <circle cx="33.65" cy="0" r="3.8" fill="#153a5d"/>
+        <circle cx="206.7" cy="0" r="3.8" fill="#153a5d"/>
+      </g>
+      <g transform="translate(69 53) rotate(-22.8588)">
+        <rect x="-3.5" y="-3.5" rx="3.5" width="117.69" height="7" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
+        <path d="M5 -2.45L105.69 -2.45" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+      </g>
+      <circle cx="66" cy="74" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="66" cy="74" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M63.2 74L68.8 74" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="175" cy="24" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="175" cy="24" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M172.2 24L177.8 24" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <circle cx="416" cy="37" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="416" cy="37" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
+      <path d="M413.2 37L418.8 37" fill="none" stroke="#09264d" stroke-width="1.5"/>
+      <rect x="423" y="29" rx="4" width="53" height="16" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
+      <path d="M467 30L477 22H507V31H485L478 36L485 41H507V50H478L466 42" fill="url(#arm)" stroke="#09264d" stroke-width="2"/>
+      <circle cx="266" cy="28.93" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="326" cy="32.18" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="366" cy="34.35" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+      <path d="M326 32.18L326 77" fill="none" stroke="#153a5d" stroke-width="2.7"/>
+      <rect x="299" y="76" rx="4" width="54" height="31" fill="url(#dark)" stroke="#09264d" stroke-width="1.5"/>
+      <text class="t fett mitte weiss" x="326" y="99" font-size="21">14 g</text>
+      <path d="M326 110L326 143" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path d="M66 84L66 143" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M66 124L326 124" fill="none" stroke="#007b8a" stroke-width="2.4"/>
+      <path d="M326 124 L316.24 129.08 L316.24 118.92 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+      <path d="M66 124 L75.76 118.92 L75.76 129.08 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+      <text class="t fett mitte petrol" x="196" y="114" font-size="21">r = 130 mm</text>
+      <path d="M370 55L370 99" fill="none" stroke="#d91537" stroke-width="3.8"/>
+      <path d="M370 99 L364 87.47 L376 87.47 Z" fill="#d91537" stroke="#d91537" stroke-width="1"/>
+      <text class="t fett signal" x="380" y="85" font-size="23">F</text>
+      <text class="t fett" x="23" y="61" font-size="23">S</text>
+      <text class="t fett blau" x="406" y="96" font-size="20">S = Schulter</text>
+      <text class="t blau" x="406" y="125" font-size="18.5">F = Gewichtskraft</text>
+    </g>
+    <text class="t fett" x="29" y="286" font-size="24.5">M1.1 und M1.2 bei 130 mm Hebelarm</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">Mit 14 g und 26 g sank die Greifbacke</tspan><tspan sodipodi:role="line" x="29" y="348">nach 5 s jeweils auf 139 mm ab.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#fff0cc"/>
+    <text class="t fett mitte ocker" x="304" y="396.61" font-size="22.9">M1.3 · 14 g bei 100, 130 und 150 mm</text>
+  </g>
+  <g id="Abschnitt-M2" inkscape:groupmode="layer" inkscape:label="M2 Nachgiebigkeit messen" transform="translate(656 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M2</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 5</text>
+    <text class="t fett" x="79" y="46" font-size="31">Nachgiebigkeit messen</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <rect x="263" y="82" rx="3" width="74" height="155" fill="#fffdf1" stroke="#153a5d" stroke-width="1.9"/>
+    <path d="M264 97L286 97" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <text class="t fett" x="291" y="103" font-size="18.3">141</text>
+    <path d="M264 107.5L278 107.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 118L278 118" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 128.5L278 128.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 139L286 139" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <text class="t fett" x="291" y="145" font-size="18.3">140</text>
+    <path d="M264 149.5L278 149.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 160L278 160" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 170.5L278 170.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 181L286 181" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <text class="t fett" x="291" y="187" font-size="18.3">139</text>
+    <path d="M264 191.5L278 191.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 202L278 202" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 212.5L278 212.5" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <path d="M264 223L286 223" fill="none" stroke="#153a5d" stroke-width="1.7"/>
+    <text class="t fett" x="291" y="229" font-size="18.3">138</text>
+    <path d="M109 97H254V115H210L194 125H109Z" fill="url(#arm)" stroke="#153a5d" stroke-width="2"/>
+    <path d="M109 97L262 97" fill="none" stroke="#d91537" stroke-width="2.4"/>
+    <path d="M109 181H254V199H210L194 209H109Z" fill="url(#arm)" stroke="#153a5d" stroke-width="2"/>
+    <path d="M109 181L262 181" fill="none" stroke="#d91537" stroke-width="2.4"/>
+    <text class="t fett" x="34" y="112" font-size="24">h₀</text>
+    <text class="t fett" x="34" y="197" font-size="24">h<tspan font-size="16.8" dy="5">L</tspan></text>
+    <path d="M84 97L84 181" fill="none" stroke="#007b8a" stroke-width="2.6"/>
+    <path d="M84 181 L78.46 170.36 L89.54 170.36 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+    <path d="M84 97 L89.54 107.64 L78.46 107.64 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+    <text class="t fett" x="365" y="116" font-size="22">Absenkung in mm</text>
+    <text class="t fett petrol" x="365" y="151" font-size="25">Δh = h₀ − h<tspan font-size="17.5" dy="5">L</tspan></text>
+    <text class="t" x="365" y="186" font-size="22" style="line-height:1.318182"><tspan sodipodi:role="line" x="365" y="186">Messkante an der</tspan><tspan sodipodi:role="line" x="365" y="215">Greifbacke</tspan></text>
+    <text class="t fett" x="29" y="286" font-size="24.5">Armstellung und Lastpunkt beibehalten.</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">Je fünfmal mit 0 g, 14 g und 26 g messen.</tspan><tspan sodipodi:role="line" x="29" y="348">Vorher, unter Last und entlastet ablesen.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="396.61" font-size="23.5">Ergebnis in Millimetern pro Newton</text>
+  </g>
+  <g id="Abschnitt-M3" inkscape:groupmode="layer" inkscape:label="M3 Zieltreue prüfen" transform="translate(1288 153)">
+    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M3</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 6–7</text>
+    <text class="t fett" x="79" y="46" font-size="31">Zieltreue prüfen</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <circle cx="165" cy="148" r="58" fill="#b2d3e5" stroke="#5e9dbb" stroke-width="1.4"/>
+    <circle cx="165" cy="148" r="39" fill="#d6eaf4" stroke="#5e9dbb" stroke-width="1.4"/>
+    <circle cx="165" cy="148" r="19" fill="#eff9ff" stroke="#5e9dbb" stroke-width="1.4"/>
+    <path d="M98 148L232 148" fill="none" stroke="#315776" stroke-width="1.6"/>
+    <path d="M165 84L165 212" fill="none" stroke="#315776" stroke-width="1.6"/>
+    <circle cx="165" cy="148" r="5" fill="#09264d"/>
+    <circle cx="182" cy="117" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="187" cy="120" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="197" cy="118" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="191" cy="133" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="181" cy="129" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="188" cy="126" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="175" cy="123" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="203" cy="125" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="183" cy="136" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="193" cy="112" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <text class="t fett mitte blau" x="165" y="236" font-size="21.5">Eng, aber versetzt</text>
+    <circle cx="443" cy="148" r="58" fill="#b2d3e5" stroke="#5e9dbb" stroke-width="1.4"/>
+    <circle cx="443" cy="148" r="39" fill="#d6eaf4" stroke="#5e9dbb" stroke-width="1.4"/>
+    <circle cx="443" cy="148" r="19" fill="#eff9ff" stroke="#5e9dbb" stroke-width="1.4"/>
+    <path d="M376 148L510 148" fill="none" stroke="#315776" stroke-width="1.6"/>
+    <path d="M443 84L443 212" fill="none" stroke="#315776" stroke-width="1.6"/>
+    <circle cx="443" cy="148" r="5" fill="#09264d"/>
+    <circle cx="404" cy="120" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="469" cy="117" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="477" cy="170" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="439" cy="109" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="424" cy="173" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="406" cy="153" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="455" cy="190" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="487" cy="146" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="441" cy="165" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="428" cy="140" r="4.9" fill="#007b8a" stroke="#ffffff" stroke-width="1.2"/>
+    <text class="t fett mitte blau" x="443" y="236" font-size="21.5">Breiter gestreut</text>
+    <text class="t fett" x="29" y="286" font-size="24.5">Jedes Ziel zehnmal gleich anfahren.</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">Bei R = 170 mm die Feldwinkel 45°, 90°</tspan><tspan sodipodi:role="line" x="29" y="348">und 135° prüfen. Punkte oben schematisch.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="396.61" font-size="23.5">Zielversatz und Streuung getrennt auswerten</text>
+  </g>
+  <g id="Abschnitt-M4" inkscape:groupmode="layer" inkscape:label="M4 Reaktionszeit messen" transform="translate(24 609)">
+    <rect x="0" y="0" rx="14" width="608" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M4</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 8</text>
+    <text class="t fett" x="79" y="46" font-size="31">Reaktionszeit messen</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <text class="t fett" x="40" y="101" font-size="22">Beispiel ab Rampenende</text>
+    <rect x="62" y="140" width="360" height="27" fill="url(#cyan)"/>
+    <rect x="422" y="140" width="70" height="27" fill="url(#arm)"/>
+    <path d="M62 134L62 173" fill="none" stroke="#09264d" stroke-width="1.9"/>
+    <text class="t fett mitte" x="62" y="193" font-size="19.5">0</text>
+    <path d="M422 134L422 173" fill="none" stroke="#09264d" stroke-width="1.9"/>
+    <text class="t fett mitte" x="422" y="193" font-size="19.5">180</text>
+    <path d="M492 134L492 173" fill="none" stroke="#09264d" stroke-width="1.9"/>
+    <text class="t fett mitte" x="492" y="193" font-size="19.5">215</text>
+    <text class="t fett" x="523" y="193" font-size="19.5">ms</text>
+    <text class="t fett mitte petrol" x="241" y="130" font-size="21">Ausschwingen</text>
+    <text class="t fett mitte" x="460" y="130" font-size="21">Bild</text>
+    <text class="t fett mitte blau" x="304" y="234" font-size="25.5">180 ms + 35 ms = 215 ms</text>
+    <text class="t fett" x="29" y="286" font-size="24.5">Anfrage und Antwort zeitlich erfassen.</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">Danach die Ruhe des Arms beobachten.</tspan><tspan sodipodi:role="line" x="29" y="348">Erst ein frisches Bild nach der Ruhe nutzen.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="396.61" font-size="23.5">Erstaufruf und zehn Wiederholungen trennen</text>
+  </g>
+  <g id="Abschnitt-M5" inkscape:groupmode="layer" inkscape:label="M5 Kamera und KI prüfen" transform="translate(656 609)">
+    <rect x="0" y="0" rx="14" width="608" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M5</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 9–10, 17–18</text>
+    <text class="t fett" x="79" y="46" font-size="31">Kamera und KI prüfen</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <g transform="translate(72 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <g transform="translate(164 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gelb)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Gelb)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <g transform="translate(256 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Lila)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Lila)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <g transform="translate(348 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <g transform="translate(440 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gruen)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Gruen)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <g transform="translate(532 188) scale(1.23)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Schwarz)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Schwarz)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <text class="t fett mitte" x="72" y="228" font-size="20.2">Rot</text>
+    <text class="t fett mitte" x="164" y="228" font-size="20.2">Gelb</text>
+    <text class="t fett mitte" x="256" y="228" font-size="20.2">Lila</text>
+    <text class="t fett mitte" x="348" y="228" font-size="20.2">Blau</text>
+    <text class="t fett mitte" x="440" y="228" font-size="20.2">Grün</text>
+    <text class="t fett mitte" x="532" y="228" font-size="20.2">Schwarz</text>
+    <text class="t fett" x="29" y="286" font-size="24.5">Senkrechte Kamera mit ID 0–3 einmessen.</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">K1 bis K5 prüfen den Fehler in mm.</tspan><tspan sodipodi:role="line" x="29" y="348">Je 5 Bilder × 7 Klassen × 3 Lichtlagen.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#e7f2f9"/>
+    <text class="t fett mitte" x="304" y="396.61" font-size="23.5">OpenCV und KI an 105 Bildern vergleichen</text>
+  </g>
+  <g id="Abschnitt-M6" inkscape:groupmode="layer" inkscape:label="M6 Sortierlauf auswerten" transform="translate(1288 609)">
+    <rect x="0" y="0" rx="14" width="608" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
+    <text class="t fett mitte weiss" x="39" y="44" font-size="23">M6</text>
+    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 11–12, 19–20</text>
+    <text class="t fett" x="79" y="46" font-size="31">Sortierlauf auswerten</text>
+    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+    <ellipse cx="108" cy="201" rx="57" ry="6" fill="#b7d6e0"/>
+    <path d="M50 201L166 201" fill="none" stroke="#315776" stroke-width="2.4"/>
+    <g transform="translate(108 200) scale(0.74)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <path d="M80 134H136V143H80Z" fill="url(#metal)" stroke="#153a5d" stroke-width="2"/>
+    <path d="M98 145 L91 157 L91 179" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M98 145 L91 157 L91 179" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <path d="M118 145 L125 157 L125 179" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M118 145 L125 157 L125 179" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <text class="t fett mitte" x="108" y="236" font-size="21.5">Greifen</text>
+    <ellipse cx="304" cy="201" rx="57" ry="6" fill="#b7d6e0"/>
+    <path d="M246 201L362 201" fill="none" stroke="#315776" stroke-width="2.4"/>
+    <g transform="translate(304 155) scale(0.74)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <path d="M276 89H332V98H276Z" fill="url(#metal)" stroke="#153a5d" stroke-width="2"/>
+    <path d="M294 100 L287 112 L287 134" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M294 100 L287 112 L287 134" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <path d="M314 100 L321 112 L321 134" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M314 100 L321 112 L321 134" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <text class="t fett mitte" x="304" y="236" font-size="21.5">Anheben</text>
+    <ellipse cx="500" cy="201" rx="57" ry="6" fill="#b7d6e0"/>
+    <path d="M442 201L558 201" fill="none" stroke="#315776" stroke-width="2.4"/>
+    <g transform="translate(500 200) scale(0.74)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    </g>
+    <path d="M472 134H528V143H472Z" fill="url(#metal)" stroke="#153a5d" stroke-width="2"/>
+    <path d="M490 145 L463 157 L463 179" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M490 145 L463 157 L463 179" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <path d="M510 145 L537 157 L537 179" fill="none" stroke="#153a5d" stroke-width="11"/>
+    <path d="M510 145 L537 157 L537 179" fill="none" stroke="#378fbf" stroke-width="6.5"/>
+    <text class="t fett mitte" x="500" y="236" font-size="21.5">Ablegen</text>
+    <path d="M185 143L225 143" fill="none" stroke="#007b8a" stroke-width="5.3"/>
+    <path d="M225 143 L210.81 150.39 L210.81 135.61 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+    <path d="M380 143L420 143" fill="none" stroke="#007b8a" stroke-width="5.3"/>
+    <path d="M420 143 L405.81 150.39 L405.81 135.61 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
+    <text class="t fett" x="29" y="286" font-size="24.5">Mindestens zehn vollständige Zyklen.</text>
+    <text class="t" x="29" y="317" font-size="24.5" style="line-height:1.265306"><tspan sodipodi:role="line" x="29" y="317">Richtige Zone und Stand getrennt werten.</tspan><tspan sodipodi:role="line" x="29" y="348">Bei jedem Abbruch den Grund festhalten.</tspan></text>
+    <rect x="15" y="367" rx="10" width="578" height="43" fill="#dbf3f0"/>
+    <text class="t fett mitte petrol" x="304" y="396.61" font-size="23.5">Zusatzquote = richtig und aufrecht / begonnen</text>
+  </g>
+  <g id="Verbinder" inkscape:groupmode="layer" inkscape:label="Verbinder">
+    <path d="M632 189L656 189" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="656" cy="189" r="6" fill="#d91537"/>
+    <path d="M1264 189L1288 189" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="1288" cy="189" r="6" fill="#d91537"/>
+    <path d="M632 645L656 645" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="656" cy="645" r="6" fill="#d91537"/>
+    <path d="M1264 645L1288 645" fill="none" stroke="#d91537" stroke-width="4"/>
+    <circle cx="1288" cy="645" r="6" fill="#d91537"/>
+  </g>
+  <g id="Quellen" inkscape:groupmode="layer" inkscape:label="Quellen">
+    <text class="t grau" x="28" y="1063" font-size="18">Quellen  ·  M1.1 und M1.2 vom 16.12.2026  ·  GitHub 4ecfa8c, Dokumente 17 und 20  ·  M2 und M4 sind Vorversuche.</text>
+    <text class="t ende grau" x="1892" y="1063" font-size="18">Seitenangaben beziehen sich auf das Laborheft.</text>
+  </g>
+</svg>
