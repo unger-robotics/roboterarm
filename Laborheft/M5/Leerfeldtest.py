@@ -49,7 +49,7 @@ def pruefe(repo, bild):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('bild', type=Path, help='Foto als PNG oder JPEG ohne Einblendungen')
-    parser.add_argument('--repo', type=Path, default=Path.cwd(), help='Ordner roboterarm')
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parent/"Referenz", help='Ordner roboterarm')
     a = parser.parse_args()
     try:
         ergebnis = pruefe(a.repo, a.bild)

@@ -3,13 +3,13 @@
 
 python3 Kameraplan.py
 python3 Kameraplan.py --vorlage messung.csv
-python3 Kameraplan.py messung.csv
+python3 Kameraplan.py messung.csv --H 400 --cx 0 --cy 92 --grenze 2
 
 Die Vorlage enthält ausschließlich synthetische Beispieldaten. Komma oder Punkt
 als Dezimalzeichen, Semikolon als Spaltentrenner. Bei echter Messung alle Zeilen
 prüfen. Vier Passpunkte P1..P4 und mindestens fünf unabhängige Kontrollen K...
 auf der Tischfläche, danach Objektzeilen O... mit einem Bildpunkt auf der Achse
-des Kegels in bekannter Höhe. Pixel zuerst von Linsenverzeichnung befreien.
+des Kegels in bekannter Höhe. Rohpixel und entzerrte Pixel nicht mischen. Limit höchstens 2 mm.
 Bildursprung links oben. Feldwinkel ab +x, positiv gegen den Uhrzeigersinn.
 Die Auswertung prüft einzelne Zielpunkte. Sie erkennt weder Gegenstände noch
 Hindernisse im Bild und führt keine inverse Kinematik oder Bewegung aus.
@@ -23,7 +23,7 @@ from pathlib import Path
 HEADER = ["ID","u_px","v_px","x_mm","y_mm","Hoehe_mm","Farbe","Platz_grad","frei"]
 BASE = (-2.6,-25.5)
 PASS = {"P1":(-120,160),"P2":(120,160),"P3":(120,25),"P4":(-120,25)}
-ZONES = {"links":(125,135,145),"rechts":(35,45,55)}
+ZONES = {"links":(125,135,145),"rechts":(55,45,35)}
 COLORS = {name:"links" for name in ("rot","gelb","lila")}
 COLORS.update({name:"rechts" for name in ("blau","grün","schwarz")})
 EXAMPLE = [[k,400+2*x,400-2*y,x,y,"","","",""] for k,(x,y) in PASS.items()]
@@ -70,8 +70,8 @@ def polar(x,y):
     return math.hypot(dx,dy),math.degrees(math.atan2(dy,dx))%360
 
 def analyse(rows,H,cx,cy,limit):
-    if H<=0 or limit<=0 or not all(map(math.isfinite,[H,cx,cy,limit])):
-        raise ValueError("Kamerahöhe und Prüfschwelle müssen positiv sein.")
+    if H<=0 or not 0<limit<=2 or not all(map(math.isfinite,[H,cx,cy,limit])):
+        raise ValueError("Positive Kamerahöhe und Prüfschwelle von höchstens 2 mm angeben.")
     points,checks,objects,seen = {},[],[],set()
     for row in rows:
         if len(row)!=len(HEADER):
@@ -98,6 +98,11 @@ def analyse(rows,H,cx,cy,limit):
     coords = [(p[3],p[4]) for p in checks]
     if len(set(coords))!=len(coords) or set(coords)&set(PASS.values()):
         raise ValueError("Kontrollen müssen eigene, verschiedene Punkte sein.")
+    pf=[points[k][:2] for k in PASS]
+    for i in range(4):
+        a,b,c=pf[i-2],pf[i-1],pf[i]
+        if (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<=0:
+            raise ValueError("Passpunkte ab links oben im Uhrzeigersinn setzen.")
     h = homography(list(points.values()))
     print("Tischabbildung h11 bis h32 (h33 = 1)")
     print("  "+"  ".join(f"{i:.7g}" for i in h))

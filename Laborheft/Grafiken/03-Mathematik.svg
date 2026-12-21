@@ -1,314 +1,341 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
   <title id="tit">Mathematik am Roboterarm</title>
   <desc id="des">Wie lassen sich Lastmoment, Absenkung und Greifposition aus Messwerten berechnen? Gerechnet wird mit den Einheiten des Laborhefts. Das Kamerabeispiel ist synthetisch.</desc>
   <defs>
-    <style>
-.t{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;fill:#09264d}
-.fett{font-weight:700}
-.mitte{text-anchor:middle}
-.ende{text-anchor:end}
-.gesperrt{letter-spacing:2.2px}
-.blau{fill:#104776}
-.petrol{fill:#007b8a}
-.signal{fill:#d91537}
-.wein{fill:#a10d2b}
-.ocker{fill:#99430a}
-.grau{fill:#315776}
-.weiss{fill:#ffffff}
-    </style>
     <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#eff9ff"/>
-      <stop offset="100%" stop-color="#d1eaf9"/>
+      <stop offset="0%" stop-color="#Eff9ff"/>
+      <stop offset="100%" stop-color="#D1EAF9"/>
     </linearGradient>
     <linearGradient id="mint" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ebfaf7"/>
-      <stop offset="100%" stop-color="#caeeea"/>
+      <stop offset="0%" stop-color="#EBFAF7"/>
+      <stop offset="100%" stop-color="#CAEEEA"/>
     </linearGradient>
     <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e0f5fe"/>
-      <stop offset="50%" stop-color="#91bfd3"/>
-      <stop offset="100%" stop-color="#517a9c"/>
+      <stop offset="0%" stop-color="#E0F5FE"/>
+      <stop offset="50%" stop-color="#91BFD3"/>
+      <stop offset="100%" stop-color="#517A9C"/>
     </linearGradient>
     <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#557590"/>
-      <stop offset="50%" stop-color="#1d4262"/>
-      <stop offset="100%" stop-color="#0b2745"/>
+      <stop offset="50%" stop-color="#1D4262"/>
+      <stop offset="100%" stop-color="#0B2745"/>
     </linearGradient>
     <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7cd7ef"/>
-      <stop offset="50%" stop-color="#2389c5"/>
+      <stop offset="0%" stop-color="#7CD7EF"/>
+      <stop offset="50%" stop-color="#2389C5"/>
       <stop offset="100%" stop-color="#166497"/>
     </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#62D3D0"/>
+      <stop offset="50%" stop-color="#1099A2"/>
+      <stop offset="100%" stop-color="#006D84"/>
+    </linearGradient>
     <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f82c46"/>
-      <stop offset="100%" stop-color="#ca0b2c"/>
+      <stop offset="0%" stop-color="#F82C46"/>
+      <stop offset="100%" stop-color="#CA0B2C"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5fcff"/>
+      <stop offset="100%" stop-color="#e1f3fc"/>
     </linearGradient>
     <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a20927"/>
-      <stop offset="33%" stop-color="#fa505d"/>
-      <stop offset="67%" stop-color="#d11638"/>
-      <stop offset="100%" stop-color="#820d26"/>
+      <stop offset="0%" stop-color="#A20927"/>
+      <stop offset="33%" stop-color="#FA505D"/>
+      <stop offset="67%" stop-color="#D11638"/>
+      <stop offset="100%" stop-color="#820D26"/>
+    </linearGradient>
+    <linearGradient id="Gruen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#156E64"/>
+      <stop offset="33%" stop-color="#64DDA9"/>
+      <stop offset="67%" stop-color="#22A77E"/>
+      <stop offset="100%" stop-color="#0C6E51"/>
+    </linearGradient>
+    <linearGradient id="Blau" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19568B"/>
+      <stop offset="33%" stop-color="#4EBAFD"/>
+      <stop offset="67%" stop-color="#1975CD"/>
+      <stop offset="100%" stop-color="#103F78"/>
+    </linearGradient>
+    <linearGradient id="Gelb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4870B"/>
+      <stop offset="33%" stop-color="#FFF08A"/>
+      <stop offset="67%" stop-color="#FEC535"/>
+      <stop offset="100%" stop-color="#B77705"/>
+    </linearGradient>
+    <linearGradient id="Lila" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#503589"/>
+      <stop offset="33%" stop-color="#A18BE4"/>
+      <stop offset="67%" stop-color="#8557BE"/>
+      <stop offset="100%" stop-color="#482779"/>
+    </linearGradient>
+    <linearGradient id="Schwarz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C1828"/>
+      <stop offset="33%" stop-color="#6B7E91"/>
+      <stop offset="67%" stop-color="#2B4052"/>
+      <stop offset="100%" stop-color="#152039"/>
     </linearGradient>
   </defs>
-  <g id="Hintergrund" inkscape:groupmode="layer" inkscape:label="Hintergrund" sodipodi:insensitive="true">
-    <rect x="0" y="0" width="1920" height="1080" fill="#fcfeff"/>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FCFEFF" stroke="none" stroke-width="2"/>
+  <g id="Kopfzeile">
+    <text x="960" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" letter-spacing="2.2" fill="#104776" id="Beschriftung-000">PROJEKT 2   ·   WAVESHARE 17257   /   03 VON 06</text>
+    <text x="960" y="86" font-family="Arial, Liberation Sans, sans-serif" font-size="57" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-001">Mathematik am Roboterarm</text>
+    <text x="960" y="131" font-family="Arial, Liberation Sans, sans-serif" font-size="34" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-002">Wie lassen sich Lastmoment, Absenkung und Greifposition aus Messwerten berechnen?</text>
   </g>
-  <g id="Kopfzeile" inkscape:groupmode="layer" inkscape:label="Kopfzeile">
-    <text class="t fett mitte gesperrt blau" x="960" y="30" font-size="21">PROJEKT 2   ·   WAVESHARE 17257   /   03 VON 05</text>
-    <text class="t fett mitte" x="960" y="86" font-size="57">Mathematik am Roboterarm</text>
-    <text class="t fett mitte" x="960" y="131" font-size="34">Wie lassen sich Lastmoment, Absenkung und Greifposition aus Messwerten berechnen?</text>
-  </g>
-  <g id="Abschnitt-3-1" inkscape:groupmode="layer" inkscape:label="3.1 Kraft und Hebelarm" transform="translate(24 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.1</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 3–4</text>
-    <text class="t fett" x="79" y="46" font-size="31">Kraft und Hebelarm</text>
-    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
-    <g transform="translate(32 86)">
-      <rect x="21" y="132" rx="2" width="88" height="10" fill="url(#dark)" stroke="#153a5d" stroke-width="2"/>
-      <rect x="40" y="70" rx="6" width="53" height="64" fill="url(#arm)" stroke="#153a5d" stroke-width="2.4"/>
-      <g transform="translate(66 74) rotate(-24.6417)">
-        <rect x="-12" y="-12" rx="12" width="143.92" height="24" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
-        <path d="M5 -8.4L114.92 -8.4" fill="none" stroke="#c6f2f6" stroke-width="2"/>
-        <rect x="28.78" y="-4.56" rx="4.08" width="62.36" height="9.12" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
-        <circle cx="16.79" cy="0" r="3.8" fill="#153a5d"/>
-        <circle cx="103.13" cy="0" r="3.8" fill="#153a5d"/>
+  <g id="Abschnitt-3-1" transform="translate(24 153) rotate(0) scale(1)">
+    <rect x="0" y="0" width="608" height="431" rx="14" fill="#ffffff" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-003">3.1</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-004">S. 3–4</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-005">Kraft und Hebelarm</text>
+    <rect x="15" y="69" width="578" height="184" rx="10" fill="url(#blau)" stroke="none" stroke-width="2"/>
+    <g transform="translate(32 86) rotate(0) scale(1)">
+      <rect x="21" y="132" width="88" height="10" rx="2" fill="url(#dark)" stroke="#153A5D" stroke-width="2"/>
+      <rect x="40" y="70" width="53" height="64" rx="6" fill="url(#arm)" stroke="#153A5D" stroke-width="2.4"/>
+      <g transform="translate(66 74) rotate(-24.64166199955834) scale(1)">
+        <rect x="-12.0" y="-12.0" width="143.9208072020865" height="24" rx="12.0" fill="url(#arm)" stroke="#153A5D" stroke-width="2.8"/>
+        <path d="M5 -8.399999999999999L114.9208072020865 -8.399999999999999" fill="none" stroke="#C6F2F6" stroke-width="2"/>
+        <rect x="28.780993728500757" y="-4.5600000000000005" width="62.35881974508498" height="9.120000000000001" rx="4.08" fill="#D6EAF3" stroke="#153A5D" stroke-width="1.6"/>
+        <circle cx="16.78891300829211" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <circle cx="103.13189419379438" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
       </g>
-      <g transform="translate(175 24) rotate(3.1005)">
-        <rect x="-12.5" y="-12.5" rx="12.5" width="265.35" height="25" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
-        <path d="M5 -8.75L235.35 -8.75" fill="none" stroke="#c6f2f6" stroke-width="2"/>
-        <rect x="57.68" y="-4.75" rx="4.25" width="124.98" height="9.5" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
-        <circle cx="33.65" cy="0" r="3.8" fill="#153a5d"/>
-        <circle cx="206.7" cy="0" r="3.8" fill="#153a5d"/>
+      <g transform="translate(175 24) rotate(3.10049144980778) scale(1)">
+        <rect x="-12.5" y="-12.5" width="265.3518254559345" height="25" rx="12.5" fill="url(#arm)" stroke="#153A5D" stroke-width="2.8"/>
+        <path d="M5 -8.75L235.3518254559345 -8.75" fill="none" stroke="#C6F2F6" stroke-width="2"/>
+        <rect x="57.68443810942428" y="-4.75" width="124.98294923708593" height="9.5" rx="4.25" fill="#D6EAF3" stroke="#153A5D" stroke-width="1.6"/>
+        <circle cx="33.649255563830835" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <circle cx="206.70256989210367" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
       </g>
-      <g transform="translate(69 53) rotate(-22.8588)">
-        <rect x="-3.5" y="-3.5" rx="3.5" width="117.69" height="7" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
-        <path d="M5 -2.45L105.69 -2.45" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+      <g transform="translate(69 53) rotate(-22.858761879865654) scale(1)">
+        <rect x="-3.5" y="-3.5" width="117.69326989478628" height="7" rx="3.5" fill="url(#metal)" stroke="#153A5D" stroke-width="2.8"/>
+        <path d="M5 -2.4499999999999997L105.69326989478628 -2.4499999999999997" fill="none" stroke="#C6F2F6" stroke-width="2"/>
       </g>
-      <circle cx="66" cy="74" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="66" cy="74" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-      <path d="M63.2 74L68.8 74" fill="none" stroke="#09264d" stroke-width="1.5"/>
-      <circle cx="175" cy="24" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="175" cy="24" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-      <path d="M172.2 24L177.8 24" fill="none" stroke="#09264d" stroke-width="1.5"/>
-      <circle cx="416" cy="37" r="10" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="416" cy="37" r="5.4" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-      <path d="M413.2 37L418.8 37" fill="none" stroke="#09264d" stroke-width="1.5"/>
-      <rect x="423" y="29" rx="4" width="53" height="16" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <path d="M467 30L477 22H507V31H485L478 36L485 41H507V50H478L466 42" fill="url(#arm)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="266" cy="28.93" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
-      <circle cx="326" cy="32.18" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
-      <circle cx="366" cy="34.35" r="4.7" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
-      <path d="M326 32.18L326 77" fill="none" stroke="#153a5d" stroke-width="2.7"/>
-      <rect x="299" y="76" rx="4" width="54" height="31" fill="url(#dark)" stroke="#09264d" stroke-width="1.5"/>
-      <text class="t fett mitte weiss" x="326" y="99" font-size="21">14 g</text>
+      <circle cx="66" cy="74" r="10" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="66" cy="74" r="5.4" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+      <path d="M63.2 74L68.8 74" fill="none" stroke="#09264D" stroke-width="1.5"/>
+      <circle cx="175" cy="24" r="10" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="175" cy="24" r="5.4" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+      <path d="M172.2 24L177.8 24" fill="none" stroke="#09264D" stroke-width="1.5"/>
+      <circle cx="416" cy="37" r="10" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="416" cy="37" r="5.4" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+      <path d="M413.2 37L418.8 37" fill="none" stroke="#09264D" stroke-width="1.5"/>
+      <rect x="423" y="29" width="53" height="16" rx="4" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <path d="M467 30L477 22H507V31H485L478 36L485 41H507V50H478L466 42" fill="url(#arm)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="266" cy="28.929166666666667" r="4.7" fill="#D91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="326" cy="32.17916666666667" r="4.7" fill="#D91537" stroke="#ffffff" stroke-width="1.3"/>
+      <circle cx="366" cy="34.34583333333333" r="4.7" fill="#D91537" stroke="#ffffff" stroke-width="1.3"/>
+      <path d="M326 32.17916666666667L326 77" fill="none" stroke="#153A5D" stroke-width="2.7"/>
+      <rect x="299" y="76" width="54" height="31" rx="4" fill="url(#dark)" stroke="#09264D" stroke-width="1.5"/>
+      <text x="326" y="99" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-006">14 g</text>
       <path d="M326 110L326 143" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="4 4"/>
       <path d="M66 84L66 143" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
-      <path d="M66 124L326 124" fill="none" stroke="#007b8a" stroke-width="2.4"/>
-      <path d="M326 124 L316.24 129.08 L316.24 118.92 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
-      <path d="M66 124 L75.76 118.92 L75.76 129.08 Z" fill="#007b8a" stroke="#007b8a" stroke-width="1"/>
-      <text class="t fett mitte petrol" x="196" y="114" font-size="21">r = 130 mm</text>
-      <path d="M370 55L370 99" fill="none" stroke="#d91537" stroke-width="3.8"/>
-      <path d="M370 99 L364 87.47 L376 87.47 Z" fill="#d91537" stroke="#d91537" stroke-width="1"/>
-      <text class="t fett signal" x="380" y="85" font-size="23">F</text>
-      <text class="t fett" x="23" y="61" font-size="23">S</text>
-      <text class="t fett blau" x="406" y="96" font-size="20">S = Schulter</text>
-      <text class="t blau" x="406" y="125" font-size="20">r = Hebelarm</text>
+      <path d="M66 124L326 124" fill="none" stroke="#007B8A" stroke-width="2.4"/>
+      <path d="M326.00 124.00 L316.24 129.08 L316.24 118.92 Z" fill="#007B8A" stroke="#007B8A" stroke-width="1"/>
+      <path d="M66.00 124.00 L75.76 118.92 L75.76 129.08 Z" fill="#007B8A" stroke="#007B8A" stroke-width="1"/>
+      <text x="196.0" y="114" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-007">r = 130 mm</text>
+      <path d="M370 55L370 99" fill="none" stroke="#D91537" stroke-width="3.8"/>
+      <path d="M370.00 99.00 L364.00 87.47 L376.00 87.47 Z" fill="#D91537" stroke="#D91537" stroke-width="1"/>
+      <text x="380" y="85" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-008">F</text>
+      <text x="23" y="61" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-009">S</text>
+      <text x="406" y="96" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-010">S = Schulter</text>
+      <text x="406" y="125" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-011">r = Hebelarm</text>
     </g>
-    <text class="t fett mitte" x="215" y="285" font-size="28">F = m · g</text>
-    <text class="t fett mitte" x="393" y="285" font-size="28">M = F · r</text>
-    <path d="M304 263L304 287" fill="none" stroke="#399dc5" stroke-width="2.1"/>
-    <text class="t mitte" x="304" y="319" font-size="24.5">0,014 kg × 9,81 m/s² = 0,13734 N</text>
-    <text class="t fett mitte petrol" x="304" y="351" font-size="25.5">0,13734 N × 130 mm ≈ 17,85 N·mm</text>
-    <rect x="15" y="370" rx="10" width="578" height="45" fill="#dbf3f0"/>
-    <text class="t fett mitte petrol" x="304" y="400.61" font-size="23.5">M ist das Zusatzmoment an der Schulter.</text>
+    <text x="215" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-012">F = m · g</text>
+    <text x="393" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-013">M = F · r</text>
+    <path d="M304 263L304 287" fill="none" stroke="#399DC5" stroke-width="2.1"/>
+    <text x="304" y="319" font-family="Arial, Liberation Sans, sans-serif" font-size="24.5" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-014">0,014 kg × 9,81 m/s² = 0,13734 N</text>
+    <text x="304" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="25.5" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-015">0,13734 N × 130 mm ≈ 17,85 N·mm</text>
+    <rect x="15" y="370" width="578" height="45" rx="10" fill="#DBF3F0" stroke="none" stroke-width="2"/>
+    <text x="304.0" y="400.6075" font-family="Arial, Liberation Sans, sans-serif" font-size="23.5" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-016">Bei 26 g und 130 mm ergeben sich 33,16 N·mm.</text>
   </g>
-  <g id="Abschnitt-3-2" inkscape:groupmode="layer" inkscape:label="3.2 Steifigkeit des Arms" transform="translate(656 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.2</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 5</text>
-    <text class="t fett" x="79" y="46" font-size="31">Steifigkeit des Arms</text>
-    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
-    <path d="M90 217L384 217" fill="none" stroke="#abcddc" stroke-width="1.2"/>
-    <text class="t ende grau" x="78" y="224" font-size="18">0,0</text>
-    <path d="M90 181L384 181" fill="none" stroke="#abcddc" stroke-width="1.2"/>
-    <text class="t ende grau" x="78" y="188" font-size="18">0,5</text>
-    <path d="M90 145L384 145" fill="none" stroke="#abcddc" stroke-width="1.2"/>
-    <text class="t ende grau" x="78" y="152" font-size="18">1,0</text>
-    <path d="M90 109L384 109" fill="none" stroke="#abcddc" stroke-width="1.2"/>
-    <text class="t ende grau" x="78" y="116" font-size="18">1,5</text>
-    <path d="M90 217L388 217" fill="none" stroke="#09264d" stroke-width="2"/>
-    <path d="M388 217 L380.02 221.16 L380.02 212.84 Z" fill="#09264d" stroke="#09264d" stroke-width="1"/>
-    <path d="M90 217L90 91" fill="none" stroke="#09264d" stroke-width="2"/>
-    <path d="M90 91 L94.16 98.98 L85.84 98.98 Z" fill="#09264d" stroke="#09264d" stroke-width="1"/>
-    <path d="M192 217L192 173.8" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
-    <circle cx="192" cy="173.8" r="6" fill="#007b8a" stroke="#ffffff" stroke-width="1.7"/>
-    <text class="t mitte grau" x="192" y="240" font-size="19">0,10</text>
-    <path d="M345 217L345 109" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
-    <circle cx="345" cy="109" r="6" fill="#007b8a" stroke="#ffffff" stroke-width="1.7"/>
-    <text class="t mitte grau" x="345" y="240" font-size="19">0,25</text>
-    <path d="M192 173.8L345 109" fill="none" stroke="#007b8a" stroke-width="4"/>
-    <text class="t fett" x="103" y="100" font-size="19">Δh (mm)</text>
-    <text class="t fett ende" x="392" y="207" font-size="19">F (N)</text>
-    <text class="t fett blau" x="416" y="121" font-size="22">Beispiel</text>
-    <text class="t fett" x="416" y="159" font-size="22.5">ΔF = 0,15 N</text>
-    <text class="t" x="416" y="194" font-size="21.5">Absenkung</text>
-    <text class="t" x="416" y="221" font-size="20.5">steigt um 0,9 mm</text>
-    <text class="t fett mitte" x="304" y="285" font-size="25">Nachgiebigkeit c aus zwei Laststufen</text>
-    <text class="t mitte" x="304" y="319" font-size="24.5">c = (1,5 − 0,6) mm / (0,25 − 0,10) N</text>
-    <text class="t fett mitte petrol" x="304" y="351" font-size="26">c = 6,0 mm/N</text>
-    <rect x="15" y="370" rx="10" width="578" height="45" fill="#dbf3f0"/>
-    <text class="t fett mitte petrol" x="304" y="400.78" font-size="24">Steifigkeit k = 1/c ≈ 0,167 N/mm</text>
+  <g id="Abschnitt-3-2" transform="translate(656 153) rotate(0) scale(1)">
+    <rect x="0" y="0" width="608" height="431" rx="14" fill="#ffffff" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-017">3.2</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-018">S. 5</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31.0" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-019">Nachgiebigkeit</text>
+    <rect x="15" y="69" width="578" height="184" rx="10" fill="url(#blau)" stroke="none" stroke-width="2"/>
+    <path d="M90 217L384 217" fill="none" stroke="#ABCDDC" stroke-width="1.2"/>
+    <text x="78" y="224" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0" fill="#315776" id="Beschriftung-020">0,0</text>
+    <path d="M90 181.0L384 181.0" fill="none" stroke="#ABCDDC" stroke-width="1.2"/>
+    <text x="78" y="188.0" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0" fill="#315776" id="Beschriftung-021">0,5</text>
+    <path d="M90 145.0L384 145.0" fill="none" stroke="#ABCDDC" stroke-width="1.2"/>
+    <text x="78" y="152.0" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0" fill="#315776" id="Beschriftung-022">1,0</text>
+    <path d="M90 109.0L384 109.0" fill="none" stroke="#ABCDDC" stroke-width="1.2"/>
+    <text x="78" y="116.0" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0" fill="#315776" id="Beschriftung-023">1,5</text>
+    <path d="M90 217L388 217" fill="none" stroke="#09264D" stroke-width="2"/>
+    <path d="M388.00 217.00 L380.02 221.16 L380.02 212.84 Z" fill="#09264D" stroke="#09264D" stroke-width="1"/>
+    <path d="M90 217L90 91" fill="none" stroke="#09264D" stroke-width="2"/>
+    <path d="M90.00 91.00 L94.16 98.98 L85.84 98.98 Z" fill="#09264D" stroke="#09264D" stroke-width="1"/>
+    <path d="M192.0 217L192.0 173.8" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <circle cx="192.0" cy="173.8" r="6" fill="#007B8A" stroke="#ffffff" stroke-width="1.7"/>
+    <text x="192.0" y="240" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#315776" id="Beschriftung-024">0,10</text>
+    <path d="M345.0 217L345.0 109.0" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <circle cx="345.0" cy="109.0" r="6" fill="#007B8A" stroke="#ffffff" stroke-width="1.7"/>
+    <text x="345.0" y="240" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#315776" id="Beschriftung-025">0,25</text>
+    <path d="M192 173.8L345 109" fill="none" stroke="#007B8A" stroke-width="4"/>
+    <text x="103" y="100" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-026">Δh (mm)</text>
+    <text x="370" y="242" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-027">F (N)</text>
+    <text x="416" y="121" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-028">Beispiel</text>
+    <text x="416" y="159" font-family="Arial, Liberation Sans, sans-serif" font-size="22.5" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-029">ΔF = 0,15 N</text>
+    <text x="416" y="194" font-family="Arial, Liberation Sans, sans-serif" font-size="21.5" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-030">Absenkung</text>
+    <text x="416" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="20.5" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-031">steigt um 0,9 mm</text>
+    <text x="304" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-032">Zweipunktbeispiel · getrennt von M2</text>
+    <text x="304" y="319" font-family="Arial, Liberation Sans, sans-serif" font-size="24.5" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-033">c = (1,5 − 0,6) mm / (0,25 − 0,10) N</text>
+    <text x="304" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-034">c = 6,0 mm/N</text>
+    <rect x="15" y="370" width="578" height="45" rx="10" fill="#DBF3F0" stroke="none" stroke-width="2"/>
+    <text x="304.0" y="400.78" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-035">M2 · k = 1/c aus der Steigung der Messreihe</text>
   </g>
-  <g id="Abschnitt-3-3" inkscape:groupmode="layer" inkscape:label="3.3 Gelenkwinkel und Lage" transform="translate(1288 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.3</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 6</text>
-    <text class="t fett" x="79" y="46" font-size="31">Gelenkwinkel und Lage</text>
-    <rect x="15" y="69" rx="10" width="578" height="184" fill="url(#blau)"/>
+  <g id="Abschnitt-3-3" transform="translate(1288 153) rotate(0) scale(1)">
+    <rect x="0" y="0" width="608" height="431" rx="14" fill="#ffffff" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-036">3.3</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-037">S. 6</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-038">Gelenkwinkel und Lage</text>
+    <rect x="15" y="69" width="578" height="184" rx="10" fill="url(#blau)" stroke="none" stroke-width="2"/>
     <path d="M90 229L517 229" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M517 229 L508.13 233.62 L508.13 224.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M517.00 229.00 L508.13 233.62 L508.13 224.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
     <path d="M106 234L106 83" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M106 83 L110.62 91.87 L101.38 91.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <text class="t fett" x="82" y="98" font-size="22">z</text>
-    <text class="t fett" x="523" y="236" font-size="22">R</text>
-    <path d="M110.1 99.8L230.69 99.8" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
-    <path d="M230.69 84.14L352.69 84.14" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M106.00 83.00 L110.62 91.87 L101.38 91.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text x="82" y="98" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-039">z</text>
+    <text x="523" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-040">R</text>
+    <path d="M110.104 99.80000000000001L230.69161252270774 99.80000000000001" fill="none" stroke="#315776" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M230.69161252270774 84.14152925495928L352.6916125227077 84.14152925495928" fill="none" stroke="#315776" stroke-width="1.5" stroke-dasharray="5 4"/>
     <path d="M364.4 204.68L364.4 229" fill="none" stroke="#315776" stroke-width="1.7" stroke-dasharray="4 3"/>
-    <path d="M291.44 189.48L364.4 189.48" fill="none" stroke="#315776" stroke-width="2.6"/>
-    <path d="M364.4 189.48L364.4 204.68" fill="none" stroke="#315776" stroke-width="2.6"/>
-    <path d="M110.1 99.8L230.69 84.14" fill="none" stroke="#09264d" stroke-width="15"/>
-    <path d="M110.1 99.8L230.69 84.14" fill="none" stroke="#3a99c4" stroke-width="10"/>
-    <path d="M230.69 84.14L291.44 189.48" fill="none" stroke="#09264d" stroke-width="15"/>
-    <path d="M230.69 84.14L291.44 189.48" fill="none" stroke="#3a99c4" stroke-width="10"/>
-    <circle cx="110.1" cy="99.8" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-    <circle cx="110.1" cy="99.8" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-    <path d="M107.72 99.8L112.48 99.8" fill="none" stroke="#09264d" stroke-width="1.5"/>
-    <circle cx="230.69" cy="84.14" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-    <circle cx="230.69" cy="84.14" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-    <path d="M228.31 84.14L233.07 84.14" fill="none" stroke="#09264d" stroke-width="1.5"/>
-    <circle cx="291.44" cy="189.48" r="8.5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-    <circle cx="291.44" cy="189.48" r="4.59" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-    <path d="M289.06 189.48L293.82 189.48" fill="none" stroke="#09264d" stroke-width="1.5"/>
-    <circle cx="364.4" cy="204.68" r="6.6" fill="#d91537" stroke="#ffffff" stroke-width="1.6"/>
-    <text class="t fett" x="73" y="126" font-size="21">S</text>
-    <path d="M180.1 99.8A70 70 0 0 0 179.52 90.79" fill="none" stroke="#d91537" stroke-width="2.6"/>
-    <path d="M251.67 120.52A42 42 0 0 0 272.69 84.14" fill="none" stroke="#d91537" stroke-width="2.7"/>
-    <text class="t fett signal" x="176" y="126" font-size="23">α</text>
-    <text class="t fett signal" x="271" y="126" font-size="23">β</text>
-    <text class="t fett" x="290" y="162" font-size="20">80 mm</text>
-    <text class="t fett" x="125" y="76" font-size="20">80 mm</text>
-    <text class="t fett signal" x="382" y="214" font-size="22">Greifpunkt</text>
-    <text class="t fett blau" x="382" y="113" font-size="22" style="line-height:1.454545"><tspan sodipodi:role="line" x="382" y="113">α = 7,40°</tspan><tspan sodipodi:role="line" x="382" y="145">β = −60,03°</tspan></text>
-    <text class="t fett mitte" x="304" y="284" font-size="24">α und β beziehen sich auf die Waagerechte.</text>
-    <text class="t fett mitte petrol" x="304" y="318" font-size="24" style="line-height:1.333333"><tspan sodipodi:role="line" x="304" y="318">R = 50,7 + 80 cos α + 80 cos β  ≈  170 mm</tspan><tspan sodipodi:role="line" x="304" y="350">z = 75 + 80 sin α + 80 sin β  ≈  16 mm</tspan></text>
-    <rect x="15" y="370" rx="10" width="578" height="45" fill="#e7f2f9"/>
-    <text class="t fett mitte" x="304" y="400.12" font-size="22.1">Modellmaße in mm. Winkel sind keine Servobefehle.</text>
+    <path d="M291.43999999999824 189.48000000002457L364.4 189.48000000002457" fill="none" stroke="#315776" stroke-width="2.6"/>
+    <path d="M364.4 189.48000000002457L364.4 204.68" fill="none" stroke="#315776" stroke-width="2.6"/>
+    <path d="M110.104 99.80000000000001L230.69161252270774 84.14152925495928" fill="none" stroke="#09264D" stroke-width="15"/>
+    <path d="M110.104 99.80000000000001L230.69161252270774 84.14152925495928" fill="none" stroke="#3A99C4" stroke-width="10"/>
+    <path d="M230.69161252270774 84.14152925495928L291.43999999999824 189.48000000002457" fill="none" stroke="#09264D" stroke-width="15"/>
+    <path d="M230.69161252270774 84.14152925495928L291.43999999999824 189.48000000002457" fill="none" stroke="#3A99C4" stroke-width="10"/>
+    <circle cx="110.104" cy="99.80000000000001" r="8.5" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="110.104" cy="99.80000000000001" r="4.59" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+    <path d="M107.724 99.80000000000001L112.484 99.80000000000001" fill="none" stroke="#09264D" stroke-width="1.5"/>
+    <circle cx="230.69161252270774" cy="84.14152925495928" r="8.5" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="230.69161252270774" cy="84.14152925495928" r="4.59" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+    <path d="M228.31161252270775 84.14152925495928L233.07161252270774 84.14152925495928" fill="none" stroke="#09264D" stroke-width="1.5"/>
+    <circle cx="291.43999999999824" cy="189.48000000002457" r="8.5" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="291.43999999999824" cy="189.48000000002457" r="4.59" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+    <path d="M289.05999999999824 189.48000000002457L293.81999999999823 189.48000000002457" fill="none" stroke="#09264D" stroke-width="1.5"/>
+    <circle cx="364.4" cy="204.68" r="6.6" fill="#D91537" stroke="#ffffff" stroke-width="1.6"/>
+    <text x="73" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-041">S</text>
+    <path d="M180.10 99.80 L180.10 99.67 L180.10 99.54 L180.10 99.41 L180.10 99.28 L180.10 99.15 L180.10 99.03 L180.10 98.90 L180.10 98.77 L180.09 98.64 L180.09 98.51 L180.09 98.38 L180.09 98.25 L180.08 98.12 L180.08 97.99 L180.08 97.86 L180.07 97.73 L180.07 97.61 L180.07 97.48 L180.06 97.35 L180.06 97.22 L180.05 97.09 L180.05 96.96 L180.04 96.83 L180.04 96.70 L180.03 96.57 L180.02 96.44 L180.02 96.31 L180.01 96.19 L180.00 96.06 L180.00 95.93 L179.99 95.80 L179.98 95.67 L179.97 95.54 L179.97 95.41 L179.96 95.28 L179.95 95.15 L179.94 95.03 L179.93 94.90 L179.92 94.77 L179.91 94.64 L179.90 94.51 L179.89 94.38 L179.88 94.25 L179.87 94.12 L179.86 94.00 L179.85 93.87 L179.84 93.74 L179.83 93.61 L179.82 93.48 L179.81 93.35 L179.79 93.22 L179.78 93.10 L179.77 92.97 L179.76 92.84 L179.74 92.71 L179.73 92.58 L179.72 92.45 L179.70 92.32 L179.69 92.20 L179.68 92.07 L179.66 91.94 L179.65 91.81 L179.63 91.68 L179.62 91.55 L179.60 91.43 L179.59 91.30 L179.57 91.17 L179.55 91.04 L179.54 90.91 L179.52 90.79" fill="none" stroke="#D91537" stroke-width="2.6"/>
+    <path d="M251.67 120.52 L252.22 120.21 L252.75 119.88 L253.29 119.55 L253.81 119.20 L254.34 118.85 L254.85 118.50 L255.36 118.13 L255.87 117.76 L256.37 117.38 L256.86 116.99 L257.35 116.59 L257.84 116.19 L258.31 115.78 L258.78 115.36 L259.25 114.94 L259.70 114.51 L260.16 114.07 L260.60 113.63 L261.04 113.18 L261.47 112.72 L261.89 112.26 L262.31 111.79 L262.72 111.31 L263.12 110.83 L263.52 110.34 L263.91 109.84 L264.29 109.34 L264.66 108.84 L265.03 108.33 L265.39 107.81 L265.74 107.29 L266.08 106.76 L266.41 106.23 L266.74 105.69 L267.06 105.15 L267.37 104.60 L267.67 104.05 L267.97 103.50 L268.25 102.94 L268.53 102.37 L268.80 101.80 L269.06 101.23 L269.31 100.66 L269.55 100.08 L269.79 99.49 L270.01 98.91 L270.23 98.32 L270.44 97.72 L270.63 97.13 L270.82 96.53 L271.00 95.92 L271.18 95.32 L271.34 94.71 L271.49 94.10 L271.64 93.49 L271.77 92.88 L271.90 92.26 L272.02 91.64 L272.12 91.03 L272.22 90.40 L272.31 89.78 L272.39 89.16 L272.46 88.53 L272.52 87.91 L272.57 87.28 L272.62 86.65 L272.65 86.03 L272.67 85.40 L272.69 84.77 L272.69 84.14" fill="none" stroke="#D91537" stroke-width="2.7"/>
+    <text x="176" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-042">α</text>
+    <text x="271" y="126" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-043">β</text>
+    <text x="320" y="177" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-044">80 mm</text>
+    <text x="125" y="87" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-045">80 mm</text>
+    <text x="382" y="214" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-046">Greifpunkt</text>
+    <text x="382" y="113" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-047">α = 7,40°</text>
+    <text x="382" y="145" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-048">β = −60,03°</text>
+    <text x="304" y="284" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-049">α und β beziehen sich auf die Waagerechte.</text>
+    <text x="304" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-050">R = 50,7 + 80 cos α + 80 cos β  ≈  170 mm</text>
+    <text x="304" y="350" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-051">z = 75 + 80 sin α + 80 sin β  ≈  16 mm</text>
+    <rect x="15" y="370" width="578" height="45" rx="10" fill="#E7F2F9" stroke="none" stroke-width="2"/>
+    <text x="304.0" y="400.1245" font-family="Arial, Liberation Sans, sans-serif" font-size="22.1" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-052">K1 ≈ 751 µs · K2 ≈ 2296 µs im Ringtest</text>
   </g>
-  <g id="Abschnitt-3-4" inkscape:groupmode="layer" inkscape:label="3.4 Höhenkorrektur im Kamerabild" transform="translate(24 609)">
-    <rect x="0" y="0" rx="14" width="924" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.4</text>
-    <text class="t fett ende blau" x="905" y="44" font-size="20">S. 9, 23</text>
-    <text class="t fett" x="79" y="46" font-size="31">Höhenkorrektur im Kamerabild</text>
-    <rect x="15" y="69" rx="10" width="349" height="280" fill="url(#blau)"/>
-    <path d="M57 292L333 292" fill="none" stroke="#09264d" stroke-width="2.8"/>
+  <g id="Abschnitt-3-4" transform="translate(24 609) rotate(0) scale(1)">
+    <rect x="0" y="0" width="924" height="424" rx="14" fill="#ffffff" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-053">3.4</text>
+    <text x="905" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20.0" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-054">S. 9, 23</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-055">Höhenkorrektur im Kamerabild</text>
+    <rect x="15" y="69" width="349" height="280" rx="10" fill="url(#blau)" stroke="none" stroke-width="2"/>
+    <path d="M57 292L333 292" fill="none" stroke="#09264D" stroke-width="2.8"/>
     <path d="M118 102L118 292" fill="none" stroke="#104776" stroke-width="1.8" stroke-dasharray="6 4"/>
-    <path d="M118 102L241 226" fill="none" stroke="#007b8a" stroke-width="2.8"/>
-    <g transform="translate(241 289) scale(0.82)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+    <path d="M118 102L241 226" fill="none" stroke="#007B8A" stroke-width="2.8"/>
+    <g transform="translate(241 289) rotate(0) scale(0.82)">
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <path d="M241 226L241 292" fill="none" stroke="#09264d" stroke-width="1.6" stroke-dasharray="4 3"/>
-    <path d="M241 226L306 292" fill="none" stroke="#007b8a" stroke-width="2.7" stroke-dasharray="5 5"/>
-    <circle cx="241" cy="226" r="5" fill="#d91537" stroke="#ffffff" stroke-width="1.3"/>
+    <path d="M241 226L241 292" fill="none" stroke="#09264D" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <path d="M241 226L306 292" fill="none" stroke="#007B8A" stroke-width="2.7" stroke-dasharray="5 5"/>
+    <circle cx="241" cy="226" r="5" fill="#D91537" stroke="#ffffff" stroke-width="1.3"/>
     <path d="M74 116L74 292" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M74 292 L68.92 282.24 L79.08 282.24 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <path d="M74 116 L79.08 125.76 L68.92 125.76 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <text class="t fett blau" x="45" y="209" font-size="22">H</text>
+    <path d="M74.00 292.00 L68.92 282.24 L79.08 282.24 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M74.00 116.00 L79.08 125.76 L68.92 125.76 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text x="45" y="209" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-056">H</text>
     <path d="M208 226L208 292" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M208 292 L203.38 283.13 L212.62 283.13 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <path d="M208 226 L212.62 234.87 L203.38 234.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <text class="t fett ende blau" x="198" y="267" font-size="21">h</text>
-    <circle cx="118" cy="292" r="5.5" fill="#09264d"/>
-    <text class="t fett mitte" x="118" y="315" font-size="20">C</text>
-    <circle cx="241" cy="292" r="5.5" fill="#d91537"/>
-    <text class="t fett mitte signal" x="241" y="315" font-size="20">Q</text>
-    <circle cx="306" cy="292" r="5.5" fill="#007b8a"/>
-    <text class="t fett mitte petrol" x="306" y="315" font-size="20">P</text>
-    <text class="t mitte grau" x="189" y="338" font-size="18">Höhe h überzeichnet</text>
-    <text class="t fett" x="388" y="99" font-size="25">Notebook-Beispiel · (520 | 126) px</text>
-    <text class="t" x="388" y="133" font-size="24" style="line-height:1.333333"><tspan sodipodi:role="line" x="388" y="133">Tischprojektion P = (60 | 137) mm</tspan><tspan sodipodi:role="line" x="388" y="165">Kameralot C = (0 | 92) mm</tspan></text>
-    <text class="t" x="388" y="198" font-size="22.9">Handklick auf Oberseite · H = 400 mm, h = 24 mm</text>
-    <text class="t fett blau" x="388" y="243" font-size="27">Q = C + (P − C) · (1 − h/H)</text>
-    <text class="t" x="388" y="280" font-size="24">1 − 24/400 = 0,94</text>
-    <text class="t fett signal" x="388" y="323" font-size="28">Q = (56,40 | 134,30) mm</text>
-    <rect x="15" y="365" rx="10" width="894" height="45" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="462" y="395.78" font-size="24">Korrektur hier 4,50 mm · GitHub-Beispiel auf Tafel 5</text>
-    <rect x="81" y="78" rx="8" width="74" height="19" fill="url(#dark)" stroke="#09264d" stroke-width="1.3"/>
-    <rect x="105" y="95" rx="2" width="26" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.2"/>
-    <circle cx="118" cy="102" r="3" fill="#007b8a"/>
-    <text class="t fett blau" x="171" y="101" font-size="19">Blick senkrecht</text>
+    <path d="M208.00 292.00 L203.38 283.13 L212.62 283.13 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M208.00 226.00 L212.62 234.87 L203.38 234.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <text x="198" y="267" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-057">h</text>
+    <circle cx="118" cy="292" r="5.5" fill="#09264D" stroke="none" stroke-width="2"/>
+    <text x="118" y="315" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-058">C</text>
+    <circle cx="241" cy="292" r="5.5" fill="#D91537" stroke="none" stroke-width="2"/>
+    <text x="241" y="315" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#D91537" id="Beschriftung-059">Q</text>
+    <circle cx="306" cy="292" r="5.5" fill="#007B8A" stroke="none" stroke-width="2"/>
+    <text x="306" y="315" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-060">P</text>
+    <text x="189" y="338" font-family="Arial, Liberation Sans, sans-serif" font-size="18.0" font-weight="400" text-anchor="middle" letter-spacing="0" fill="#315776" id="Beschriftung-061">Höhe h überzeichnet</text>
+    <text x="388" y="99" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-062">Notebook-Beispiel · (520 | 126) px</text>
+    <text x="388" y="133" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-063">Tischprojektion P = (60 | 137) mm</text>
+    <text x="388" y="165" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-064">Kameralot C = (0 | 92) mm</text>
+    <text x="388" y="198" font-family="Arial, Liberation Sans, sans-serif" font-size="22.9" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-065">Handklick auf Oberseite · H = 400 mm, h = 24 mm</text>
+    <text x="388" y="243" font-family="Arial, Liberation Sans, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0" fill="#104776" id="Beschriftung-066">Q = C + (P − C) · (1 − h/H)</text>
+    <text x="388" y="280" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-067">1 − 24/400 = 0,94</text>
+    <text x="388" y="323" font-family="Arial, Liberation Sans, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-068">Q = (56,40 | 134,30) mm</text>
+    <rect x="15" y="365" width="894" height="45" rx="10" fill="#FFF0CC" stroke="none" stroke-width="2"/>
+    <text x="462.0" y="395.78" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#99430A" id="Beschriftung-069">4,50 mm Versatz bei h = 24 mm  ·  Anderer Kamerastand auf Tafel 5</text>
+    <rect x="81" y="78" width="74" height="19" fill="url(#dark)" rx="8" stroke="#09264D" stroke-width="1.3"/>
+    <rect x="105" y="95" width="26" height="6" fill="url(#metal)" rx="2" stroke="#09264D" stroke-width="1.2"/>
+    <circle cx="118" cy="102" r="3" fill="#007B8A" stroke="none" stroke-width="2"/>
+    <text x="171" y="101" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-070">Blick senkrecht</text>
   </g>
-  <g id="Abschnitt-3-5" inkscape:groupmode="layer" inkscape:label="3.5 Radius und Feldwinkel berechnen" transform="translate(972 609)">
-    <rect x="0" y="0" rx="14" width="924" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">3.5</text>
-    <text class="t fett ende blau" x="905" y="44" font-size="20">S. 6, 11</text>
-    <text class="t fett" x="79" y="46" font-size="31">Radius und Feldwinkel berechnen</text>
-    <rect x="15" y="69" rx="10" width="380" height="280" fill="url(#mint)"/>
-    <path d="M333.86 218.95A157.47 157.47 0 0 0 46.14 218.95" fill="none" stroke="#a7deda" stroke-width="20.49"/>
-    <path d="M337.99 217.11A162 162 0 0 0 42.01 217.11" fill="none" stroke="#498da6" stroke-width="1.3"/>
-    <path d="M271 142.7A162 162 0 0 0 218.13 123.46" fill="none" stroke="#007b8a" stroke-width="6"/>
-    <path d="M161.87 123.46A162 162 0 0 0 109 142.7" fill="none" stroke="#007b8a" stroke-width="6"/>
-    <circle cx="322.7" cy="190.08" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
-    <circle cx="304.55" cy="168.45" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
-    <circle cx="282.92" cy="150.3" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
-    <circle cx="97.08" cy="150.3" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
-    <circle cx="75.45" cy="168.45" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
-    <circle cx="57.3" cy="190.08" r="6" fill="#ffffff" stroke="#09264d" stroke-width="2"/>
+  <g id="Abschnitt-3-5" transform="translate(972 609) rotate(0) scale(1)">
+    <rect x="0" y="0" width="924" height="424" rx="14" fill="#ffffff" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#ffffff" id="Beschriftung-071">3.5</text>
+    <text x="905" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#104776" id="Beschriftung-072">S. 6, 11</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-073">Radius und Feldwinkel berechnen</text>
+    <rect x="15" y="69" width="380" height="280" rx="10" fill="url(#mint)" stroke="none" stroke-width="2"/>
+    <path d="M333.86 218.95 L331.67 214.25 L329.33 209.63 L326.84 205.08 L324.21 200.62 L321.42 196.25 L318.50 191.97 L315.43 187.79 L312.23 183.72 L308.90 179.75 L305.44 175.89 L301.85 172.15 L298.14 168.53 L294.32 165.03 L290.38 161.66 L286.33 158.43 L282.18 155.32 L277.93 152.36 L273.58 149.54 L269.14 146.86 L264.62 144.33 L260.02 141.95 L255.34 139.72 L250.59 137.65 L245.77 135.73 L240.90 133.98 L235.97 132.38 L230.98 130.95 L225.96 129.69 L220.89 128.59 L215.80 127.65 L210.67 126.89 L205.52 126.29 L200.36 125.87 L195.18 125.61 L190.00 125.53 L184.82 125.61 L179.64 125.87 L174.48 126.29 L169.33 126.89 L164.20 127.65 L159.11 128.59 L154.04 129.69 L149.02 130.95 L144.03 132.38 L139.10 133.98 L134.23 135.73 L129.41 137.65 L124.66 139.72 L119.98 141.95 L115.38 144.33 L110.86 146.86 L106.42 149.54 L102.07 152.36 L97.82 155.32 L93.67 158.43 L89.62 161.66 L85.68 165.03 L81.86 168.53 L78.15 172.15 L74.56 175.89 L71.10 179.75 L67.77 183.72 L64.57 187.79 L61.50 191.97 L58.58 196.25 L55.79 200.62 L53.16 205.08 L50.67 209.63 L48.33 214.25 L46.14 218.95" fill="none" stroke="#A7DEDA" stroke-width="20.488235294117647"/>
+    <path d="M337.99 217.11 L335.75 212.27 L333.34 207.52 L330.78 202.84 L328.06 198.25 L325.20 193.75 L322.19 189.35 L319.04 185.05 L315.74 180.86 L312.32 176.78 L308.75 172.81 L305.06 168.96 L301.25 165.24 L297.31 161.64 L293.26 158.18 L289.10 154.85 L284.83 151.65 L280.46 148.61 L275.98 145.70 L271.42 142.95 L266.77 140.34 L262.03 137.89 L257.22 135.60 L252.33 133.47 L247.38 131.50 L242.36 129.69 L237.29 128.06 L232.16 126.58 L226.99 125.28 L221.78 124.15 L216.54 123.19 L211.27 122.40 L205.97 121.79 L200.66 121.35 L195.33 121.09 L190.00 121.00 L184.67 121.09 L179.34 121.35 L174.03 121.79 L168.73 122.40 L163.46 123.19 L158.22 124.15 L153.01 125.28 L147.84 126.58 L142.71 128.06 L137.64 129.69 L132.62 131.50 L127.67 133.47 L122.78 135.60 L117.97 137.89 L113.23 140.34 L108.58 142.95 L104.02 145.70 L99.54 148.61 L95.17 151.65 L90.90 154.85 L86.74 158.18 L82.69 161.64 L78.75 165.24 L74.94 168.96 L71.25 172.81 L67.68 176.78 L64.26 180.86 L60.96 185.05 L57.81 189.35 L54.80 193.75 L51.94 198.25 L49.22 202.84 L46.66 207.52 L44.25 212.27 L42.01 217.11" fill="none" stroke="#498DA6" stroke-width="1.3"/>
+    <path d="M271.00 142.70 L270.30 142.30 L269.60 141.90 L268.89 141.51 L268.19 141.12 L267.48 140.73 L266.77 140.34 L266.05 139.96 L265.34 139.59 L264.62 139.21 L263.91 138.84 L263.19 138.47 L262.46 138.11 L261.74 137.75 L261.02 137.40 L260.29 137.04 L259.56 136.69 L258.83 136.35 L258.10 136.01 L257.36 135.67 L256.63 135.34 L255.89 135.01 L255.15 134.68 L254.41 134.36 L253.67 134.04 L252.93 133.72 L252.18 133.41 L251.43 133.10 L250.69 132.80 L249.94 132.50 L249.19 132.20 L248.43 131.91 L247.68 131.62 L246.92 131.33 L246.17 131.05 L245.41 130.77 L244.65 130.50 L243.89 130.22 L243.12 129.96 L242.36 129.69 L241.59 129.44 L240.83 129.18 L240.06 128.93 L239.29 128.68 L238.52 128.44 L237.75 128.20 L236.98 127.96 L236.20 127.73 L235.43 127.50 L234.65 127.28 L233.88 127.05 L233.10 126.84 L232.32 126.63 L231.54 126.42 L230.76 126.21 L229.97 126.01 L229.19 125.81 L228.41 125.62 L227.62 125.43 L226.84 125.24 L226.05 125.06 L225.26 124.88 L224.47 124.71 L223.68 124.54 L222.89 124.37 L222.10 124.21 L221.31 124.05 L220.51 123.90 L219.72 123.75 L218.93 123.60 L218.13 123.46" fill="none" stroke="#007B8A" stroke-width="6"/>
+    <path d="M161.87 123.46 L161.07 123.60 L160.28 123.75 L159.49 123.90 L158.69 124.05 L157.90 124.21 L157.11 124.37 L156.32 124.54 L155.53 124.71 L154.74 124.88 L153.95 125.06 L153.16 125.24 L152.38 125.43 L151.59 125.62 L150.81 125.81 L150.03 126.01 L149.24 126.21 L148.46 126.42 L147.68 126.63 L146.90 126.84 L146.12 127.05 L145.35 127.28 L144.57 127.50 L143.80 127.73 L143.02 127.96 L142.25 128.20 L141.48 128.44 L140.71 128.68 L139.94 128.93 L139.17 129.18 L138.41 129.44 L137.64 129.69 L136.88 129.96 L136.11 130.22 L135.35 130.50 L134.59 130.77 L133.83 131.05 L133.08 131.33 L132.32 131.62 L131.57 131.91 L130.81 132.20 L130.06 132.50 L129.31 132.80 L128.57 133.10 L127.82 133.41 L127.07 133.72 L126.33 134.04 L125.59 134.36 L124.85 134.68 L124.11 135.01 L123.37 135.34 L122.64 135.67 L121.90 136.01 L121.17 136.35 L120.44 136.69 L119.71 137.04 L118.98 137.40 L118.26 137.75 L117.54 138.11 L116.81 138.47 L116.09 138.84 L115.38 139.21 L114.66 139.59 L113.95 139.96 L113.23 140.34 L112.52 140.73 L111.81 141.12 L111.11 141.51 L110.40 141.90 L109.70 142.30 L109.00 142.70" fill="none" stroke="#007B8A" stroke-width="6"/>
+    <circle cx="322.7026311748167" cy="190.08061731113054" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
+    <circle cx="304.5512985522207" cy="168.4487014477793" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
+    <circle cx="282.91938268886946" cy="150.29736882518333" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
+    <circle cx="97.08061731113052" cy="150.29736882518336" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
+    <circle cx="75.44870144777931" cy="168.44870144777929" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
+    <circle cx="57.2973688251833" cy="190.08061731113054" r="6" fill="#ffffff" stroke="#09264D" stroke-width="2"/>
     <path d="M185 283L375 283" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M375 283 L366.13 287.62 L366.13 278.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <path d="M375.00 283.00 L366.13 287.62 L366.13 278.38 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
     <path d="M190 292L190 98" fill="none" stroke="#104776" stroke-width="2.1"/>
-    <path d="M190 98 L194.62 106.87 L185.38 106.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <circle cx="190" cy="283" r="6" fill="#09264d"/>
-    <text class="t fett ende" x="178" y="289" font-size="20">B</text>
-    <text class="t fett" x="381" y="290" font-size="19">x</text>
-    <text class="t fett" x="197" y="105" font-size="19">y</text>
-    <path d="M190 283L246.22 130.72" fill="none" stroke="#d91537" stroke-width="2.7"/>
-    <path d="M190 283L97.08 150.3" fill="none" stroke="#104776" stroke-width="2.1" stroke-dasharray="6 5"/>
-    <circle cx="246.22" cy="130.72" r="8.5" fill="#d91537" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="97.08" cy="150.3" r="8.5" fill="#007b8a" stroke="#ffffff" stroke-width="2"/>
-    <text class="t fett signal" x="259.22" y="131.72" font-size="21">Q</text>
-    <text class="t fett ende petrol" x="92.08" y="136.3" font-size="21">A</text>
-    <path d="M243.46 283A53.45 53.45 0 0 0 208.51 232.85" fill="none" stroke="#104776" stroke-width="2.3"/>
+    <path d="M190.00 98.00 L194.62 106.87 L185.38 106.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
+    <circle cx="190" cy="283" r="6" fill="#09264D" stroke="none" stroke-width="2"/>
+    <text x="178" y="289" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="end" letter-spacing="0" fill="#09264D" id="Beschriftung-074">B</text>
+    <text x="381" y="290" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-075">x</text>
+    <text x="197" y="105" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-076">y</text>
+    <path d="M190 283L246.22425588587637 130.72026870680577" fill="none" stroke="#D91537" stroke-width="2.7"/>
+    <path d="M190 283L97.08061731113052 150.29736882518336" fill="none" stroke="#104776" stroke-width="2.1" stroke-dasharray="6 5"/>
+    <circle cx="246.22425588587637" cy="130.72026870680577" r="8.5" fill="#D91537" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="97.08061731113052" cy="150.29736882518336" r="8.5" fill="#007B8A" stroke="#ffffff" stroke-width="2"/>
+    <text x="259.22425588587635" y="131.72026870680577" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0" fill="#D91537" id="Beschriftung-077">Q</text>
+    <text x="92.08061731113052" y="136.29736882518336" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="end" letter-spacing="0" fill="#007B8A" id="Beschriftung-078">A</text>
+    <path d="M243.46 283.00 L243.45 282.07 L243.43 281.14 L243.39 280.21 L243.33 279.28 L243.26 278.36 L243.17 277.43 L243.06 276.51 L242.94 275.59 L242.81 274.67 L242.65 273.75 L242.49 272.84 L242.30 271.93 L242.10 271.02 L241.88 270.11 L241.65 269.21 L241.40 268.32 L241.14 267.43 L240.86 266.54 L240.57 265.66 L240.26 264.78 L239.94 263.91 L239.60 263.04 L239.24 262.18 L238.87 261.33 L238.49 260.49 L238.09 259.65 L237.68 258.81 L237.25 257.99 L236.81 257.17 L236.35 256.36 L235.88 255.56 L235.40 254.76 L234.90 253.98 L234.39 253.20 L233.86 252.44 L233.32 251.68 L232.77 250.93 L232.21 250.19 L231.63 249.46 L231.04 248.74 L230.44 248.03 L229.83 247.34 L229.20 246.65 L228.56 245.97 L227.91 245.31 L227.25 244.66 L226.58 244.01 L225.90 243.38 L225.20 242.76 L224.50 242.16 L223.78 241.57 L223.06 240.98 L222.32 240.42 L221.57 239.86 L220.82 239.32 L220.06 238.79 L219.28 238.27 L218.50 237.77 L217.71 237.28 L216.91 236.81 L216.10 236.35 L215.29 235.90 L214.46 235.47 L213.63 235.05 L212.80 234.64 L211.95 234.26 L211.10 233.88 L210.24 233.52 L209.38 233.18 L208.51 232.85" fill="none" stroke="#104776" stroke-width="2.3"/>
     <path d="M208.51 232.85 L220.44 231.54 L216.42 241.87 Z" fill="#104776" stroke="#104776" stroke-width="1"/>
-    <text class="t fett mitte blau" x="269.38" y="257.89" font-size="20">69,74°</text>
-    <text class="t fett mitte blau" x="205" y="330" font-size="20">B = Basis, Q = Kegel, A = Ablage</text>
-    <text class="t fett" x="418" y="100" font-size="24">Basis B = (−2,60 | −25,50) mm</text>
-    <text class="t" x="418" y="137" font-size="23" style="line-height:1.478261"><tspan sodipodi:role="line" x="418" y="137">Δx = 56,40 − (−2,60) = 59,00 mm</tspan><tspan sodipodi:role="line" x="418" y="171">Δy = 134,30 − (−25,50) = 159,80 mm</tspan></text>
-    <text class="t fett petrol" x="418" y="216" font-size="26" style="line-height:1.5"><tspan sodipodi:role="line" x="418" y="216">R = √(Δx² + Δy²) ≈ 170,34 mm</tspan><tspan sodipodi:role="line" x="418" y="255">θ = atan2(Δy, Δx) ≈ 69,74°</tspan></text>
-    <text class="t" x="418" y="295" font-size="22.5" style="line-height:1.333333"><tspan sodipodi:role="line" x="418" y="295">Der Winkel zählt ab der positiven x-Achse</tspan><tspan sodipodi:role="line" x="418" y="325">gegen den Uhrzeigersinn.</tspan></text>
-    <rect x="15" y="365" rx="10" width="894" height="45" fill="#dbf3f0"/>
-    <text class="t fett mitte petrol" x="462" y="395.78" font-size="24">Der Kegel liegt im Suchbereich 60°–80° und im Greifring.</text>
+    <text x="269.38" y="257.89" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#104776" id="Beschriftung-079">69,74°</text>
+    <text x="205" y="330" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#104776" id="Beschriftung-080">B = Basis, Q = Kegel, A = Ablage</text>
+    <text x="418" y="100" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-081">Basis B = (−2,60 | −25,50) mm</text>
+    <text x="418" y="137" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-082">Δx = 56,40 − (−2,60) = 59,00 mm</text>
+    <text x="418" y="171" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-083">Δy = 134,30 − (−25,50) = 159,80 mm</text>
+    <text x="418" y="216" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" letter-spacing="0" fill="#007B8A" id="Beschriftung-084">R = √(Δx² + Δy²) ≈ 170,34 mm</text>
+    <text x="418" y="255" font-family="Arial, Liberation Sans, sans-serif" font-size="26" font-weight="700" text-anchor="start" letter-spacing="0" fill="#007B8A" id="Beschriftung-085">θ = atan2(Δy, Δx) ≈ 69,74°</text>
+    <text x="418" y="295" font-family="Arial, Liberation Sans, sans-serif" font-size="22.5" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-086">Der Winkel zählt ab der positiven x-Achse</text>
+    <text x="418" y="325" font-family="Arial, Liberation Sans, sans-serif" font-size="22.5" font-weight="400" text-anchor="start" letter-spacing="0" fill="#09264D" id="Beschriftung-087">gegen den Uhrzeigersinn.</text>
+    <rect x="15" y="365" width="894" height="45" rx="10" fill="#DBF3F0" stroke="none" stroke-width="2"/>
+    <text x="462.0" y="395.78" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#007B8A" id="Beschriftung-088">Greifring bei z = 16 mm · Suchsektoren 60°–80° und 100°–120°</text>
   </g>
-  <g id="Verbinder" inkscape:groupmode="layer" inkscape:label="Verbinder">
-    <path d="M632 189L656 189" fill="none" stroke="#d91537" stroke-width="4"/>
-    <circle cx="656" cy="189" r="6" fill="#d91537"/>
-    <path d="M1264 189L1288 189" fill="none" stroke="#d91537" stroke-width="4"/>
-    <circle cx="1288" cy="189" r="6" fill="#d91537"/>
-    <path d="M948 645L972 645" fill="none" stroke="#d91537" stroke-width="4"/>
-    <circle cx="972" cy="645" r="6" fill="#d91537"/>
-  </g>
-  <g id="Quellen" inkscape:groupmode="layer" inkscape:label="Quellen">
-    <text class="t grau" x="28" y="1063" font-size="18">Quellen  ·  Halteprobe M1.1  ·  GitHub 4ecfa8c, Kinematik Stufe 0  ·  3.4 und 3.5 sind synthetische Notebook-Beispiele.</text>
-    <text class="t ende grau" x="1892" y="1063" font-size="18">Seitenangaben beziehen sich auf das Laborheft.</text>
+  <path d="M632 189L656 189" fill="none" stroke="#D91537" stroke-width="4"/>
+  <circle cx="656" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M1264 189L1288 189" fill="none" stroke="#D91537" stroke-width="4"/>
+  <circle cx="1288" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M948 645L972 645" fill="none" stroke="#D91537" stroke-width="4"/>
+  <circle cx="972" cy="645" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <g id="Quellen">
+    <text x="28" y="1063" font-family="Arial, Liberation Sans, sans-serif" font-size="18.0" font-weight="400" text-anchor="start" letter-spacing="0" fill="#315776" id="Beschriftung-089">Quellen  ·  Halteprobe M1.1  ·  GitHub 4ecfa8c, Kinematik Stufe 0  ·  3.4 und 3.5 sind synthetische Notebook-Beispiele.</text>
+    <text x="1892" y="1063" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" text-anchor="end" letter-spacing="0" fill="#315776" id="Beschriftung-090">Laborheft · Ausgabe 3   /   S. = Blatt im Laborheft</text>
   </g>
 </svg>

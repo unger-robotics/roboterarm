@@ -1,45 +1,56 @@
 # RC-Servo-Roboterarm · Projekt 2
 
-**Wie zuverlässig sortiert der Arm Halmakegel?** Das Laborheft enthält den vollständigen Ablauf. Die Seiten 2 bis 14 behalten ihre bisherigen Themen. Das Arbeitsblatt auf Seite 21 bezieht sich auf den fotografierten Aufbau mit senkrechter Kamera.
+**Was lässt sich mit dem vorhandenen Arm zuverlässig sortieren?**  
+Ausgabe 3 · 21. Dezember 2026 · Waveshare 17257 · C270 senkrecht über dem Arbeitsfeld
 
-## Einstieg am Tisch
+Das Projekt beginnt mit den gemessenen Halteproben. Zehn Umsetzungen zwischen zwei bekannten Punkten sind dokumentiert. Ob das System wechselnde Kegelfarben erkennt und aufrecht in die richtige Zone stellt, muss ein eigener Sortierversuch zeigen.
 
-1. Aufbau und Anschlüsse auf Seite 2 und 15 kontrollieren. Für den nächsten mechanischen Versuch M1.3 auf Seite 4 verwenden.
-2. Für den Kameratest die Antriebe getrennt lassen. Die Vorlage im Ordner M5 auf DIN A4 quer bei 100 % drucken. Der Kontrollstrich muss 100 mm messen. Die vier Marken sind 30 mm breit. Für die manuelle Punktwahl liegt ein eigenes Blatt auf Seite 14.
-3. Die Kamera blickt senkrecht nach unten. Höhe H und Lotpunkt C neu bestimmen. Der Abstand zur Drehachse folgt aus der Messung. Die Werte im Notebook stammen aus einem Rechenbeispiel. Die Geometrie im Repository dokumentiert eine frühere Aufnahme.
-4. Das leere Feld vor dem ersten Kegel prüfen. Anschließend den Farbtest auf Seite 17 vorbereiten. Erst nach der Bildprüfung den simulierten Ablauf mit dem Entscheidungsprotokoll auf Seite 19 vergleichen.
+## In fünf Minuten zum Rechenbeispiel
 
-## Was enthält das Paket?
-
-- Das Laborheft umfasst 24 Seiten. Auf Seite 24 stehen Links zum [geprüften GitHub-Stand](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Das PDF liegt nur in der lokalen Fassung, nicht im öffentlichen Repository.
-- Im Ordner Grafiken liegen fünf bearbeitbare SVG-Tafeln. Die fünfte Tafel erklärt die senkrechte Blickrichtung.
-- Im Ordner Rechenhilfen liegen die bisherige Arbeitsmappe, die Offline-Rechenhilfe und das Jupyter-Notebook. Sie bleiben unverändert. Das Kameralabor dient der manuellen Punktwahl. Seine erste Zelle enthält die Einrichtung. Eine Farbe und einen freien Platz von Hand auszuwählen gehört zur Übung.
-- Im Ordner M5 liegen Druckvorlage, digitales Leerbild, der getrennte Maskentest sowie die CSV-Tabelle mit Auswertung. Kein Programm in diesem Ordner sendet Befehle an den Arm.
-- Der Ordner Simulation enthält das tatsächliche Protokoll und die drei schematischen Bilder des ausgeführten Regeltests. Die Objektlisten der Simulation stammen aus dem Programm. Sie belegen keine Kameraleistung. Der Eintrag dry_run=false gilt hier für die simulierte Firmware mit mock_4dof. Das Ergebnis belegt zwei fehlerfrei durchlaufene Programmfolgen.
-
-## M5 · Leerfeldtest ohne Armverbindung
-
-Der Test nutzt die installierten Python-Abhängigkeiten des lokalen Repositorys und dessen Detektor. In den Ordner M5 wechseln. Im ersten Befehl den Pfad zur lokalen Kopie des Projekts einsetzen.
+1. ZIP ganz entpacken. [Laborheft](Laborheft/Roboterarm-Laborheft-LaTeX.pdf) und [sechs Schaubilder](Grafiken/Roboterarm-Schaubilder.pdf) öffnen. Blatt 1 enthält einen anklickbaren Arbeitsplan.
+2. Im Terminal in den entpackten Ordner `Roboterarm-Projekt2` wechseln. Auf dem Mac lässt sich der Ordner nach `cd ` ins Terminal ziehen. Empfohlen ist Python 3.12. Beim ersten Einrichten werden die Python-Pakete aus dem Internet geladen.
+3. Im Projektordner ausführen.
 
 ```bash
-REPO="$HOME/roboterarm"
-python3 Leerfeldtest.py --repo "$REPO" Leerfeld-digital.png
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python Pruefung/selbsttest.py
+python -m jupyterlab Rechenhilfen/Roboterarm-Kameralabor.ipynb
 ```
 
-Der digitale Probelauf bei 1095 × 774 px mit OpenCV 5.1.0 ergab vier schwarze Kandidaten ohne Maske und null mit Maske. Zusätzlich blieb ein schwarzer synthetischer Testkreis außerhalb der Marken sichtbar. Die tatsächlich beobachteten Zahlen können je nach Kamera, Auflösung und Softwarestand abweichen.
+Danach in JupyterLab den Python-Kernel wählen und alle Zellen der Reihe nach ausführen. Beim nächsten Start genügen die Aktivierungszeile und der letzte Befehl. Die gespeicherten Abbildungen lassen sich schon vor dem Ausführen ansehen. Das interaktive Bedienfeld in Kapitel 5 entsteht beim Ausführen der Zelle. Der Zugriff auf die Kamera erfolgt erst mit **Live starten** am Rechner, auf dem der Kernel läuft.
 
-Für die Wiederholung ein unverändertes Bild des leeren Feldes als PNG oder JPEG ohne eingeblendete Nummern und Texte verwenden. Im zweiten Durchgang einen realen schwarzen Kegel neben das Feld der Marken und innerhalb des Sichtbereichs stellen. Zum Vergleich die Dateinamen im Aufruf ändern. Die Maske vergrößert jede Markenkontur um 10 % der Kantenlänge je Seite. Ein Objekt am Rand kann dadurch verschwinden. Vor dem Modellvergleich das gewählte Suchfeld und die Ausschlüsse für beide Methoden identisch festhalten. Der Test verändert weder den Quellcode des Projekts noch die laufende Erkennung.
+**Erste Kontrolle** · Im Modellbild ist O1 bei (520 | 126) px markiert. H = 400 mm, C = (0 | 92) mm, h = 24 mm ergeben Q = (56,40 | 134,30) mm. Mit h = 0 mm verschiebt sich Q um 4,50 mm. Nach Änderung der Farbe den freien Platz erneut bestätigen. Die reale Kamerahöhe und das Lot sind vor Ort zu messen.
 
-## M5 · 105 Sollbilder auswerten
+## Wo liegt was?
 
-Eine Kopie der Tabelle mit Semikolon als Spaltentrenner und UTF-8-Kodierung bearbeiten. Jede Zeile enthält eine neutrale ID und eine Lichtlage. Die Reihenfolge vor der Aufnahme zufällig festlegen. Pro Lichtlage fünf verschiedene Aufnahmen je Klasse verwenden. Die zulässigen Einträge lauten Blau, Rot, Grün, Gelb, Schwarz, Lila und Leer. Als Antwort ist zusätzlich Unklar erlaubt. Ein Ausfall zählt als Unklar. Ein leeres Eingabefeld steht für eine noch ausstehende Bearbeitung.
+| Teil | Inhalt und Einstieg |
+|---|---|
+| [Laborheft](Laborheft/README.md) | 24 A4-Seiten als PDF und bearbeitbarer XeLaTeX-Quelltext mit Foto, Schriften und Lizenzen |
+| [Grafiken](Grafiken/Roboterarm-Schaubilder.pdf) | Sechs einzeln editierbare 16:9-SVGs, zusätzlich als gemeinsames PDF |
+| [Rechenhilfen](Rechenhilfen/Roboterarm-Kameralabor.ipynb) | Notebook mit 7 Kapiteln, Kameraplan.py und bisherige Excel-Arbeitsmappe |
+| [Messdaten](Messdaten/README.md) | Ringtest und zehn Umsetzungen vom 13.12.2026 aus GitHub |
+| [M5](M5/ArUco-A4.pdf) | Zwei Druckvorlagen, Leerfeldtests, Bildaufnahme, Modellvergleich und Statistik |
+| [M6](M6/Sortierlaeufe.csv) | Laufbogen, getrennte Quoten und Logvergleich |
+| [Simulation](Simulation/data/llm_logs/decision_log_20261221_152242.json) | Archivierter Regelplanerlauf mit drei schematischen Szenenbildern |
+| [Projektleitfaden](Projektleitfaden.md) | Werkstatt, Messmethoden, optionale GitHub-Aufrufe, lokale KI und Auswertungsregeln |
+| [Prüfbericht](Pruefung/Ergebnisse.md) | Befunde, Änderungen, ausgeführte Tests und noch offene Praxisversuche |
+| [Aufgabe](Quellen/RC-Servo-Roboterarm.pdf) und [Eingangsprüfung](Quellen/PRUEFUNG.md) | Unveränderte Unterlagen zur Aufgabenstellung und zur vorigen Ausgabe |
 
-```bash
-python3 Bildvergleich.py Bildvergleich.csv
-```
+## Welches Schaubild passt zum Versuch?
 
-Referenz und beide Vorhersagen gemeinsam ergänzen. Unbearbeitete Zeilen dürfen leer bleiben. Zeitangaben in Millisekunden sind optional. Die Auswertung nennt ihre jeweilige Stichprobengröße. Die CSV-Auswertung benötigt Python 3.9 oder neuer und verwendet die Standardbibliothek. Sie wertet die Einträge aus. Den Modellaufruf dokumentiert das Arbeitsblatt auf Seite 17.
+| SVG | Frage | Laborheft |
+|---|---|---|
+| [01 · Systemaufbau](Grafiken/01-Systemaufbau.svg) | Was übernehmen Mac, XIAO, HAT und Servos? | 2, 15, 21 |
+| [02 · Versuchsreihe](Grafiken/02-Versuchsreihe.svg) | Was messen M1 bis M6? | 3–12 |
+| [03 · Mathematik](Grafiken/03-Mathematik.svg) | Wie hängen Kraft, Gelenkwinkel und Greifpunkt zusammen? | 3–6, 9, 11, 23 |
+| [04 · KI-Vergleich](Grafiken/04-KI-Vergleich.svg) | Wie lassen sich zwei Verfahren an denselben Bildern vergleichen? | 10, 17–19 |
+| [05 · Kamera](Grafiken/05-Kamera-senkrecht.svg) | Was unterscheidet den Lotpunkt C von der Drehachse B? | 9, 21–23 |
+| [06 · Planer und Quoten](Grafiken/06-Planer-und-Quoten.svg) | Wer hat entschieden und welcher Versuch zählt im Nenner? | 12, 19, 20, 24 |
+
+Die Grafiken sind schematisch. Ausschließlich [Blatt 14](M5/Handwahl-A4.pdf) und [Blatt 22](M5/ArUco-A4.pdf) als Messvorlage in A4 quer bei 100 % verwenden. Den 100-mm-Strich nachmessen.
 
 ## Grenzen
 
-Das verknüpfte Repository beschreibt eine eigenständige Umsetzung. Die Kamera ist am gezeigten Arbeitsplatz noch einzumessen. Für das Ergebnis der realen Sortierreihe fehlen Messdaten. Der Zugriff auf den echten Treiber kann schon beim Verbinden Bewegung auslösen, auch mit --dry-run. Für Simulationen ausschließlich mock_4dof verwenden. Der Quellcode des Repositorys blieb dabei unverändert.
+Das Paket enthält alle Laborunterlagen. Python-Rechnungen und die mitgelieferten Beispiele arbeiten eigenständig. Die Antriebssoftware und die Firmware verbleiben im [separaten GitHub-Projekt](https://github.com/unger-robotics/roboterarm/tree/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf). Für den Bildtest enthält M5/Referenz den Detektor, die Kalibrierfunktionen und die YAML aus diesem Stand. Zum Starten des GitHub-Planers ist das vollständige Repository mit seinen Abhängigkeiten erforderlich. Für den optionalen Modellvergleich werden Ollama und das lokale Modell benötigt. Das Öffnen des Notebooks aktiviert keinen Antrieb. Das Paket enthält ein Werkstattfoto und Projektunterlagen. Vor einer öffentlichen Weitergabe private Inhalte prüfen. Im öffentlichen GitHub-Projekt fehlen deshalb das Laborheft als PDF, das Werkstattfoto und der Ordner Quellen. Der LaTeX-Quelltext setzt dort anstelle des Fotos einen Platzhalter.

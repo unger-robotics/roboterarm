@@ -1,484 +1,424 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
   <title id="tit">Kamera senkrecht über dem Roboterarm</title>
   <desc id="des">Senkrechte Blickrichtung, Lage der vier Marken, Kameralot, Drehachse und Korrektur für die Höhe eines Kegels.</desc>
   <defs>
-    <style>
-.t{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;fill:#09264d}
-.fett{font-weight:700}
-.mitte{text-anchor:middle}
-.ende{text-anchor:end}
-.gesperrt{letter-spacing:2.2px}
-.blau{fill:#104776}
-.petrol{fill:#007b8a}
-.signal{fill:#d91537}
-.wein{fill:#a10d2b}
-.ocker{fill:#99430a}
-.grau{fill:#315776}
-.weiss{fill:#ffffff}
-    </style>
     <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#eff9ff"/>
-      <stop offset="100%" stop-color="#d1eaf9"/>
+      <stop offset="0%" stop-color="#Eff9ff"/>
+      <stop offset="100%" stop-color="#D1EAF9"/>
     </linearGradient>
     <linearGradient id="mint" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ebfaf7"/>
-      <stop offset="100%" stop-color="#caeeea"/>
+      <stop offset="0%" stop-color="#EBFAF7"/>
+      <stop offset="100%" stop-color="#CAEEEA"/>
     </linearGradient>
     <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#e0f5fe"/>
-      <stop offset="50%" stop-color="#91bfd3"/>
-      <stop offset="100%" stop-color="#517a9c"/>
+      <stop offset="0%" stop-color="#E0F5FE"/>
+      <stop offset="50%" stop-color="#91BFD3"/>
+      <stop offset="100%" stop-color="#517A9C"/>
     </linearGradient>
     <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#557590"/>
-      <stop offset="50%" stop-color="#1d4262"/>
-      <stop offset="100%" stop-color="#0b2745"/>
+      <stop offset="50%" stop-color="#1D4262"/>
+      <stop offset="100%" stop-color="#0B2745"/>
     </linearGradient>
     <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7cd7ef"/>
-      <stop offset="50%" stop-color="#2389c5"/>
+      <stop offset="0%" stop-color="#7CD7EF"/>
+      <stop offset="50%" stop-color="#2389C5"/>
       <stop offset="100%" stop-color="#166497"/>
     </linearGradient>
     <linearGradient id="cyan" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#62d3d0"/>
-      <stop offset="50%" stop-color="#1099a2"/>
-      <stop offset="100%" stop-color="#006d84"/>
+      <stop offset="0%" stop-color="#62D3D0"/>
+      <stop offset="50%" stop-color="#1099A2"/>
+      <stop offset="100%" stop-color="#006D84"/>
     </linearGradient>
     <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f82c46"/>
-      <stop offset="100%" stop-color="#ca0b2c"/>
+      <stop offset="0%" stop-color="#F82C46"/>
+      <stop offset="100%" stop-color="#CA0B2C"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5fcff"/>
+      <stop offset="100%" stop-color="#e1f3fc"/>
     </linearGradient>
     <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a20927"/>
-      <stop offset="33%" stop-color="#fa505d"/>
-      <stop offset="67%" stop-color="#d11638"/>
-      <stop offset="100%" stop-color="#820d26"/>
+      <stop offset="0%" stop-color="#A20927"/>
+      <stop offset="33%" stop-color="#FA505D"/>
+      <stop offset="67%" stop-color="#D11638"/>
+      <stop offset="100%" stop-color="#820D26"/>
+    </linearGradient>
+    <linearGradient id="Gruen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#156E64"/>
+      <stop offset="33%" stop-color="#64DDA9"/>
+      <stop offset="67%" stop-color="#22A77E"/>
+      <stop offset="100%" stop-color="#0C6E51"/>
+    </linearGradient>
+    <linearGradient id="Blau" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19568B"/>
+      <stop offset="33%" stop-color="#4EBAFD"/>
+      <stop offset="67%" stop-color="#1975CD"/>
+      <stop offset="100%" stop-color="#103F78"/>
+    </linearGradient>
+    <linearGradient id="Gelb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4870B"/>
+      <stop offset="33%" stop-color="#FFF08A"/>
+      <stop offset="67%" stop-color="#FEC535"/>
+      <stop offset="100%" stop-color="#B77705"/>
+    </linearGradient>
+    <linearGradient id="Lila" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#503589"/>
+      <stop offset="33%" stop-color="#A18BE4"/>
+      <stop offset="67%" stop-color="#8557BE"/>
+      <stop offset="100%" stop-color="#482779"/>
+    </linearGradient>
+    <linearGradient id="Schwarz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C1828"/>
+      <stop offset="33%" stop-color="#6B7E91"/>
+      <stop offset="67%" stop-color="#2B4052"/>
+      <stop offset="100%" stop-color="#152039"/>
     </linearGradient>
   </defs>
-  <g id="Hintergrund" inkscape:groupmode="layer" inkscape:label="Hintergrund" sodipodi:insensitive="true">
-    <rect x="0" y="0" width="1920" height="1080" fill="#fcfeff"/>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FCFEFF" stroke="none" stroke-width="2"/>
+  <g id="Kopfzeile">
+    <text x="960" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" letter-spacing="2.2" fill="#104776" id="Beschriftung-000">PROJEKT 2   ·   WAVESHARE 17257   /   05 VON 06</text>
+    <text x="960" y="86" font-family="Arial, Liberation Sans, sans-serif" font-size="57.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-001">Kamera senkrecht über dem Roboterarm</text>
+    <text x="960" y="131" font-family="Arial, Liberation Sans, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-002">Wie wird aus der Draufsicht ein Greifpunkt in Millimetern?</text>
   </g>
-  <g id="Kopfzeile" inkscape:groupmode="layer" inkscape:label="Kopfzeile">
-    <text class="t fett mitte gesperrt blau" x="960" y="30" font-size="21">PROJEKT 2   ·   WAVESHARE 17257   /   05 VON 05</text>
-    <text class="t fett mitte" x="960" y="86" font-size="57">Kamera senkrecht über dem Roboterarm</text>
-    <text class="t fett mitte" x="960" y="131" font-size="34">Wie wird aus der Draufsicht ein Greifpunkt in Millimetern?</text>
-  </g>
-  <g id="Abschnitt-5-1" inkscape:groupmode="layer" inkscape:label="5.1 Aufbau am Tisch" transform="translate(24 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">5.1</text>
-    <text class="t fett" x="79" y="46" font-size="31">Aufbau am Tisch</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 21</text>
-    <rect x="15" y="70" rx="9" width="578" height="217" fill="url(#blau)"/>
+  <g id="Abschnitt-5-1" transform="translate(24 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-003">5.1</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-004">Aufbau am Tisch</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-005">S. 21</text>
+    <rect x="15" y="70" width="578" height="217" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
     <g transform="translate(76 73) scale(0.918)">
-      <rect x="12" y="212" rx="3" width="470" height="10" fill="url(#metal)" stroke="#09264d" stroke-width="1.7"/>
-      <rect x="426" y="205" rx="3" width="48" height="13" fill="url(#dark)" stroke="#09264d" stroke-width="1.6"/>
-      <path d="M451 209L451 29" stroke="#09264d" stroke-width="16" fill="none"/>
+      <rect x="12" y="212" width="470" height="10" fill="url(#metal)" rx="3" stroke="#09264D" stroke-width="1.7"/>
+      <rect x="426" y="205" width="48" height="13" fill="url(#dark)" rx="3" stroke="#09264D" stroke-width="1.6"/>
+      <path d="M451 209L451 29" stroke="#09264D" stroke-width="16" fill="none"/>
       <path d="M451 209L451 29" stroke="#315776" stroke-width="12" fill="none"/>
-      <path d="M451 29L238 29" stroke="#09264d" stroke-width="16" fill="none"/>
+      <path d="M451 29L238 29" stroke="#09264D" stroke-width="16" fill="none"/>
       <path d="M451 29L238 29" stroke="#315776" stroke-width="12" fill="none"/>
-      <path d="M238 29L238 44" stroke="#09264d" stroke-width="14" fill="none"/>
+      <path d="M238 29L238 44" stroke="#09264D" stroke-width="14" fill="none"/>
       <path d="M238 29L238 44" stroke="#315776" stroke-width="10" fill="none"/>
-      <circle cx="451" cy="29" r="11" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="451" cy="29" r="5" fill="#09264d"/>
-      <circle cx="238" cy="29" r="11" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-      <circle cx="238" cy="29" r="5" fill="#09264d"/>
-      <path d="M237 46Q222 27 253 18Q310 14 348 22T449 21Q480 20 474 70L465 198" stroke="#09264d" stroke-width="2" fill="none"/>
-      <rect x="198" y="41" rx="10" width="80" height="23" fill="url(#dark)" stroke="#09264d" stroke-width="1.6"/>
-      <rect x="225" y="61" rx="3" width="26" height="8" fill="url(#metal)" stroke="#09264d" stroke-width="1.3"/>
-      <rect x="231" y="67" rx="1" width="14" height="4" fill="#09264d"/>
-      <circle cx="211" cy="53" r="2.7" fill="#1becbb"/>
-      <path d="M238 71L58 211H397Z" fill="#bee9ec"/>
-      <path d="M238 71L58 211" stroke="#007b8a" stroke-width="1.45" fill="none" stroke-dasharray="5 5"/>
-      <path d="M238 71L397 211" stroke="#007b8a" stroke-width="1.45" fill="none" stroke-dasharray="5 5"/>
-      <rect x="38" y="201" rx="2" width="294" height="10" fill="#ffffff" stroke="#315776" stroke-width="1.3"/>
-      <path d="M238 73L238 206" stroke="#007b8a" stroke-width="2.1" fill="none" stroke-dasharray="6 4"/>
-      <path d="M238 76L238 106" stroke="#007b8a" stroke-width="2.7" fill="none"/>
-      <path d="M238 106 l-4.53 -8.92 L242.53 97.08 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
+      <circle cx="451" cy="29" r="11" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="451" cy="29" r="5" fill="#09264D" stroke="none" stroke-width="2"/>
+      <circle cx="238" cy="29" r="11" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+      <circle cx="238" cy="29" r="5" fill="#09264D" stroke="none" stroke-width="2"/>
+      <path d="M237 46Q222 27 253 18Q310 14 348 22T449 21Q480 20 474 70L465 198" stroke="#09264D" stroke-width="2" fill="none"/>
+      <rect x="198" y="41" width="80" height="23" fill="url(#dark)" rx="10" stroke="#09264D" stroke-width="1.6"/>
+      <rect x="225" y="61" width="26" height="8" fill="url(#metal)" rx="3" stroke="#09264D" stroke-width="1.3"/>
+      <rect x="231" y="67" width="14" height="4" fill="#09264D" rx="1" stroke="none" stroke-width="1.6"/>
+      <circle cx="211" cy="53" r="2.7" fill="#1BECBB" stroke="none" stroke-width="2"/>
+      <path d="M238 71L58 211H397Z" stroke="none" stroke-width="0" fill="#BEE9EC"/>
+      <path d="M238 71L58 211" stroke="#007B8A" stroke-width="1.45" fill="none" stroke-dasharray="5 5"/>
+      <path d="M238 71L397 211" stroke="#007B8A" stroke-width="1.45" fill="none" stroke-dasharray="5 5"/>
+      <rect x="38" y="201" width="294" height="10" fill="#FFFFFF" rx="2" stroke="#315776" stroke-width="1.3"/>
+      <path d="M238 73L238 206" stroke="#007B8A" stroke-width="2.1" fill="none" stroke-dasharray="6 4"/>
+      <path d="M238 76L238 106" stroke="#007B8A" stroke-width="2.7" fill="none"/>
+      <path d="M238 106 l-4.528862853790684 -8.91568288195329 L242.52886285379068 97.08431711804671 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
       <g transform="translate(399 78) scale(-0.56 0.56)">
-        <ellipse cx="130" cy="234" rx="115" ry="11" fill="#b9d7e5"/>
-        <path d="M36 217L66 196H200L225 218V229H36Z" fill="url(#metal)" stroke="#153a5d" stroke-width="3"/>
-        <rect x="37" y="219" rx="2" width="188" height="11" fill="url(#dark)" stroke="#153a5d" stroke-width="2"/>
-        <circle cx="48" cy="217" r="5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="48" cy="217" r="2.7" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M46.6 217L49.4 217" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="213" cy="217" r="5" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="213" cy="217" r="2.7" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M211.6 217L214.4 217" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <g transform="translate(97 161)">
-          <rect x="0" y="0" rx="4" width="65" height="41" fill="url(#dark)" stroke="#09264d" stroke-width="2.5"/>
-          <rect x="-7" y="7" rx="1" width="79" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.8"/>
-          <rect x="6" y="18.04" rx="2" width="53" height="16.4" fill="#186f92" stroke="#09264d" stroke-width="1"/>
-          <path d="M12 21.73L52 21.73" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 25.73L52 25.73" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 29.73L52 29.73" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
+        <ellipse cx="130" cy="234" rx="115" ry="11" fill="#B9D7E5" stroke="none" stroke-width="2"/>
+        <path d="M36 217L66 196H200L225 218V229H36Z" fill="url(#metal)" stroke="#153A5D" stroke-width="3"/>
+        <rect x="37" y="219" width="188" height="11" rx="2" fill="url(#dark)" stroke="#153A5D" stroke-width="2"/>
+        <circle cx="48" cy="217" r="5" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="48" cy="217" r="2.7" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M46.6 217L49.4 217" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="213" cy="217" r="5" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="213" cy="217" r="2.7" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M211.6 217L214.4 217" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <g transform="translate(97 161) rotate(0) scale(1)">
+          <rect x="0" y="0" width="65" height="41" rx="4" fill="url(#dark)" stroke="#09264D" stroke-width="2.5"/>
+          <rect x="-7" y="7" width="79" height="6" rx="1" fill="url(#metal)" stroke="#09264D" stroke-width="1.8"/>
+          <rect x="6" y="18.04" width="53" height="16.400000000000002" rx="2" fill="#186F92" stroke="#09264D" stroke-width="1"/>
+          <path d="M12 21.73L52 21.73" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 25.73L52 25.73" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 29.73L52 29.73" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
         </g>
-        <path d="M72 174 V193 C73 212 181 212 182 193V174Z" fill="url(#arm)" stroke="#153a5d" stroke-width="2.6"/>
-        <ellipse cx="127" cy="174" rx="55" ry="12" fill="url(#metal)" stroke="#153a5d" stroke-width="2.5"/>
-        <path d="M86 177L92 120Q97 101 125 107L168 121L176 177Z" fill="url(#arm)" stroke="#153a5d" stroke-width="3"/>
-        <g transform="translate(72 113)">
-          <rect x="0" y="0" rx="4" width="49" height="57" fill="url(#dark)" stroke="#09264d" stroke-width="2.5"/>
-          <rect x="-7" y="7" rx="1" width="63" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.8"/>
-          <rect x="6" y="25.08" rx="2" width="37" height="22.8" fill="#186f92" stroke="#09264d" stroke-width="1"/>
-          <path d="M12 30.21L36 30.21" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 34.21L36 34.21" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 38.21L36 38.21" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
+        <path d="M72 174 V193 C73 212 181 212 182 193V174Z" fill="url(#arm)" stroke="#153A5D" stroke-width="2.6"/>
+        <ellipse cx="127" cy="174" rx="55" ry="12" fill="url(#metal)" stroke="#153A5D" stroke-width="2.5"/>
+        <path d="M86 177L92 120Q97 101 125 107L168 121L176 177Z" fill="url(#arm)" stroke="#153A5D" stroke-width="3"/>
+        <g transform="translate(72 113) rotate(0) scale(1)">
+          <rect x="0" y="0" width="49" height="57" rx="4" fill="url(#dark)" stroke="#09264D" stroke-width="2.5"/>
+          <rect x="-7" y="7" width="63" height="6" rx="1" fill="url(#metal)" stroke="#09264D" stroke-width="1.8"/>
+          <rect x="6" y="25.080000000000002" width="37" height="22.8" rx="2" fill="#186F92" stroke="#09264D" stroke-width="1"/>
+          <path d="M12 30.21L36 30.21" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 34.21L36 34.21" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 38.21L36 38.21" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
         </g>
-        <g transform="translate(138 113)">
-          <rect x="0" y="0" rx="4" width="50" height="58" fill="url(#dark)" stroke="#09264d" stroke-width="2.5"/>
-          <rect x="-7" y="7" rx="1" width="64" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.8"/>
-          <rect x="6" y="25.52" rx="2" width="38" height="23.2" fill="#186f92" stroke="#09264d" stroke-width="1"/>
-          <path d="M12 30.74L37 30.74" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 34.74L37 34.74" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 38.74L37 38.74" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
+        <g transform="translate(138 113) rotate(0) scale(1)">
+          <rect x="0" y="0" width="50" height="58" rx="4" fill="url(#dark)" stroke="#09264D" stroke-width="2.5"/>
+          <rect x="-7" y="7" width="64" height="6" rx="1" fill="url(#metal)" stroke="#09264D" stroke-width="1.8"/>
+          <rect x="6" y="25.52" width="38" height="23.200000000000003" rx="2" fill="#186F92" stroke="#09264D" stroke-width="1"/>
+          <path d="M12 30.740000000000002L37 30.740000000000002" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 34.74L37 34.74" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 38.74L37 38.74" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
         </g>
-        <g transform="translate(116 113) rotate(-40.2852)">
-          <rect x="-6.5" y="-6.5" rx="6.5" width="150.64" height="13" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -4.55L132.64 -4.55" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <g transform="translate(116 113) rotate(-40.28524548129506) scale(1)">
+          <rect x="-6.5" y="-6.5" width="150.64446955835166" height="13" rx="6.5" fill="url(#metal)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -4.55L132.64446955835166 -4.55" fill="none" stroke="#C6F2F6" stroke-width="2"/>
         </g>
-        <g transform="translate(222 24) rotate(14.4703)">
-          <rect x="-6" y="-6" rx="6" width="172.08" height="12" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -4.2L155.08 -4.2" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <g transform="translate(222 24) rotate(14.470294100065887) scale(1)">
+          <rect x="-6.0" y="-6.0" width="172.0781059358212" height="12" rx="6.0" fill="url(#metal)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -4.199999999999999L155.0781059358212 -4.199999999999999" fill="none" stroke="#C6F2F6" stroke-width="2"/>
         </g>
-        <g transform="translate(128 138) rotate(-37.9477)">
-          <rect x="-17.5" y="-17.5" rx="17.5" width="173.22" height="35" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -12.25L133.22 -12.25" fill="none" stroke="#c6f2f6" stroke-width="2"/>
-          <rect x="33.17" y="-6.65" rx="5.95" width="71.88" height="13.3" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
-          <circle cx="19.35" cy="0" r="3.8" fill="#153a5d"/>
-          <circle cx="118.87" cy="0" r="3.8" fill="#153a5d"/>
+        <g transform="translate(128 138) rotate(-37.94769399215881) scale(1)">
+          <rect x="-17.5" y="-17.5" width="173.2244551445221" height="35" rx="17.5" fill="url(#arm)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -12.25L133.2244551445221 -12.25" fill="none" stroke="#C6F2F6" stroke-width="2"/>
+          <rect x="33.1738692346853" y="-6.65" width="71.8767166751515" height="13.3" rx="5.95" fill="#D6EAF3" stroke="#153A5D" stroke-width="1.6"/>
+          <circle cx="19.351423720233097" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
+          <circle cx="118.873031424289" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
         </g>
-        <g transform="translate(237 53) rotate(13.9457)">
-          <rect x="-16.5" y="-16.5" rx="16.5" width="186.53" height="33" fill="url(#arm)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -11.55L148.53 -11.55" fill="none" stroke="#c6f2f6" stroke-width="2"/>
-          <rect x="36.85" y="-6.27" rx="5.61" width="79.83" height="12.54" fill="#d6eaf3" stroke="#153a5d" stroke-width="1.6"/>
-          <circle cx="21.49" cy="0" r="3.8" fill="#153a5d"/>
-          <circle cx="132.03" cy="0" r="3.8" fill="#153a5d"/>
+        <g transform="translate(237 53) rotate(13.945728883647217) scale(1)">
+          <rect x="-16.5" y="-16.5" width="186.52524222420234" height="33" rx="16.5" fill="url(#arm)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -11.549999999999999L148.52524222420234 -11.549999999999999" fill="none" stroke="#C6F2F6" stroke-width="2"/>
+          <rect x="36.84605813380856" y="-6.2700000000000005" width="79.83312595658522" height="12.540000000000001" rx="5.61" fill="#D6EAF3" stroke="#153A5D" stroke-width="1.6"/>
+          <circle cx="21.49353391138833" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
+          <circle cx="132.031708312814" cy="0" r="3.8" fill="#153A5D" stroke="none" stroke-width="2"/>
         </g>
-        <g transform="translate(175 133) rotate(-56.9566)">
-          <rect x="-5.5" y="-5.5" rx="5.5" width="133.87" height="11" fill="url(#cyan)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -3.85L117.87 -3.85" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <g transform="translate(175 133) rotate(-56.95658424314914) scale(1)">
+          <rect x="-5.5" y="-5.5" width="133.87391912037316" height="11" rx="5.5" fill="url(#cyan)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -3.8499999999999996L117.87391912037315 -3.8499999999999996" fill="none" stroke="#C6F2F6" stroke-width="2"/>
         </g>
-        <g transform="translate(231 28) rotate(59.0362)">
-          <rect x="-5.5" y="-5.5" rx="5.5" width="40.15" height="11" fill="url(#cyan)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -3.85L24.15 -3.85" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <g transform="translate(231 28) rotate(59.03624346792648) scale(1)">
+          <rect x="-5.5" y="-5.5" width="40.1547594742265" height="11" rx="5.5" fill="url(#cyan)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -3.8499999999999996L24.154759474226502 -3.8499999999999996" fill="none" stroke="#C6F2F6" stroke-width="2"/>
         </g>
-        <g transform="translate(381 64) rotate(77.0054)">
-          <rect x="-7" y="-7" rx="7" width="40.68" height="14" fill="url(#metal)" stroke="#153a5d" stroke-width="2.8"/>
-          <path d="M5 -4.9L21.68 -4.9" fill="none" stroke="#c6f2f6" stroke-width="2"/>
+        <g transform="translate(381 64) rotate(77.0053832080835) scale(1)">
+          <rect x="-7.0" y="-7.0" width="40.68332812825267" height="14" rx="7.0" fill="url(#metal)" stroke="#153A5D" stroke-width="2.8"/>
+          <path d="M5 -4.8999999999999995L21.68332812825267 -4.8999999999999995" fill="none" stroke="#C6F2F6" stroke-width="2"/>
         </g>
-        <path d="M366 87H423V106H368Z" fill="url(#metal)" stroke="#153a5d" stroke-width="2"/>
-        <g transform="translate(389 59)">
-          <rect x="0" y="0" rx="4" width="39" height="35" fill="url(#dark)" stroke="#09264d" stroke-width="2.5"/>
-          <rect x="-7" y="7" rx="1" width="53" height="6" fill="url(#metal)" stroke="#09264d" stroke-width="1.8"/>
-          <rect x="6" y="15.4" rx="2" width="27" height="14" fill="#186f92" stroke="#09264d" stroke-width="1"/>
-          <path d="M12 18.55L26 18.55" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 22.55L26 22.55" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
-          <path d="M12 26.55L26 26.55" fill="none" stroke="#a7d8ec" stroke-width="1.2"/>
+        <path d="M366 87H423V106H368Z" fill="url(#metal)" stroke="#153A5D" stroke-width="2"/>
+        <g transform="translate(389 59) rotate(0) scale(1)">
+          <rect x="0" y="0" width="39" height="35" rx="4" fill="url(#dark)" stroke="#09264D" stroke-width="2.5"/>
+          <rect x="-7" y="7" width="53" height="6" rx="1" fill="url(#metal)" stroke="#09264D" stroke-width="1.8"/>
+          <rect x="6" y="15.4" width="27" height="14.0" rx="2" fill="#186F92" stroke="#09264D" stroke-width="1"/>
+          <path d="M12 18.55L26 18.55" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 22.55L26 22.55" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
+          <path d="M12 26.55L26 26.55" fill="none" stroke="#A7D8EC" stroke-width="1.2"/>
         </g>
-        <circle cx="126" cy="137" r="14" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="126" cy="137" r="7.56" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M122.08 137L129.92 137" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="236" cy="52" r="15" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="236" cy="52" r="8.1" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M231.8 52L240.2 52" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="386" cy="89" r="13" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="386" cy="89" r="7.02" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M382.36 89L389.64 89" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="116" cy="112" r="7" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="116" cy="112" r="3.78" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M114.04 112L117.96 112" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="221" cy="24" r="7" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="221" cy="24" r="3.78" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M219.04 24L222.96 24" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="379" cy="65" r="7" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="379" cy="65" r="3.78" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M377.04 65L380.96 65" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="173" cy="134" r="7" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="173" cy="134" r="3.78" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M171.04 134L174.96 134" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <circle cx="244" cy="28" r="6" fill="url(#metal)" stroke="#09264d" stroke-width="2"/>
-        <circle cx="244" cy="28" r="3.24" fill="#ffffff" stroke="#09264d" stroke-width="1.8"/>
-        <path d="M242.32 28L245.68 28" fill="none" stroke="#09264d" stroke-width="1.5"/>
-        <path d="M390 106 L377 128 V161 H388V133 L405 111ZM419 106 L436 128 V161 H425 V134 L406 111Z" fill="url(#arm)" stroke="#09264d" stroke-width="2.6"/>
-        <rect x="384" y="143" width="6" height="18" fill="#153a5d"/>
-        <rect x="424" y="143" width="6" height="18" fill="#153a5d"/>
-        <circle cx="396" cy="112" r="4" fill="#153a5d"/>
-        <circle cx="416" cy="112" r="4" fill="#153a5d"/>
-        <path d="M165 153C225 187 232 106 269 93S356 104 401 83" fill="none" stroke="#0b4579" stroke-width="3.3"/>
-        <path d="M165 158C225 192 233 111 269 98S355 109 401 88" fill="none" stroke="#b77334" stroke-width="2.4"/>
+        <circle cx="126" cy="137" r="14" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="126" cy="137" r="7.5600000000000005" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M122.08 137L129.92 137" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="236" cy="52" r="15" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="236" cy="52" r="8.100000000000001" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M231.8 52L240.2 52" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="386" cy="89" r="13" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="386" cy="89" r="7.0200000000000005" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M382.36 89L389.64 89" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="116" cy="112" r="7" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="116" cy="112" r="3.7800000000000002" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M114.04 112L117.96 112" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="221" cy="24" r="7" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="221" cy="24" r="3.7800000000000002" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M219.04 24L222.96 24" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="379" cy="65" r="7" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="379" cy="65" r="3.7800000000000002" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M377.04 65L380.96 65" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="173" cy="134" r="7" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="173" cy="134" r="3.7800000000000002" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M171.04 134L174.96 134" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <circle cx="244" cy="28" r="6" fill="url(#metal)" stroke="#09264D" stroke-width="2"/>
+        <circle cx="244" cy="28" r="3.24" fill="#ffffff" stroke="#09264D" stroke-width="1.8"/>
+        <path d="M242.32 28L245.68 28" fill="none" stroke="#09264D" stroke-width="1.5"/>
+        <path d="M390 106 L377 128 V161 H388V133 L405 111ZM419 106 L436 128 V161 H425 V134 L406 111Z" fill="url(#arm)" stroke="#09264D" stroke-width="2.6"/>
+        <rect x="384" y="143" width="6" height="18" rx="0" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <rect x="424" y="143" width="6" height="18" rx="0" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <circle cx="396" cy="112" r="4" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <circle cx="416" cy="112" r="4" fill="#153A5D" stroke="none" stroke-width="2"/>
+        <path d="M165 153C225 187 232 106 269 93S356 104 401 83" fill="none" stroke="#0B4579" stroke-width="3.3"/>
+        <path d="M165 158C225 192 233 111 269 98S355 109 401 88" fill="none" stroke="#B77334" stroke-width="2.4"/>
       </g>
       <g transform="translate(170 208) scale(0.42)">
-        <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-        <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-        <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-        <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-        <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+        <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+        <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+        <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+        <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+        <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
       </g>
-      <text class="t fett" x="23" y="40" font-size="20.5">Logitech C270</text>
-      <text class="t blau" x="23" y="65" font-size="19.8">USB zum Mac</text>
-      <text class="t fett petrol" x="294" y="89" font-size="18.8">senkrecht</text>
-      <text class="t fett blau" x="18" y="185" font-size="18.5">Prüffeld</text>
+      <text x="23" y="40" font-family="Arial, Liberation Sans, sans-serif" font-size="20.5" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-006">Logitech C270</text>
+      <text x="23" y="65" font-family="Arial, Liberation Sans, sans-serif" font-size="19.8" font-weight="400" fill="#104776" text-anchor="start" id="Beschriftung-007">USB zum Mac</text>
+      <text x="294" y="89" font-family="Arial, Liberation Sans, sans-serif" font-size="18.8" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-008">senkrecht</text>
+      <text x="18" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="18.5" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-009">Prüffeld</text>
     </g>
-    <text class="t fett mitte" x="304" y="323" font-size="24">Die C270 blickt senkrecht nach unten.</text>
-    <text class="t mitte" x="304" y="352" font-size="23">Der Ausleger ist rechts am Tisch befestigt.</text>
-    <rect x="15" y="370" rx="9" width="578" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="304" y="398.98" font-size="22">Haltearm und Kabel aus dem Fahrweg halten.</text>
+    <text x="304" y="323" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-010">Die C270 blickt senkrecht nach unten.</text>
+    <text x="304" y="352" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-011">Nach jedem Umbau Blatt 22 neu einmessen.</text>
+    <rect x="15" y="370" width="578" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304.0" y="398.98" font-family="Arial, Liberation Sans, sans-serif" font-size="22.0" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-012">Höhe H und Lotpunkt C neu bestimmen.</text>
   </g>
-  <g id="Abschnitt-5-2" inkscape:groupmode="layer" inkscape:label="5.2 Feldkoordinaten" transform="translate(656 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">5.2</text>
-    <text class="t fett" x="79" y="46" font-size="31">Feldkoordinaten</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 9–10, 22</text>
-    <rect x="15" y="70" rx="9" width="578" height="217" fill="url(#mint)"/>
-    <rect x="130" y="78" rx="6" width="345" height="200" fill="#ffffff" stroke="#399dc5" stroke-width="1.6"/>
-    <rect x="171.6" y="87.6" width="34.8" height="34.8" fill="#ffffff"/>
-    <rect x="174.5" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <text class="t fett" x="214" y="111" font-size="18">ID 0</text>
-    <rect x="399.6" y="87.6" width="34.8" height="34.8" fill="#ffffff"/>
-    <rect x="402.5" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="90.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="95.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="100.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="105" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="109.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="114.67" width="5.13" height="5.13" fill="#09264d"/>
-    <text class="t fett" x="348" y="111" font-size="18">ID 1</text>
-    <rect x="399.6" y="215.6" width="34.8" height="34.8" fill="#ffffff"/>
-    <rect x="402.5" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="402.5" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="407.33" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="412.17" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="417" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="421.83" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="426.67" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <text class="t fett" x="348" y="239" font-size="18">ID 2</text>
-    <rect x="171.6" y="215.6" width="34.8" height="34.8" fill="#ffffff"/>
-    <rect x="174.5" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="218.5" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="223.33" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="228.17" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="233" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="237.83" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="174.5" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="179.33" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="184.17" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="189" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="193.83" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <rect x="198.67" y="242.67" width="5.13" height="5.13" fill="#09264d"/>
-    <text class="t fett" x="214" y="239" font-size="18">ID 3</text>
-    <path d="M222 200L232 200" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M227 195L227 205" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M374 200L384 200" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M379 195L379 205" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M298 171.5L308 171.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M303 166.5L303 176.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M241 133.5L251 133.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M246 128.5L246 138.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M355 133.5L365 133.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M360 128.5L360 138.5" stroke="#007b8a" stroke-width="2" fill="none"/>
-    <path d="M143 257L462 257" stroke="#104776" stroke-width="2" fill="none"/>
-    <path d="M462 257 l-8.02 4.08 L453.98 252.92 Z" stroke="#104776" stroke-width="1" fill="#104776"/>
-    <path d="M303 267L303 88" stroke="#104776" stroke-width="2" fill="none"/>
-    <path d="M303 88 l4.08 8.02 L298.92 96.02 Z" stroke="#104776" stroke-width="1" fill="#104776"/>
-    <text class="t fett blau" x="447" y="249" font-size="19">x</text>
-    <text class="t fett blau" x="312" y="104" font-size="19">y</text>
-    <text class="t fett mitte" x="303" y="323" font-size="24">Vier Marken bestimmen die Abbildung.</text>
-    <text class="t mitte" x="303" y="352" font-size="23">Fünf Kontrollkreuze prüfen den Fehler.</text>
-    <rect x="15" y="370" rx="9" width="578" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="304" y="398.81" font-size="21">Leerbild prüfen · Marken bei der Farbsuche ausblenden</text>
+  <g id="Abschnitt-5-2" transform="translate(656 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-013">5.2</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-014">Feldkoordinaten</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20.0" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-015">S. 9, 21–22</text>
+    <rect x="15" y="70" width="578" height="217" fill="url(#mint)" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="303" y="323" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-016">Markenmitten · x = ±120 mm, y = 160 / 25 mm</text>
+    <text x="303" y="352" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-017">K1–K5 nur prüfen · Lernziel maximal 2 mm</text>
+    <rect x="15" y="370" width="578" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <g id="Passpunkte-in-Millimetern">
+      <rect x="139" y="78" width="330" height="205" fill="white" rx="4" stroke="#3D9BBE"/>
+      <line x1="145" y1="266" x2="466" y2="266" stroke="#09264D" stroke-width="2"/>
+      <line x1="304" y1="276" x2="304" y2="87" stroke="#09264D" stroke-width="2"/>
+      <text x="455" y="261" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-018">+x</text>
+      <text x="322" y="102" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-019">+y</text>
+      <rect x="162.39999999999998" y="83.19999999999999" width="36" height="36" fill="#09264D" rx="0"/>
+      <rect x="168.39999999999998" y="89.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="174.39999999999998" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="180.39999999999998" y="89.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="180.39999999999998" y="101.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="180.39999999999998" y="107.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="186.39999999999998" y="89.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="186.39999999999998" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="186.39999999999998" y="101.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <text x="225.39999999999998" y="107.19999999999999" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-020">ID 0</text>
+      <rect x="409.6" y="83.19999999999999" width="36" height="36" fill="#09264D" rx="0"/>
+      <rect x="415.6" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="415.6" y="101.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="415.6" y="107.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="421.6" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="427.6" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="427.6" y="107.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="433.6" y="95.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <rect x="433.6" y="101.19999999999999" width="6" height="6" fill="white" rx="0"/>
+      <text x="382.6" y="107.19999999999999" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-021">ID 1</text>
+      <rect x="409.6" y="222.25" width="36" height="36" fill="#09264D" rx="0"/>
+      <rect x="415.6" y="246.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="421.6" y="246.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="427.6" y="228.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="427.6" y="234.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="427.6" y="240.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="433.6" y="228.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="433.6" y="234.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="433.6" y="246.25" width="6" height="6" fill="white" rx="0"/>
+      <text x="382.6" y="246.25" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-022">ID 2</text>
+      <rect x="162.39999999999998" y="222.25" width="36" height="36" fill="#09264D" rx="0"/>
+      <rect x="168.39999999999998" y="228.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="168.39999999999998" y="234.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="174.39999999999998" y="240.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="174.39999999999998" y="246.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="180.39999999999998" y="246.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="186.39999999999998" y="228.25" width="6" height="6" fill="white" rx="0"/>
+      <rect x="186.39999999999998" y="234.25" width="6" height="6" fill="white" rx="0"/>
+      <text x="225.39999999999998" y="246.25" font-family="Arial, Liberation Sans, sans-serif" font-size="18" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-023">ID 3</text>
+      <line x1="214.6" y1="204.2" x2="228.6" y2="204.2" stroke="#007C88" stroke-width="2"/>
+      <line x1="221.6" y1="197.2" x2="221.6" y2="211.2" stroke="#007C88" stroke-width="2"/>
+      <text x="243.6" y="210.2" font-family="Arial, Liberation Sans, sans-serif" font-size="16" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-024">K1</text>
+      <line x1="379.4" y1="204.2" x2="393.4" y2="204.2" stroke="#007C88" stroke-width="2"/>
+      <line x1="386.4" y1="197.2" x2="386.4" y2="211.2" stroke="#007C88" stroke-width="2"/>
+      <text x="408.4" y="210.2" font-family="Arial, Liberation Sans, sans-serif" font-size="16" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-025">K2</text>
+      <line x1="297.0" y1="173.3" x2="311.0" y2="173.3" stroke="#007C88" stroke-width="2"/>
+      <line x1="304.0" y1="166.3" x2="304.0" y2="180.3" stroke="#007C88" stroke-width="2"/>
+      <text x="326.0" y="179.3" font-family="Arial, Liberation Sans, sans-serif" font-size="16" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-026">K3</text>
+      <line x1="235.2" y1="132.1" x2="249.2" y2="132.1" stroke="#007C88" stroke-width="2"/>
+      <line x1="242.2" y1="125.1" x2="242.2" y2="139.1" stroke="#007C88" stroke-width="2"/>
+      <text x="264.2" y="138.1" font-family="Arial, Liberation Sans, sans-serif" font-size="16" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-027">K4</text>
+      <line x1="358.8" y1="132.1" x2="372.8" y2="132.1" stroke="#007C88" stroke-width="2"/>
+      <line x1="365.8" y1="125.1" x2="365.8" y2="139.1" stroke="#007C88" stroke-width="2"/>
+      <text x="387.8" y="138.1" font-family="Arial, Liberation Sans, sans-serif" font-size="16" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-028">K5</text>
+      <rect x="15" y="381" width="578" height="36" fill="#FFECC9" rx="9"/>
+    </g>
+    <text x="304.0" y="398.81" font-family="Arial, Liberation Sans, sans-serif" font-size="21.0" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-029">±125 mm passt nicht · sichern und neu kalibrieren.</text>
   </g>
-  <g id="Abschnitt-5-3" inkscape:groupmode="layer" inkscape:label="5.3 Lot und Drehachse" transform="translate(1288 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">5.3</text>
-    <text class="t fett" x="79" y="46" font-size="31">Lot und Drehachse</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 21, 23</text>
-    <rect x="15" y="70" rx="9" width="578" height="217" fill="url(#blau)"/>
-    <rect x="44" y="84" rx="5" width="219" height="157" fill="#ffffff" stroke="#399dc5" stroke-width="1.6"/>
+  <g id="Abschnitt-5-3" transform="translate(1288 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-030">5.3</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-031">Lot und Drehachse</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-032">S. 21, 23</text>
+    <rect x="15" y="70" width="578" height="217" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
+    <rect x="44" y="84" width="219" height="157" fill="#FFFFFF" rx="5" stroke="#399DC5" stroke-width="1.6"/>
     <path d="M153 85L153 276" stroke="#315776" stroke-width="1.7" fill="none" stroke-dasharray="4 4"/>
     <path d="M45 226L262 226" stroke="#104776" stroke-width="1.8" fill="none"/>
-    <text class="t fett blau" x="53" y="217" font-size="18">y = 0</text>
-    <path d="M151.08 244.87L163.29 165.84" stroke="#315776" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
-    <circle cx="151.08" cy="244.87" r="7" fill="#09264d" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="163.29" cy="165.84" r="7" fill="#007b8a" stroke="#ffffff" stroke-width="2"/>
-    <text class="t fett petrol" x="176.29" y="170.84" font-size="23">C</text>
-    <text class="t fett" x="124.08" y="254.87" font-size="23">B</text>
-    <text class="t fett blau" x="284" y="111" font-size="22.5">GitHub · Dezember 2026</text>
-    <text class="t fett petrol" x="284" y="148" font-size="22">Kameralot C in mm</text>
-    <text class="t" x="284" y="177" font-size="23">(13,9 | 81,3)</text>
-    <text class="t fett" x="284" y="217" font-size="22">Drehachse B in mm</text>
-    <text class="t" x="284" y="246" font-size="23">(−2,6 | −25,5)</text>
-    <text class="t fett mitte" x="303" y="323" font-size="24">Abstand im Beispiel rund 108,1 mm</text>
-    <text class="t mitte" x="303" y="352" font-size="23">Die Blickrichtung allein legt C nicht fest.</text>
-    <rect x="15" y="370" rx="9" width="578" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="304" y="399.32" font-size="23">Nach dem Umsetzen H und C neu messen.</text>
+    <text x="53" y="217" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-033">y = 0</text>
+    <path d="M151.076 244.87L163.286 165.838" stroke="#315776" stroke-width="2.4" fill="none" stroke-dasharray="6 4"/>
+    <circle cx="151.076" cy="244.87" r="7" fill="#09264D" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="163.286" cy="165.838" r="7" fill="#007B8A" stroke="#FFFFFF" stroke-width="2"/>
+    <text x="176.286" y="170.838" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-034">C</text>
+    <text x="124.076" y="254.87" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-035">B</text>
+    <text x="284" y="111" font-family="Arial, Liberation Sans, sans-serif" font-size="22.5" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-036">Frühere Kameralage</text>
+    <text x="284" y="148" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-037">Kameralot C in mm</text>
+    <text x="284" y="177" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-038">(13,9 | 81,3)</text>
+    <text x="284" y="217" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-039">Drehachse B in mm</text>
+    <text x="284" y="246" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-040">(−2,6 | −25,5)</text>
+    <text x="303" y="323" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-041">Abstand im Beispiel rund 108,1 mm</text>
+    <text x="303" y="352" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-042">Senkrecht bedeutet nicht C = B.</text>
+    <rect x="15" y="370" width="578" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304.0" y="399.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-043">B separat über Marker 10 kontrollieren.</text>
   </g>
-  <g id="Abschnitt-5-4" inkscape:groupmode="layer" inkscape:label="5.4 Höhe des Bildpunkts" transform="translate(24 609)">
-    <rect x="0" y="0" rx="14" width="921" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">5.4</text>
-    <text class="t fett" x="79" y="46" font-size="31">Höhe des Bildpunkts</text>
-    <text class="t fett ende blau" x="902" y="44" font-size="20">S. 9, 23</text>
-    <rect x="15" y="70" rx="9" width="891" height="220" fill="url(#mint)"/>
-    <path d="M43 245L327 245" stroke="#09264d" stroke-width="2.7" fill="none"/>
-    <rect x="83" y="91" rx="10" width="67" height="23" fill="url(#dark)"/>
-    <rect x="105" y="114" rx="2" width="23" height="8" fill="#007b8a"/>
+  <g id="Abschnitt-5-4" transform="translate(24 609)">
+    <rect x="0" y="0" width="921" height="424" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-044">5.4</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-045">Höhe des Bildpunkts</text>
+    <text x="902" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-046">S. 9, 23</text>
+    <rect x="15" y="70" width="891" height="220" fill="url(#mint)" rx="9" stroke="none" stroke-width="1.6"/>
+    <path d="M43 245L327 245" stroke="#09264D" stroke-width="2.7" fill="none"/>
+    <rect x="83" y="91" width="67" height="23" fill="url(#dark)" rx="10" stroke="none" stroke-width="1.6"/>
+    <rect x="105" y="114" width="23" height="8" fill="#007B8A" rx="2" stroke="none" stroke-width="1.6"/>
     <path d="M116 122L116 245" stroke="#315776" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
-    <path d="M64 122L64 245" stroke="#007b8a" stroke-width="2.3" fill="none"/>
-    <path d="M64 245 l-4.08 -8.02 L68.08 236.98 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <path d="M64 122 l4.08 8.02 L59.92 130.02 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <text class="t fett petrol" x="40" y="193" font-size="21">H</text>
+    <path d="M64 122L64 245" stroke="#007B8A" stroke-width="2.3" fill="none"/>
+    <path d="M64 245 l-4.075976568411615 -8.024114593757961 L68.07597656841162 236.97588540624204 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <path d="M64 122 l4.075976568411612 8.024114593757961 L59.92402343158838 130.02411459375796 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <text x="40" y="193" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-047">H</text>
     <g transform="translate(232 245) scale(0.87)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <path d="M116 122L232 178" stroke="#007b8a" stroke-width="2.7" fill="none"/>
-    <path d="M232 178L371 245" stroke="#007b8a" stroke-width="2.25" fill="none" stroke-dasharray="4 5"/>
-    <path d="M327 245L385 245" stroke="#09264d" stroke-width="2.7" fill="none"/>
-    <path d="M232 178L232 245" stroke="#09264d" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
-    <circle cx="232" cy="178" r="4.5" fill="#d91537" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="116" cy="245" r="5" fill="#09264d"/>
-    <text class="t fett mitte" x="116" y="271" font-size="20">C</text>
-    <circle cx="232" cy="245" r="5" fill="#d91537"/>
-    <text class="t fett mitte signal" x="232" y="271" font-size="20">Q</text>
-    <circle cx="371" cy="245" r="5" fill="#007b8a"/>
-    <text class="t fett mitte petrol" x="371" y="271" font-size="20">P</text>
-    <text class="t fett" x="409" y="104" font-size="23">Annahmen zur Höhe h</text>
-    <text class="t fett petrol" x="410" y="146" font-size="22">0 mm</text>
-    <text class="t" x="498" y="146" font-size="21">Fußpunkt auf dem Blatt</text>
-    <text class="t fett petrol" x="410" y="185" font-size="22">12 mm</text>
-    <text class="t" x="498" y="185" font-size="21">Farbschwerpunkt im Detektor</text>
-    <text class="t fett petrol" x="410" y="224" font-size="22">24 mm</text>
-    <text class="t" x="498" y="224" font-size="21">Handklick auf die Kegeloberseite</text>
-    <text class="t fett petrol" x="410" y="263" font-size="22">53 mm</text>
-    <text class="t" x="498" y="263" font-size="21">Marker 10 bei 16 mm Greifhöhe</text>
-    <text class="t fett mitte" x="461" y="334" font-size="29">Q = C + (P − C) · (1 − h/H)</text>
-    <rect x="15" y="360" rx="9" width="891" height="43" fill="#dbf5f1"/>
-    <text class="t fett mitte petrol" x="460.5" y="388.98" font-size="22">P ist die Tischprojektion. Q liegt unter dem Bildpunkt am Kegel.</text>
+    <path d="M116 122L232 178" stroke="#007B8A" stroke-width="2.7" fill="none"/>
+    <path d="M232 178L371 245" stroke="#007B8A" stroke-width="2.25" fill="none" stroke-dasharray="4 5"/>
+    <path d="M327 245L385 245" stroke="#09264D" stroke-width="2.7" fill="none"/>
+    <path d="M232 178L232 245" stroke="#09264D" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+    <circle cx="232" cy="178" r="4.5" fill="#D91537" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="116" cy="245" r="5" fill="#09264D" stroke="none" stroke-width="2"/>
+    <text x="116" y="271" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-048">C</text>
+    <circle cx="232" cy="245" r="5" fill="#D91537" stroke="none" stroke-width="2"/>
+    <text x="232" y="271" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#D91537" text-anchor="middle" id="Beschriftung-049">Q</text>
+    <circle cx="371" cy="245" r="5" fill="#007B8A" stroke="none" stroke-width="2"/>
+    <text x="371" y="271" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-050">P</text>
+    <text x="409" y="104" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-051">Annahmen zur Höhe h</text>
+    <text x="410" y="146" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-052">0 mm</text>
+    <text x="498" y="146" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-053">Fußpunkt auf dem Blatt</text>
+    <text x="410" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-054">12 mm</text>
+    <text x="498" y="185" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-055">Farbschwerpunkt im Detektor</text>
+    <text x="410" y="224" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-056">24 mm</text>
+    <text x="498" y="224" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-057">Handklick auf die Kegeloberseite</text>
+    <text x="410" y="263" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-058">53 mm</text>
+    <text x="498" y="263" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-059">Marker 10 bei 16 mm Greifhöhe</text>
+    <text x="461" y="334" font-family="Arial, Liberation Sans, sans-serif" font-size="29" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-060">Q = C + (P − C) · (1 − h/H)</text>
+    <rect x="15" y="360" width="891" height="43" fill="#DBF5F1" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="460.5" y="388.98" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-061">P ist die Tischprojektion. Q liegt unter dem Bildpunkt am Kegel.</text>
   </g>
-  <g id="Abschnitt-5-5" inkscape:groupmode="layer" inkscape:label="5.5 Beispielrechnung mit GitHub-Werten" transform="translate(969 609)">
-    <rect x="0" y="0" rx="14" width="927" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">5.5</text>
-    <text class="t fett" x="79" y="46" font-size="31">Beispielrechnung mit GitHub-Werten</text>
-    <text class="t fett ende blau" x="908" y="44" font-size="20">S. 23</text>
-    <rect x="15" y="70" rx="9" width="897" height="220" fill="url(#blau)"/>
-    <text class="t fett mitte blau" x="464" y="108" font-size="23">Tischprojektion P = (60 | 137) mm   ·   Kamerahöhe H = 498,8 mm</text>
-    <rect x="34" y="133" rx="8" width="860" height="60" fill="#ffffff"/>
-    <text class="t fett" x="54" y="169" font-size="23">Detektor · 12 mm</text>
-    <text class="t" x="298" y="169" font-size="23">Q = (58,89 | 135,66) mm</text>
-    <path d="M603 161L669 161" stroke="#007b8a" stroke-width="10" fill="none"/>
-    <text class="t fett petrol" x="763" y="169" font-size="23">1,74 mm</text>
-    <rect x="34" y="208" rx="8" width="860" height="60" fill="#ffffff"/>
-    <text class="t fett" x="54" y="244" font-size="23">Oberseite · 24 mm</text>
-    <text class="t" x="298" y="244" font-size="23">Q = (57,78 | 134,32) mm</text>
+  <g id="Abschnitt-5-5" transform="translate(969 609)">
+    <rect x="0" y="0" width="927" height="424" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-062">5.5</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-063">Beispielrechnung mit GitHub-Werten</text>
+    <text x="908" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-064">S. 23</text>
+    <rect x="15" y="70" width="897" height="220" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="464" y="108" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#104776" text-anchor="middle" id="Beschriftung-065">Tischprojektion P = (60 | 137) mm   ·   Kamerahöhe H = 498,8 mm</text>
+    <rect x="34" y="133" width="860" height="60" fill="#FFFFFF" rx="8" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-066">Detektor · 12 mm</text>
+    <text x="298" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-067">Q = (58,89 | 135,66) mm</text>
+    <path d="M603 161L669 161" stroke="#007B8A" stroke-width="10" fill="none"/>
+    <text x="763" y="169" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-068">1,74 mm</text>
+    <rect x="34" y="208" width="860" height="60" fill="#FFFFFF" rx="8" stroke="none" stroke-width="1.6"/>
+    <text x="54" y="244" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-069">Oberseite · 24 mm</text>
+    <text x="298" y="244" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="400" fill="#09264D" text-anchor="start" id="Beschriftung-070">Q = (57,78 | 134,32) mm</text>
     <path d="M603 236L735 236" stroke="#104776" stroke-width="10" fill="none"/>
-    <text class="t fett blau" x="763" y="244" font-size="23">3,48 mm</text>
-    <text class="t fett mitte" x="464" y="335" font-size="24">Die Balken zeigen den Abstand zwischen P und Q.</text>
-    <rect x="15" y="360" rx="9" width="897" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="463.5" y="388.98" font-size="22">Die Höhenkorrektur nur einmal anwenden.</text>
+    <text x="763" y="244" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-071">3,48 mm</text>
+    <text x="464" y="335" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-072">Die Balken zeigen den Abstand zwischen P und Q.</text>
+    <rect x="15" y="360" width="897" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="463.5" y="388.98" font-family="Arial, Liberation Sans, sans-serif" font-size="22.0" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-073">Detektorausgaben sind bereits höhenkorrigiert.</text>
   </g>
-  <g id="Verbinder" inkscape:groupmode="layer" inkscape:label="Verbinder">
-    <path d="M632 189L656 189" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="656" cy="189" r="6" fill="#d91537"/>
-    <path d="M1264 189L1288 189" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="1288" cy="189" r="6" fill="#d91537"/>
-    <path d="M945 645L969 645" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="969" cy="645" r="6" fill="#d91537"/>
-  </g>
-  <g id="Quellen" inkscape:groupmode="layer" inkscape:label="Quellen">
-    <text class="t grau" x="27" y="1062" font-size="18">Quellen  ·  Werkstattfoto  ·  GitHub 4ecfa8c, config/waveshare_4dof.yaml und vision/peg_detector.py  ·  Schematische Höhen, frühere Kalibrierung.</text>
-    <text class="t ende grau" x="1892" y="1062" font-size="18">Seitenangaben beziehen sich auf das Laborheft.</text>
+  <path d="M632 189L656 189" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="656" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M1264 189L1288 189" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="1288" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M945 645L969 645" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="969" cy="645" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <g id="Quellen">
+    <text x="27" y="1062" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#315776" text-anchor="start" id="Beschriftung-074">Werkstattfoto  ·  GitHub 4ecfa8c, config/waveshare_4dof.yaml und vision/peg_detector.py  ·  Schematische Höhen, frühere Kalibrierung.</text>
+    <text x="1892" y="1062" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#315776" text-anchor="end" id="Beschriftung-075">Laborheft · Ausgabe 3   /   S. = Blatt im Laborheft</text>
   </g>
 </svg>

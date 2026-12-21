@@ -6,7 +6,9 @@ Lizenzen dieses Repositorys
    templates/*.py, requirements.txt, Makefile, latex/Makefile, latex/*.lua,
    latex/*.py, latex/*.tex, latex/amr-code.theme, latex/fonts.conf,
    Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py und
-   Laborheft/**/*.py, Laborheft/Rechenhilfen/*.ipynb (Skripte und Notebook).
+   Laborheft/**/*.py, Laborheft/Rechenhilfen/*.ipynb, Laborheft/requirements.txt
+   und Laborheft/M5/Referenz/** (Skripte, Notebook, Referenzstand von Detektor
+   und YAML).
 
 2. Texte, Grafiken und Messdaten: Creative Commons Namensnennung 4.0
    International (CC BY 4.0)
@@ -16,9 +18,11 @@ Lizenzen dieses Repositorys
    Konstruktion-3D-Druck/** außer berechnen.py (Lernblatt als md und html,
    CAD-Modelle als .FCStd, .step und .3mf, Zeichnungen als PDF und SVG-Vorlage,
    FEM-Daten als .inp, .csv, .json und .npz) sowie Laborheft/** außer
-   Skripten und Notebook (START.md, SVG-Tafeln, Arbeitsmappe als .xlsx,
-   Druckvorlage ArUco-A4.pdf, Leerbild als PNG, Tabelle als CSV,
-   Simulationsprotokoll als JSON und PNG).
+   Skripten, Notebook, Referenzstand und Schriften (START.md,
+   Projektleitfaden, LaTeX-Quelltext des Laborhefts, SVG-Tafeln und ihr PDF,
+   Arbeitsmappe als .xlsx, Druckvorlagen als PDF, Leerbilder als PNG,
+   Tabellen und Messdaten als CSV, Prüfberichte, Simulationsprotokoll als
+   JSON und PNG).
    Lizenztext: https://creativecommons.org/licenses/by/4.0/legalcode.de
    Namensnennung: Jan Unger
 
@@ -32,6 +36,8 @@ Lizenzen dieses Repositorys
    OFL-Oswald.txt), DejaVu Sans/Serif – Bitstream-Vera-/Arev-Lizenz
    (LICENSE-DejaVu.txt), TeX Gyre Pagella – GUST Font License
    (GUST-FONT-LICENSE-TeXGyre.txt).
+   Ebenso in Laborheft/Laborheft/schriften/: IBM Plex Sans und DM Mono –
+   SIL Open Font License 1.1 (OFL-IBM-Plex-Sans.txt, OFL-DM-Mono.txt).
 
 5. doku/messungen/rc-servo-arm-3d.html enthält three.js (Copyright 2010-2023
    Three.js Authors, MIT-Lizenz); der Lizenzvermerk steht in der Datei.

@@ -1,286 +1,297 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
-  <title id="tit">Farben erkennen und Sortieren erklären</title>
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+  <title id="tit">Bilderkennung und Planung getrennt prüfen</title>
   <desc id="des">Getrennte Versuche zur Bildauswertung und zur Ablaufplanung. Die Simulation mit zwei Kegeln ist vom realen Versuch getrennt.</desc>
   <defs>
-    <style>
-.t{font-family:Arial,"Liberation Sans",Helvetica,sans-serif;fill:#09264d}
-.fett{font-weight:700}
-.mitte{text-anchor:middle}
-.ende{text-anchor:end}
-.gesperrt{letter-spacing:2.2px}
-.blau{fill:#104776}
-.petrol{fill:#007b8a}
-.signal{fill:#d91537}
-.wein{fill:#a10d2b}
-.ocker{fill:#99430a}
-.grau{fill:#315776}
-.weiss{fill:#ffffff}
-    </style>
     <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#eff9ff"/>
-      <stop offset="100%" stop-color="#d1eaf9"/>
+      <stop offset="0%" stop-color="#Eff9ff"/>
+      <stop offset="100%" stop-color="#D1EAF9"/>
     </linearGradient>
     <linearGradient id="mint" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ebfaf7"/>
-      <stop offset="100%" stop-color="#caeeea"/>
+      <stop offset="0%" stop-color="#EBFAF7"/>
+      <stop offset="100%" stop-color="#CAEEEA"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F5FE"/>
+      <stop offset="50%" stop-color="#91BFD3"/>
+      <stop offset="100%" stop-color="#517A9C"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557590"/>
+      <stop offset="50%" stop-color="#1D4262"/>
+      <stop offset="100%" stop-color="#0B2745"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7CD7EF"/>
+      <stop offset="50%" stop-color="#2389C5"/>
+      <stop offset="100%" stop-color="#166497"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#62D3D0"/>
+      <stop offset="50%" stop-color="#1099A2"/>
+      <stop offset="100%" stop-color="#006D84"/>
     </linearGradient>
     <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f82c46"/>
-      <stop offset="100%" stop-color="#ca0b2c"/>
+      <stop offset="0%" stop-color="#F82C46"/>
+      <stop offset="100%" stop-color="#CA0B2C"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5fcff"/>
+      <stop offset="100%" stop-color="#e1f3fc"/>
     </linearGradient>
     <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a20927"/>
-      <stop offset="33%" stop-color="#fa505d"/>
-      <stop offset="67%" stop-color="#d11638"/>
-      <stop offset="100%" stop-color="#820d26"/>
+      <stop offset="0%" stop-color="#A20927"/>
+      <stop offset="33%" stop-color="#FA505D"/>
+      <stop offset="67%" stop-color="#D11638"/>
+      <stop offset="100%" stop-color="#820D26"/>
     </linearGradient>
     <linearGradient id="Gruen" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#156e64"/>
-      <stop offset="33%" stop-color="#64dda9"/>
-      <stop offset="67%" stop-color="#22a77e"/>
-      <stop offset="100%" stop-color="#0c6e51"/>
+      <stop offset="0%" stop-color="#156E64"/>
+      <stop offset="33%" stop-color="#64DDA9"/>
+      <stop offset="67%" stop-color="#22A77E"/>
+      <stop offset="100%" stop-color="#0C6E51"/>
     </linearGradient>
     <linearGradient id="Blau" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#19568b"/>
-      <stop offset="33%" stop-color="#4ebafd"/>
-      <stop offset="67%" stop-color="#1975cd"/>
-      <stop offset="100%" stop-color="#103f78"/>
+      <stop offset="0%" stop-color="#19568B"/>
+      <stop offset="33%" stop-color="#4EBAFD"/>
+      <stop offset="67%" stop-color="#1975CD"/>
+      <stop offset="100%" stop-color="#103F78"/>
     </linearGradient>
     <linearGradient id="Gelb" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#c4870b"/>
-      <stop offset="33%" stop-color="#fff08a"/>
-      <stop offset="67%" stop-color="#fec535"/>
-      <stop offset="100%" stop-color="#b77705"/>
+      <stop offset="0%" stop-color="#C4870B"/>
+      <stop offset="33%" stop-color="#FFF08A"/>
+      <stop offset="67%" stop-color="#FEC535"/>
+      <stop offset="100%" stop-color="#B77705"/>
     </linearGradient>
     <linearGradient id="Lila" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#503589"/>
-      <stop offset="33%" stop-color="#a18be4"/>
-      <stop offset="67%" stop-color="#8557be"/>
+      <stop offset="33%" stop-color="#A18BE4"/>
+      <stop offset="67%" stop-color="#8557BE"/>
       <stop offset="100%" stop-color="#482779"/>
     </linearGradient>
     <linearGradient id="Schwarz" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0c1828"/>
-      <stop offset="33%" stop-color="#6b7e91"/>
-      <stop offset="67%" stop-color="#2b4052"/>
+      <stop offset="0%" stop-color="#0C1828"/>
+      <stop offset="33%" stop-color="#6B7E91"/>
+      <stop offset="67%" stop-color="#2B4052"/>
       <stop offset="100%" stop-color="#152039"/>
     </linearGradient>
   </defs>
-  <g id="Hintergrund" inkscape:groupmode="layer" inkscape:label="Hintergrund" sodipodi:insensitive="true">
-    <rect x="0" y="0" width="1920" height="1080" fill="#fcfeff"/>
+  <rect x="0" y="0" width="1920" height="1080" rx="0" fill="#FCFEFF" stroke="none" stroke-width="2"/>
+  <g id="Kopfzeile">
+    <text x="960" y="30" font-family="Arial, Liberation Sans, sans-serif" font-size="21.0" font-weight="700" text-anchor="middle" letter-spacing="2.2" fill="#104776" id="Beschriftung-000">PROJEKT 2   ·   WAVESHARE 17257   /   04 VON 06</text>
+    <text x="960" y="86" font-family="Arial, Liberation Sans, sans-serif" font-size="57.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-001">Bilderkennung und Planung getrennt prüfen</text>
+    <text x="960" y="131" font-family="Arial, Liberation Sans, sans-serif" font-size="34.0" font-weight="700" text-anchor="middle" letter-spacing="0" fill="#09264D" id="Beschriftung-002">Woran lässt sich prüfen, ob die KI beim Sortieren hilft?</text>
   </g>
-  <g id="Kopfzeile" inkscape:groupmode="layer" inkscape:label="Kopfzeile">
-    <text class="t fett mitte gesperrt blau" x="960" y="30" font-size="21">PROJEKT 2   ·   WAVESHARE 17257   /   04 VON 05</text>
-    <text class="t fett mitte" x="960" y="86" font-size="57">Farben erkennen und Sortieren erklären</text>
-    <text class="t fett mitte" x="960" y="131" font-size="34">Woran lässt sich prüfen, ob die KI beim Sortieren hilft?</text>
-  </g>
-  <g id="Abschnitt-4-1" inkscape:groupmode="layer" inkscape:label="4.1 Prüfsatz aufnehmen" transform="translate(24 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">4.1</text>
-    <text class="t fett" x="79" y="46" font-size="31">Prüfsatz aufnehmen</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 17</text>
-    <rect x="15" y="70" rx="9" width="578" height="179" fill="url(#blau)"/>
+  <g id="Abschnitt-4-1" transform="translate(24 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-003">4.1</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-004">Prüfsatz aufnehmen</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-005">S. 17</text>
+    <rect x="15" y="70" width="578" height="179" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
     <g transform="translate(62 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="62" y="221" font-size="19">Rot</text>
+    <text x="62" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-006">Rot</text>
     <g transform="translate(142 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gelb)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Gelb)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gelb)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Gelb)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="142" y="221" font-size="19">Gelb</text>
+    <text x="142" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-007">Gelb</text>
     <g transform="translate(222 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Lila)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Lila)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Lila)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Lila)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="222" y="221" font-size="19">Lila</text>
+    <text x="222" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-008">Lila</text>
     <g transform="translate(302 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Blau)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Blau)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="302" y="221" font-size="19">Blau</text>
+    <text x="302" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-009">Blau</text>
     <g transform="translate(382 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gruen)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Gruen)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Gruen)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Gruen)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="382" y="221" font-size="19">Grün</text>
+    <text x="382" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-010">Grün</text>
     <g transform="translate(462 183) scale(0.99)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Schwarz)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Schwarz)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Schwarz)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Schwarz)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="462" y="221" font-size="18.7">Schwarz</text>
-    <rect x="516" y="129" rx="6" width="52" height="55" fill="#ffffff" stroke="#104776" stroke-width="2" stroke-dasharray="5 6"/>
-    <text class="t fett mitte" x="542" y="221" font-size="19">Leer</text>
-    <text class="t fett mitte blau" x="304" y="97" font-size="22">Sechs Kegelfarben und ein leeres Feld</text>
-    <text class="t fett mitte" x="304" y="285" font-size="25">7 Klassen × 3 Lichtlagen × 5 Bilder</text>
-    <text class="t mitte" x="304" y="318" font-size="24" style="line-height:1.375"><tspan sodipodi:role="line" x="304" y="318">Deckenlicht, Schatten und Reflexe prüfen.</tspan><tspan sodipodi:role="line" x="304" y="351">Die richtige Klasse separat notieren.</tspan></text>
-    <rect x="15" y="369" rx="9" width="578" height="43" fill="#dbf5f1"/>
-    <text class="t fett mitte petrol" x="304" y="398.32" font-size="23">105 Testbilder · davon 15 ohne Kegel</text>
+    <text x="462" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="18.7" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-011">Schwarz</text>
+    <rect x="516" y="129" width="52" height="55" fill="#FFFFFF" rx="6" stroke="#104776" stroke-width="2" stroke-dasharray="5 6"/>
+    <text x="542" y="221" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-012">Leer</text>
+    <text x="304" y="97" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#104776" text-anchor="middle" id="Beschriftung-013">Sechs Kegelfarben und ein leeres Feld</text>
+    <text x="304" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="25" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-014">7 Klassen × 3 Lichtlagen × 5 Bilder</text>
+    <text x="304" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-015">L1 Decke · L2 Schatten · L3 Mischlicht</text>
+    <text x="304" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-016">Referenz vorab verdeckt protokollieren.</text>
+    <rect x="15" y="369" width="578" height="43" fill="#DBF5F1" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304.0" y="398.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-017">105 Testbilder · davon 15 ohne Kegel</text>
   </g>
-  <g id="Abschnitt-4-2" inkscape:groupmode="layer" inkscape:label="4.2 Dasselbe Bild prüfen" transform="translate(656 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">4.2</text>
-    <text class="t fett" x="79" y="46" font-size="31">Dasselbe Bild prüfen</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 10, 17</text>
-    <rect x="15" y="70" rx="9" width="578" height="179" fill="url(#mint)"/>
-    <rect x="34" y="98" rx="9" width="117" height="127" fill="#ffffff" stroke="#399dc5" stroke-width="1.6"/>
+  <g id="Abschnitt-4-2" transform="translate(656 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-018">4.2</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-019">Dasselbe Bild prüfen</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-020">S. 10, 17</text>
+    <rect x="15" y="70" width="578" height="179" fill="url(#mint)" rx="9" stroke="none" stroke-width="1.6"/>
+    <rect x="34" y="98" width="117" height="127" fill="#FFFFFF" rx="9" stroke="#399DC5" stroke-width="1.6"/>
     <g transform="translate(94 188) scale(0.95)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <text class="t fett mitte" x="92" y="213" font-size="18">Bild 07</text>
-    <rect x="209" y="82" rx="9" width="260" height="67" fill="#ffffff" stroke="#399dc5" stroke-width="1.6"/>
-    <text class="t fett mitte" x="339" y="108" font-size="22">OpenCV</text>
-    <text class="t mitte" x="339" y="134" font-size="19">Farbmaske und Kontur</text>
-    <path d="M151 161L179 161" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M179 161L179 115" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M179 115L207 115" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M207 115 l-9.81 4.98 L197.19 110.02 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <path d="M471 115L503 115" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M503 115 l-9.81 4.98 L493.19 110.02 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <rect x="506" y="88" rx="11" width="73" height="55" fill="#ffe4e6"/>
-    <text class="t fett mitte wein" x="542" y="123" font-size="21">Rot</text>
-    <rect x="209" y="171" rx="9" width="260" height="67" fill="#ffffff" stroke="#399dc5" stroke-width="1.6"/>
-    <text class="t fett mitte" x="339" y="197" font-size="22">Bild-Sprach-Modell</text>
-    <text class="t mitte" x="339" y="223" font-size="19">Fester Auftrag zum Bild</text>
-    <path d="M151 161L179 161" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M179 161L179 204" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M179 204L207 204" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M207 204 l-9.81 4.98 L197.19 199.02 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <path d="M471 204L503 204" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M503 204 l-9.81 4.98 L493.19 199.02 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <rect x="506" y="177" rx="11" width="73" height="55" fill="#ffe4e6"/>
-    <text class="t fett mitte wein" x="542" y="212" font-size="21">Rot</text>
-    <text class="t fett mitte" x="304" y="285" font-size="24">Beide Antworten mit der Referenz prüfen.</text>
-    <text class="t mitte" x="304" y="318" font-size="24" style="line-height:1.375"><tspan sodipodi:role="line" x="304" y="318">Neue Bilder für den Test zurückhalten.</tspan><tspan sodipodi:role="line" x="304" y="351">Pro Bild zählt die erste Antwort.</tspan></text>
-    <rect x="15" y="369" rx="9" width="578" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="304" y="398.32" font-size="23">„Unklar“ gilt als Fehler. „Leer“ ist eine Klasse.</text>
+    <text x="92" y="213" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-021">Bild 07</text>
+    <rect x="209" y="82" width="260" height="67" fill="#FFFFFF" rx="9" stroke="#399DC5" stroke-width="1.6"/>
+    <text x="339" y="108" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-022">OpenCV</text>
+    <text x="339" y="134" font-family="Arial, Liberation Sans, sans-serif" font-size="19.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-023">CLAHE, Maske, Kontur</text>
+    <path d="M151 161L179 161" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M179 161L179 115" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M179 115L207 115" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M207 115 l-9.807251170148618 4.981749139169751 L197.19274882985138 110.01825086083025 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <path d="M471 115L503 115" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M503 115 l-9.807251170148618 4.981749139169751 L493.1927488298514 110.01825086083025 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <rect x="506" y="88" width="73" height="55" fill="#FFE4E6" rx="11" stroke="none" stroke-width="1.6"/>
+    <text x="542" y="123" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#A10D2B" text-anchor="middle" id="Beschriftung-024">Rot</text>
+    <rect x="209" y="171" width="260" height="67" fill="#FFFFFF" rx="9" stroke="#399DC5" stroke-width="1.6"/>
+    <text x="339" y="197" font-family="Arial, Liberation Sans, sans-serif" font-size="22.0" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-025">Qwen3-VL lokal</text>
+    <text x="339" y="223" font-family="Arial, Liberation Sans, sans-serif" font-size="19.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-026">Gleiche Bilddatei</text>
+    <path d="M151 161L179 161" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M179 161L179 204" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M179 204L207 204" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M207 204 l-9.807251170148618 4.981749139169751 L197.19274882985138 199.01825086083025 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <path d="M471 204L503 204" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M503 204 l-9.807251170148618 4.981749139169751 L493.1927488298514 199.01825086083025 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <rect x="506" y="177" width="73" height="55" fill="#FFE4E6" rx="11" stroke="none" stroke-width="1.6"/>
+    <text x="542" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#A10D2B" text-anchor="middle" id="Beschriftung-027">Rot</text>
+    <text x="304" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-028">Ollama · qwen3-vl:8b-instruct</text>
+    <text x="304" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-029">Temperatur 0, Zeitlimit vorab festlegen.</text>
+    <text x="304" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-030">Nur die erste Antwort je Bild zählt.</text>
+    <rect x="15" y="369" width="578" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304.0" y="398.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-031">„Unklar“ gilt als Fehler. „Leer“ ist eine Klasse.</text>
   </g>
-  <g id="Abschnitt-4-3" inkscape:groupmode="layer" inkscape:label="4.3 Treffer vergleichen" transform="translate(1288 153)">
-    <rect x="0" y="0" rx="14" width="608" height="431" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">4.3</text>
-    <text class="t fett" x="79" y="46" font-size="31">Treffer vergleichen</text>
-    <text class="t fett ende blau" x="589" y="44" font-size="20">S. 18</text>
-    <rect x="15" y="70" rx="9" width="578" height="179" fill="url(#blau)"/>
-    <text class="t fett mitte blau" x="304" y="101" font-size="22">Beispiel mit 35 Bildern einer Lichtlage</text>
-    <text class="t fett" x="38" y="152" font-size="22">OpenCV</text>
-    <rect x="154" y="128" rx="5" width="305" height="30" fill="#ffffff"/>
-    <rect x="154" y="128" rx="5" width="261.43" height="30" fill="#104776"/>
-    <text class="t fett blau" x="476" y="152" font-size="23">30 / 35</text>
-    <text class="t fett" x="38" y="212" font-size="22">KI</text>
-    <rect x="154" y="188" rx="5" width="305" height="30" fill="#ffffff"/>
-    <rect x="154" y="188" rx="5" width="270.14" height="30" fill="#007b8a"/>
-    <text class="t fett petrol" x="476" y="212" font-size="23">31 / 35</text>
-    <text class="t fett mitte" x="304" y="285" font-size="24.5">27 Bilder erkennen beide richtig.</text>
-    <text class="t mitte" x="304" y="318" font-size="24" style="line-height:1.375"><tspan sodipodi:role="line" x="304" y="318">Nur OpenCV trifft 3, nur die KI trifft 4.</tspan><tspan sodipodi:role="line" x="304" y="351">Bei einem Bild liegen beide falsch.</tspan></text>
-    <rect x="15" y="369" rx="9" width="578" height="43" fill="#dbf5f1"/>
-    <text class="t fett mitte petrol" x="304" y="398.32" font-size="23">Vorsprung im Beispiel · 2,9 Prozentpunkte</text>
+  <g id="Abschnitt-4-3" transform="translate(1288 153)">
+    <rect x="0" y="0" width="608" height="431" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-032">4.3</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-033">Treffer vergleichen</text>
+    <text x="589" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-034">S. 18</text>
+    <rect x="15" y="70" width="578" height="179" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304" y="101" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#104776" text-anchor="middle" id="Beschriftung-035">Beispiel mit 35 Bildern einer Lichtlage</text>
+    <text x="38" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-036">OpenCV</text>
+    <rect x="154" y="128" width="305" height="30" fill="#FFFFFF" rx="5" stroke="none" stroke-width="1.6"/>
+    <rect x="154" y="128" width="261.42857142857144" height="30" fill="#104776" rx="5" stroke="none" stroke-width="1.6"/>
+    <text x="476" y="152" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#104776" text-anchor="start" id="Beschriftung-037">30 / 35</text>
+    <text x="38" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-038">KI</text>
+    <rect x="154" y="188" width="305" height="30" fill="#FFFFFF" rx="5" stroke="none" stroke-width="1.6"/>
+    <rect x="154" y="188" width="270.14285714285717" height="30" fill="#007B8A" rx="5" stroke="none" stroke-width="1.6"/>
+    <text x="476" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#007B8A" text-anchor="start" id="Beschriftung-039">31 / 35</text>
+    <text x="304" y="285" font-family="Arial, Liberation Sans, sans-serif" font-size="24.5" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-040">27 Bilder erkennen beide richtig.</text>
+    <text x="304" y="318" font-family="Arial, Liberation Sans, sans-serif" font-size="24" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-041">Nur OpenCV trifft 3, nur die KI trifft 4.</text>
+    <text x="304" y="351" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-042">Ein Bild ist bei beiden falsch. Differenz 2,9 Pp.</text>
+    <rect x="15" y="369" width="578" height="43" fill="#DBF5F1" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="304.0" y="398.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-043">Exakter McNemar-Test · p = 1 im Beispiel</text>
   </g>
-  <g id="Abschnitt-4-4" inkscape:groupmode="layer" inkscape:label="4.4 Planen und prüfen" transform="translate(24 609)">
-    <rect x="0" y="0" rx="14" width="953" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">4.4</text>
-    <text class="t fett" x="79" y="46" font-size="31">Planen und prüfen</text>
-    <text class="t fett ende blau" x="934" y="44" font-size="20">S. 11, 19</text>
-    <rect x="15" y="72" rx="9" width="923" height="156" fill="url(#mint)"/>
-    <rect x="32" y="88" rx="10" width="201" height="125" fill="#ffffff" stroke="#399dc5" stroke-width="1.3"/>
-    <text class="t fett mitte" x="132" y="120" font-size="23">OpenCV</text>
-    <text class="t mitte" x="132" y="153" font-size="21">erkennt Rot</text>
-    <text class="t fett mitte petrol" x="132" y="190" font-size="21">Kegel Nr. 1</text>
-    <path d="M236 150L258 150" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M258 150 l-8.02 4.08 L249.98 145.92 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <rect x="261" y="88" rx="10" width="201" height="125" fill="#ffffff" stroke="#399dc5" stroke-width="1.3"/>
-    <text class="t fett mitte" x="361" y="120" font-size="23">Planer</text>
-    <text class="t mitte" x="361" y="153" font-size="21">wählt ein Ziel</text>
-    <text class="t fett mitte petrol" x="361" y="190" font-size="21">links</text>
-    <path d="M465 150L487 150" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M487 150 l-8.02 4.08 L478.98 145.92 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <rect x="490" y="88" rx="10" width="201" height="125" fill="#ffffff" stroke="#399dc5" stroke-width="1.3"/>
-    <text class="t fett mitte" x="590" y="120" font-size="23">Prüfregeln</text>
-    <text class="t mitte" x="590" y="153" font-size="21">prüfen den Platz</text>
-    <text class="t fett mitte petrol" x="590" y="190" font-size="21">frei, erreichbar</text>
-    <path d="M694 150L716 150" stroke="#007b8a" stroke-width="3" fill="none"/>
-    <path d="M716 150 l-8.02 4.08 L707.98 145.92 Z" stroke="#007b8a" stroke-width="1" fill="#007b8a"/>
-    <rect x="719" y="88" rx="10" width="201" height="125" fill="#ffffff" stroke="#399dc5" stroke-width="1.3"/>
-    <text class="t fett mitte" x="819" y="120" font-size="23">Treiber</text>
-    <text class="t mitte" x="819" y="153" font-size="21">plant die Fahrt</text>
-    <text class="t fett mitte petrol" x="819" y="190" font-size="21">55 und 16 mm</text>
-    <text class="t fett mitte" x="477" y="264" font-size="25">Das Sprachmodell schlägt Kegel und Zielzone vor.</text>
-    <text class="t mitte" x="477" y="298" font-size="24" style="line-height:1.416667"><tspan sodipodi:role="line" x="477" y="298">Der Regelplaner verwendet eine feste Zuordnung.</tspan><tspan sodipodi:role="line" x="477" y="332">Im Protokoll Auswahl, Prüfgrund und Ausführung vergleichen.</tspan></text>
-    <rect x="15" y="360" rx="9" width="923" height="43" fill="#ffe4e6"/>
-    <text class="t fett mitte wein" x="476.5" y="389.32" font-size="23">Bei Verdeckung oder voller Zone keinen Kegel aufnehmen.</text>
+  <g id="Abschnitt-4-4" transform="translate(24 609)">
+    <rect x="0" y="0" width="953" height="424" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-044">4.4</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-045">Planen und prüfen</text>
+    <text x="934" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-046">S. 11, 19</text>
+    <rect x="15" y="72" width="923" height="156" fill="url(#mint)" rx="9" stroke="none" stroke-width="1.6"/>
+    <rect x="32" y="88" width="201" height="125" fill="#FFFFFF" rx="10" stroke="#399DC5" stroke-width="1.3"/>
+    <text x="132" y="120" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-047">OpenCV</text>
+    <text x="132" y="153" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-048">erkennt Rot</text>
+    <text x="132" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-049">Kegel Nr. 1</text>
+    <path d="M236 150L258 150" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M258 150 l-8.024114593757961 4.0759765684116145 L249.97588540624204 145.92402343158838 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <rect x="261" y="88" width="201" height="125" fill="#FFFFFF" rx="10" stroke="#399DC5" stroke-width="1.3"/>
+    <text x="361" y="120" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-050">Planer</text>
+    <text x="361" y="153" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-051">wählt ein Ziel</text>
+    <text x="361" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-052">links</text>
+    <path d="M465 150L487 150" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M487 150 l-8.024114593757961 4.0759765684116145 L478.975885406242 145.92402343158838 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <rect x="490" y="88" width="201" height="125" fill="#FFFFFF" rx="10" stroke="#399DC5" stroke-width="1.3"/>
+    <text x="590" y="120" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-053">Prüfregeln</text>
+    <text x="590" y="153" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-054">prüfen den Platz</text>
+    <text x="590" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-055">frei, erreichbar</text>
+    <path d="M694 150L716 150" stroke="#007B8A" stroke-width="3" fill="none"/>
+    <path d="M716 150 l-8.024114593757961 4.0759765684116145 L707.975885406242 145.92402343158838 Z" stroke="#007B8A" stroke-width="1" fill="#007B8A"/>
+    <rect x="719" y="88" width="201" height="125" fill="#FFFFFF" rx="10" stroke="#399DC5" stroke-width="1.3"/>
+    <text x="819" y="120" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-056">Treiber</text>
+    <text x="819" y="153" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-057">plant die Fahrt</text>
+    <text x="819" y="190" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" fill="#007B8A" text-anchor="middle" id="Beschriftung-058">55 und 16 mm</text>
+    <text x="477" y="264" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-059">Das Modell schlägt eine Objekt-ID und eine Zone vor.</text>
+    <text x="477" y="298" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-060">Der Regelplaner ordnet jeder Farbe eine feste Zone zu.</text>
+    <text x="477" y="332" font-family="Arial, Liberation Sans, sans-serif" font-size="24.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-061">Entscheider je Schritt in tool_call.backend_name prüfen.</text>
+    <rect x="15" y="360" width="923" height="43" fill="#FFE4E6" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="476.5" y="389.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="700" fill="#A10D2B" text-anchor="middle" id="Beschriftung-062">Drei Ablehnungen können den Regelplaner aktivieren.</text>
   </g>
-  <g id="Abschnitt-4-5" inkscape:groupmode="layer" inkscape:label="4.5 Simulation und Werkstatt" transform="translate(1001 609)">
-    <rect x="0" y="0" rx="14" width="895" height="424" fill="#ffffff" stroke="#399dc5" stroke-width="1.7"/>
-    <circle cx="39" cy="36" r="26" fill="url(#red)"/>
-    <text class="t fett mitte weiss" x="39" y="44" font-size="23">4.5</text>
-    <text class="t fett" x="79" y="46" font-size="31">Simulation und Werkstatt</text>
-    <text class="t fett ende blau" x="876" y="44" font-size="20">S. 12, 20, 24</text>
-    <rect x="15" y="72" rx="9" width="865" height="156" fill="url(#blau)"/>
-    <rect x="32" y="90" rx="10" width="272" height="119" fill="#ffffff"/>
-    <text class="t fett mitte" x="168" y="121" font-size="23">Links</text>
-    <text class="t fett mitte blau" x="168" y="189" font-size="22">Rot, Gelb, Lila</text>
-    <rect x="592" y="90" rx="10" width="272" height="119" fill="#ffffff"/>
-    <text class="t fett mitte" x="728" y="121" font-size="23">Rechts</text>
-    <text class="t fett mitte blau" x="728" y="189" font-size="22">Blau, Grün, Schwarz</text>
+  <g id="Abschnitt-4-5" transform="translate(1001 609)">
+    <rect x="0" y="0" width="895" height="424" fill="#FFFFFF" rx="14" stroke="#399DC5" stroke-width="1.7"/>
+    <circle cx="39" cy="36" r="26" fill="url(#red)" stroke="none" stroke-width="2"/>
+    <text x="39" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#FFFFFF" text-anchor="middle" id="Beschriftung-063">4.5</text>
+    <text x="79" y="46" font-family="Arial, Liberation Sans, sans-serif" font-size="31" font-weight="700" fill="#09264D" text-anchor="start" id="Beschriftung-064">Simulation und Werkstatt</text>
+    <text x="876" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#104776" text-anchor="end" id="Beschriftung-065">S. 12, 20, 24</text>
+    <rect x="15" y="72" width="865" height="156" fill="url(#blau)" rx="9" stroke="none" stroke-width="1.6"/>
+    <rect x="32" y="90" width="272" height="119" fill="#FFFFFF" rx="10" stroke="none" stroke-width="1.6"/>
+    <text x="168" y="121" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-066">Links</text>
+    <text x="168" y="189" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#104776" text-anchor="middle" id="Beschriftung-067">Rot, Gelb, Lila</text>
+    <rect x="592" y="90" width="272" height="119" fill="#FFFFFF" rx="10" stroke="none" stroke-width="1.6"/>
+    <text x="728" y="121" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-068">Rechts</text>
+    <text x="728" y="189" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" fill="#104776" text-anchor="middle" id="Beschriftung-069">Blau, Grün, Schwarz</text>
     <g transform="translate(407 195) scale(0.9)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Rot)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
     <g transform="translate(487 195) scale(0.9)">
-      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#b3cdd7"/>
-      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
-      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153a5d" stroke-width="1.2"/>
-      <circle cx="0" cy="-62" r="15" fill="url(#Blau)" stroke="#153a5d" stroke-width="1.8"/>
-      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#fff5f5"/>
+      <ellipse cx="2" cy="0" rx="26" ry="6" fill="#B3CDD7" stroke="none" stroke-width="2"/>
+      <path d="M-21 -5 Q-17 -17 -11 -26 Q-3 -39 -12 -51 Q-13 -56 0 -57 Q13 -56 12 -51 Q3 -39 11 -26 Q17 -17 21 -5 Q21 3 0 3 Q-21 3 -21 -5Z" fill="url(#Blau)" stroke="#153A5D" stroke-width="1.8"/>
+      <path d="M-19 -9 Q0 -3 19 -9" fill="none" stroke="#153A5D" stroke-width="1.2"/>
+      <circle cx="0" cy="-62" r="15" fill="url(#Blau)" stroke="#153A5D" stroke-width="1.8"/>
+      <ellipse cx="-5" cy="-68" rx="4.6" ry="2.7" fill="#FFF5F5" stroke="none" stroke-width="2"/>
     </g>
-    <path d="M379 159L287 159" stroke="#d91537" stroke-width="4" fill="none"/>
-    <path d="M287 159 l12.48 -6.34 L299.48 165.34 Z" stroke="#d91537" stroke-width="1" fill="#d91537"/>
+    <path d="M379 159L287 159" stroke="#D91537" stroke-width="4" fill="none"/>
+    <path d="M287 159 l12.481956034734605 -6.340407995306954 L299.4819560347346 165.34040799530695 Z" stroke="#D91537" stroke-width="1" fill="#D91537"/>
     <path d="M515 159L607 159" stroke="#104776" stroke-width="4" fill="none"/>
-    <path d="M607 159 l-12.48 6.34 L594.52 152.66 Z" stroke="#104776" stroke-width="1" fill="#104776"/>
-    <text class="t fett mitte" x="448" y="264" font-size="24.5">Simulation mit mock_4dof und festen Regeln</text>
-    <text class="t mitte" x="448" y="297" font-size="23" style="line-height:1.521739"><tspan sodipodi:role="line" x="448" y="297">Rot nach links und Blau nach rechts. Beide Schritte gelangen.</tspan><tspan sodipodi:role="line" x="448" y="332">Am Arm für jeden Lauf die Farbzone und den Stand prüfen.</tspan></text>
-    <rect x="15" y="360" rx="9" width="865" height="43" fill="#fff0cc"/>
-    <text class="t fett mitte ocker" x="447.5" y="389.32" font-size="23">Die reale Sortierquote bleibt offen.</text>
+    <path d="M607 159 l-12.481956034734605 6.340407995306956 L594.5180439652654 152.65959200469305 Z" stroke="#104776" stroke-width="1" fill="#104776"/>
+    <text x="448" y="264" font-family="Arial, Liberation Sans, sans-serif" font-size="24.5" font-weight="700" fill="#09264D" text-anchor="middle" id="Beschriftung-070">Protokoll 20261221_152242 · nur Regelplaner</text>
+    <text x="448" y="297" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-071">Rot links, Blau rechts, dann finish_task.</text>
+    <text x="448" y="332" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="400" fill="#09264D" text-anchor="middle" id="Beschriftung-072">Das lokale Modell mit gleicher Ausgangsszene prüfen.</text>
+    <rect x="15" y="360" width="865" height="43" fill="#FFF0CC" rx="9" stroke="none" stroke-width="1.6"/>
+    <text x="447.5" y="389.32" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" font-weight="700" fill="#99430A" text-anchor="middle" id="Beschriftung-073">Simulation und echte Treffer getrennt auswerten.</text>
   </g>
-  <g id="Verbinder" inkscape:groupmode="layer" inkscape:label="Verbinder">
-    <path d="M632 189L656 189" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="656" cy="189" r="6" fill="#d91537"/>
-    <path d="M1264 189L1288 189" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="1288" cy="189" r="6" fill="#d91537"/>
-    <path d="M977 645L1001 645" stroke="#d91537" stroke-width="4" fill="none"/>
-    <circle cx="1001" cy="645" r="6" fill="#d91537"/>
-  </g>
-  <g id="Quellen" inkscape:groupmode="layer" inkscape:label="Quellen">
-    <text class="t grau" x="27" y="1062" font-size="18">Quellen  ·  GitHub 4ecfa8c, Dokumente 17 und 20 sowie ai/llm_planner.py  ·  Testumfang und Beispieldaten aus dem Laborheft.</text>
-    <text class="t ende grau" x="1892" y="1062" font-size="18">Seitenangaben beziehen sich auf das Laborheft.</text>
+  <path d="M632 189L656 189" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="656" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M1264 189L1288 189" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="1288" cy="189" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <path d="M977 645L1001 645" stroke="#D91537" stroke-width="4" fill="none"/>
+  <circle cx="1001" cy="645" r="6" fill="#D91537" stroke="none" stroke-width="2"/>
+  <g id="Quellen">
+    <text x="27" y="1062" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#315776" text-anchor="start" id="Beschriftung-074">Projekt 2  ·  GitHub 4ecfa8c, Dokumente 17 und 20 sowie ai/llm_planner.py  ·  Testumfang und Beispieldaten aus dem Laborheft.</text>
+    <text x="1892" y="1062" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" fill="#315776" text-anchor="end" id="Beschriftung-075">Laborheft · Ausgabe 3   /   S. = Blatt im Laborheft</text>
   </g>
 </svg>

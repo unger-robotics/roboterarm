@@ -1,0 +1,1311 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% RC-Servo-Roboterarm | Laborheft Projekt 2, Ausgabe 3
+% Bearbeitung mit KI-Unterstützung auf Grundlage der Messblätter, Ausgabe 2 und PRUEFUNG.md.
+% Vollständige Bearbeitung in dieser Datei. Die PDF dient nur zur Ansicht.
+% Zweimal mit XeLaTeX übersetzen oder latexmk -xelatex verwenden.
+% Das Werkstattfoto liegt in bilder/. Die Schriften stehen unter OFL.
+% Ohne die beiden Ordner greifen die unten definierten Ersatzdarstellungen.
+% Suchmarken: "% BLATT 01" bis "% BLATT 24". Grafiken und Tabellen stehen
+% direkt beim jeweiligen Abschnitt. Die Druckfelder 14 und 22 arbeiten in mm.
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=14mm,top=9.4mm,bottom=8mm]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{graphicx,array,amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={RC-Servo-Roboterarm | Laborheft},pdflang={de-DE},
+  pdfsubject={Projekt 2 – Messungen und kameragestützte Bewegungsplanung}}
+
+% --- Typografie und Farbpalette --------------------------------------------
+\IfFileExists{schriften/IBMPlexSans_400Regular.ttf}{%
+  \setmainfont{IBMPlexSans_400Regular.ttf}[
+    Path=schriften/,BoldFont=IBMPlexSans_700Bold.ttf,
+    ItalicFont=IBMPlexSans_400Regular_Italic.ttf,
+    BoldItalicFont=IBMPlexSans_700Bold_Italic.ttf]
+  \setmonofont{DMMono_400Regular.ttf}[Path=schriften/,Scale=0.98]
+}{%
+  \setmainfont{Latin Modern Sans}[Scale=0.96]
+  \setmonofont{Latin Modern Mono}
+}
+\definecolor{Tinte}{HTML}{162E43}
+\definecolor{Text}{HTML}{243C4D}
+\definecolor{Grau}{HTML}{466176}
+\definecolor{Petrol}{HTML}{006F70}
+\definecolor{Rost}{HTML}{B64E1D}
+\definecolor{Mint}{HTML}{E6F4F1}
+\definecolor{Nebel}{HTML}{EDF3F7}
+\definecolor{Linie}{HTML}{B2C7CE}
+\definecolor{Sand}{HTML}{FFF2E5}
+\definecolor{Zebra}{HTML}{F1F6F8}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{3bp}
+\setlength{\arrayrulewidth}{0.4bp}
+\arrayrulecolor{Linie}
+\raggedright
+\hyphenpenalty=10000   % keine englischen Trennmuster im deutschen Text
+\exhyphenpenalty=80
+\newcommand{\Grad}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+\newcommand{\Lauftext}{\Grad{10.6}{14.6}}
+\newcommand{\Klein}{\Grad{9.85}{12.9}}
+\newcommand{\Zeile}[1]{\par\addvspace{5bp}#1\par}
+\newcommand{\Zusatz}[1]{\Zeile{{\Klein\color{Grau}#1\par}}}
+\newcommand{\Abschnitt}[1]{\par\addvspace{13bp}{\Grad{13.25}{15}\bfseries\color{Tinte}#1\par}\nobreak\vspace{2bp}}
+\newcommand{\Schritt}[2]{\par\addvspace{5bp}%
+  \begingroup\hangindent=24bp\hangafter=1
+  \makebox[24bp][l]{\color{Petrol}\ttfamily #1}#2\par\endgroup}
+\newcommand{\Blatt}[4]{%
+  \special{papersize=210mm,297mm}%
+  \pdfbookmark[1]{#3}{blatt#1}\phantomsection\label{seite-#1}%
+  {\Grad{9}{11}\bfseries\color{Petrol}ROBOTIK\quad/\quad LABORHEFT\hfill
+   {\normalfont\Grad{9}{11}\ttfamily\color{Grau}#2}\par}%
+  \vspace{6bp}{\color{Petrol}\hrule height 1.15bp}
+  \vspace{9bp}{\Grad{24.5}{28}\bfseries\color{Tinte}#3\par}
+  \vspace{2.8bp}{\Grad{11.35}{14.5}\bfseries\color{Petrol}#4\par}
+  \vspace{8bp}\Lauftext}
+\newcommand{\Fuss}[1]{%
+  \par\vspace{5bp}\vfill{\color{Linie}\hrule height .65bp}
+  \vspace{5bp}{\Grad{8.25}{10}\color{Grau}#1\hfill
+  {\ttfamily\color{Petrol}\ifnum\value{page}<10 0\fi\thepage\ / \pageref*{seite-24}}\par}%
+  \clearpage}
+\newcommand{\Seite}[2]{\hyperref[seite-#1]{#2}}
+
+% --- Ausfüllzeilen und Merkkästen -----------------------------------------
+\newcommand{\Feld}[1]{\leavevmode{\color{Grau}\rule[-1.3bp]{#1mm}{.43bp}}}
+\newcommand{\Wahl}{\tikz[baseline=-.2ex]\draw[Grau,line width=.55bp](0,0) rectangle (2.65mm,2.65mm);\nobreakspace}
+\newcommand{\Eintrag}[1]{\par\addvspace{9bp}{\Grad{9.55}{13}\color{Tinte}#1\par}}
+\newcommand{\Schreiblinie}{\par\vspace{18bp}{\color{Linie}\hrule height .5bp}}
+\newcommand{\Kasten}[4]{\par\addvspace{9bp}%
+  \noindent\colorbox{#1}{\hspace{9bp}%
+  \begin{minipage}{\dimexpr\linewidth-18bp}\raggedright
+    \vspace{6bp}{\Grad{10.45}{12.8}\bfseries\color{#2}#3\par}%
+    \vspace{2bp}{\Grad{10.1}{13.55}\color{Tinte}#4\par}\vspace{6bp}
+  \end{minipage}\hspace{9bp}}\par}
+\newcommand{\Merke}[2]{\Kasten{Mint}{Petrol}{#1}{#2}}
+\newcommand{\Achtung}[2]{\Kasten{Sand}{Rost}{#1}{#2}}
+\newcommand{\Befehl}[1]{{\ttfamily\detokenize{#1}\par}}
+\newenvironment{Konsole}{\par\addvspace{6bp}\begingroup
+  \setlength{\fboxsep}{6bp}\begin{lrbox}{\Befehlsbox}
+  \begin{minipage}{\dimexpr\linewidth-12bp}\color{white}\Grad{9.3}{15.3}}
+ {\end{minipage}\end{lrbox}\colorbox{Tinte}{\usebox{\Befehlsbox}}\par\endgroup}
+\newsavebox{\Befehlsbox}
+
+% --- Echte LaTeX-Tabellen -------------------------------------------------
+% L und C geben die Spaltenbreite als Anteil der Satzbreite an.
+% Das erste Argument von Messwerte ist die Mindesthöhe einer Zeile in bp.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{\dimexpr#1\linewidth-2\tabcolsep-.5bp\relax}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{\dimexpr#1\linewidth-2\tabcolsep-.5bp\relax}}
+\newcommand{\Kopf}[1]{{\Grad{8.9}{10.5}\bfseries\color{white}#1}}
+\newenvironment{Messwerte}[2]{%
+  \par\addvspace{6bp}\begingroup\Grad{9.3}{11.4}%
+  \renewcommand{\arraystretch}{1}%
+  \setbox\strutbox=\hbox{\vrule width0pt height\dimexpr#1bp*65/100\relax depth\dimexpr#1bp*35/100\relax}%
+  \begin{tabular}{#2}\rowcolor{Tinte}}
+ {\end{tabular}\par\endgroup\addvspace{3bp}}
+\newcommand{\Wert}[1]{\textcolor{Petrol}{\bfseries #1}}
+
+% --- Wiederverwendbare Zeichenstile ---------------------------------------
+\tikzset{labor/.style={x=1mm,y=1mm,>=Stealth,inner sep=0pt,
+    every node/.style={font=\Grad{9.25}{11},text=Tinte},line cap=round,line join=round},
+  weg/.style={draw=Petrol,line width=1.1bp,-{Stealth[length=2mm]}},
+  gelenk/.style={draw=Tinte,fill=white,line width=.65bp}}
+\newcommand{\Dreischritt}[6]{\par\addvspace{7bp}%
+  \begin{tikzpicture}[labor]
+    \foreach \x/\hintergrund in {0/Nebel,63.5/Mint,127/Sand}
+      \fill[\hintergrund] (\x,0) rectangle ++(55,18);
+    \draw[weg] (56.2,9)--(62.1,9);
+    \draw[weg] (119.7,9)--(125.6,9);
+    \node at (27.5,11.4) {\Grad{10.4}{12}\bfseries #1};
+    \node at (91,11.4)   {\Grad{10.4}{12}\bfseries #3};
+    \node at (154.5,11.4){\Grad{10.4}{12}\bfseries #5};
+    \node[Grau] at (27.5,5) {#2};
+    \node[Grau] at (91,5)   {#4};
+    \node[Grau] at (154.5,5){#6};
+  \end{tikzpicture}\par}
+\newcommand{\Formel}[1]{\par\addvspace{3bp}{\color{Petrol}\hspace*{3mm}\(\displaystyle #1\)\par}}
+\newcommand{\Ort}[2]{\left(#1\mid #2\right)}
+\newcommand{\mm}{\,\mathrm{mm}}
+\newcommand{\Nmilli}{\,\mathrm{N{\cdot}mm}}
+\newcommand{\atanZwei}{\operatorname{atan2}}
+% Der GitHub-Link verweist auf den im Laborheft geprüften Stand.
+\newcommand{\Projektdatei}[2]{\href{https://github.com/unger-robotics/roboterarm/blob/4ecfa8cc6a7c8d50a5ce1aed691ece101ebbfbbf/#1}{\Wert{#2}}}
+
+% --- Druckvorlagen in echten Millimetern ----------------------------------
+% Hier bleibt die lange Seite horizontal. Der Ursprung liegt in der
+% Blattmitte in x und genau 20 mm über der unteren Blattkante.
+\newenvironment{Druckfeld}[2]{%
+  \clearpage\special{papersize=297mm,210mm}%
+  \pdfbookmark[1]{#2}{blatt#1}\phantomsection\label{seite-#1}%
+  \begin{tikzpicture}[remember picture,overlay,labor]
+  \begin{scope}[shift={($(current page.north west)+(148.5mm,-190mm)$)}]}
+ {\end{scope}\end{tikzpicture}\par\clearpage}
+\newcommand{\Grundlinie}{%
+  \draw[Tinte,line width=1.1bp] (-140,0)--(140,0);
+  \fill[Tinte] (0,0) circle(1.05mm);}
+\newcommand{\Massstab}[2]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw[Tinte,line width=1bp,line cap=butt] (0,0)--(100,0);
+    \foreach \x in {0,10,...,100}\draw[Tinte,thick] (\x,-1.7)--(\x,1.7);
+    \node at (50,4.8) {\bfseries Kontrollstrecke 100 mm};
+  \end{scope}}
+\newcommand{\Kreuz}[6]{% Name, x, y, Farbe, Beschriftungsseite, Radius
+  \begin{scope}[shift={(#2,#3)}]
+    \draw[#4,fill=white,thick] (0,0) circle(#6mm);
+    \draw[#4,thick] (-4.65,0)--(4.65,0) (0,-4.65)--(0,4.65);
+    \node[#4,#5=6mm] at (0,0) {\bfseries #1\ \ (#2 | #3)};
+  \end{scope}}
+\newcommand{\Kontrollpunkte}[1]{%
+  \Kreuz{K1}{-80}{60}{Petrol}{right}{#1}
+  \Kreuz{K2}{80}{60}{Petrol}{right}{#1}
+  \Kreuz{K3}{0}{90}{Petrol}{right}{#1}
+  \Kreuz{K4}{-60}{130}{Petrol}{right}{#1}
+  \Kreuz{K5}{60}{130}{Petrol}{right}{#1}}
+% ArUco, Wörterbuch DICT_4X4_50. Die schwarze Randzelle zählt mit.
+% 6 x 6 Zellen je 5 mm. 1 = schwarz, 0 = weiß. Zeilen von oben nach unten.
+\newcommand{\Marke}[4]{% ID, x, y, Zellmuster
+  \begin{scope}[shift={(#2,#3)}]
+    \fill[white] (-18,-18) rectangle (18,18);
+    % Weißflächen gemeinsam füllen. So bleiben die schwarzen Ränder geschlossen.
+    \fill[black] (-15,-15) rectangle (15,15);
+    \path[fill=white]
+    foreach \reihe [count=\zeile from 0] in {#4}{
+      foreach \wert [count=\spalte from 0] in \reihe {
+        ({-15+5*\spalte},{15-5*\zeile}) rectangle ++({5*(1-\wert)},-5)
+      }};
+    \ifnum#2<0
+      \node[right=20mm] at (0,0) {\bfseries ID #1\ \ (#2 | #3)};
+    \else
+      \node[left=20mm] at (0,0) {\bfseries ID #1\ \ (#2 | #3)};
+    \fi
+  \end{scope}}
+
+\begin{document}
+\color{Text}\Lauftext
+
+
+% ------------------------------------------------------------------------
+% BLATT 01 | RC-Servo-Roboterarm
+% ------------------------------------------------------------------------
+
+\Blatt{1}{PROJEKT 2 / AUSGABE 3}{RC-Servo-Roboterarm}{Wie zuverlässig sortiert der Arm Halmakegel nach Farben?}
+
+{\Grad{17.8}{20}\bfseries\color{Tinte}Vom Lastmoment zum Sortierversuch\par}
+
+\Zeile{Ein Treffer zählt, wenn der Kegel nach dem Loslassen aufrecht in der richtigen Farbzone steht. Die Versuche trennen Mechanik, Bildauswertung und Planung. So lässt sich zeigen, welcher Schritt das Ergebnis begrenzt und wo künstliche Intelligenz (KI) hilft.}
+
+\Dreischritt{Messung}{14~g bei 130~mm}{Zusatzmoment}{17,85~N\ensuremath{\cdot}mm}{Sortierquote}{noch zu messen}
+
+\Abschnitt{Arbeitsplan / Abschnitt oder Seitenzahl anklicken}
+
+\begin{Messwerte}{25}{L{0.19}|L{0.606}|C{0.204}}
+  \Kopf{Abschnitt} & \Kopf{Aufgabe und Nachweis} & \Kopf{Seite} \\
+  \Seite{2}{\Wert{Start}} & Bausatz, Montage und Stromversorgung prüfen & \Seite{2}{2}, \Seite{15}{15} \\\hline
+  \rowcolor{Zebra} \Seite{16}{\Wert{KI im Projekt}} & Aufgaben verteilen und KI-Vorschläge testen & \Seite{16}{16} \\\hline
+  \Seite{3}{\Wert{M1}} & Gewichtskraft, Hebelarm und Lastmoment bestimmen & \Seite{3}{3}, \Seite{4}{4} \\\hline
+  \rowcolor{Zebra} \Seite{5}{\Wert{M2}} & Nachgiebigkeit und Rückstellung messen & \Seite{5}{5} \\\hline
+  \Seite{6}{\Wert{M3}} & Zielpunkte berechnen und wiederholt anfahren & \Seite{6}{6}, \Seite{7}{7} \\\hline
+  \rowcolor{Zebra} \Seite{8}{\Wert{M4}} & Stillstand und Bildzeit getrennt erfassen & \Seite{8}{8} \\\hline
+  \Seite{21}{\Wert{M5.1}} & Kamera einmessen und Greifpunkt berechnen & \Seite{9}{9}, \Seite{14}{14}, \Seite{21}{21}, \Seite{22}{22}, \Seite{23}{23} \\\hline
+  \rowcolor{Zebra} \Seite{17}{\Wert{M5.2 / M5.3}} & OpenCV und ein Bild-Sprach-Modell vergleichen & \Seite{10}{10}, \Seite{17}{17}, \Seite{18}{18} \\\hline
+  \Seite{11}{\Wert{M6.1}} & Handwahl in JupyterLab und Bewegungsplan prüfen & \Seite{11}{11}, \Seite{13}{13}, \Seite{19}{19} \\\hline
+  \rowcolor{Zebra} \Seite{12}{\Wert{M6.2}} & Einzelversuche durchführen und Fehler zuordnen & \Seite{12}{12}, \Seite{19}{19} \\\hline
+  \Seite{20}{\Wert{Bilanz}} & Ergebnis begründen und nächste Änderung wählen & \Seite{20}{20}, \Seite{24}{24} \\\hline
+\end{Messwerte}
+
+\Merke{Nächster Werkstatttermin / M1.3 auf Seite 4}{Nach der Aufbaukontrolle mit 14~g Gesamtmasse und dem ersten frei zugänglichen Hebelarm beginnen. Drei Halteproben je Position protokollieren. Für die senkrechte Kamera Blatt 21 und das ArUco-Feld auf Seite 22 verwenden.}
+\Zusatz{Spielzeug oder mehr? Für feste Ziele sind zehn Umsetzungen belegt. Für die Farbsortierung fehlt die Quote richtiger Zonen unter allen vollständigen Zyklen. Abbrüche und aufrechten Stand getrennt erfassen.}
+\Zusatz{Belegt sind Halteproben und zehn Umsetzungen zwischen zwei festen Zielen. Die Sortierquote ist offen. Seite 24 verlinkt den GitHub-Stand und zeigt die geprüfte Simulation.}
+
+\Zusatz{Nach der Projektidee von Jörn Loviscach. Das GitHub-Projekt ist eine eigenständige Umsetzung ohne Betreuung. Der hier gewählte Prüfumfang ist auf den vorhandenen Arm zugeschnitten.}
+
+\Fuss{Projektblatt S. 1 / Waveshare 17257 / Logitech C270 / 21.12.2026}
+
+% ------------------------------------------------------------------------
+% BLATT 02 | Drei Bezugspunkte am Arm
+% ------------------------------------------------------------------------
+
+\Blatt{2}{AUFBAU / VOR JEDEM TERMIN}{Drei Bezugspunkte am Arm}{Welcher Abstand gehört in welche Rechnung?}
+
+\par\addvspace{6bp}
+% Seitenansicht. Die Abmessungen sind schematisch.
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,56);
+  \draw[Grau,line width=1.2bp] (7,8)--(175,8);
+  \fill[Tinte] (136,8) rectangle (165,13);
+  \fill[Grau] (146,13) rectangle (155,33);
+  \coordinate (S) at (150.5,33);
+  \coordinate (E) at (108,47);
+  \coordinate (H) at (43,36);
+  \draw[Tinte,line width=13bp] (S)--(E)--(H);
+  \draw[Grau!65!white,line width=7bp] (S)--(E)--(H);
+  \foreach \p in {S,E,H}{
+    \draw[gelenk] (\p) circle(3mm);
+    \fill[Tinte] (\p) circle(1.3mm);}
+  \draw[Tinte,line width=3bp] (41,38.5)--(27,38.5) (41,33.5)--(27,33.5);
+  \node[anchor=west,Petrol] at (7,48) {\bfseries Messkante};
+  \draw[weg] (20,45)--(27,39.4);
+  \node at (43,28) {\bfseries H};
+  \node at (108,52) {\bfseries E};
+  \node at (157.5,36) {\bfseries S};
+  \draw[Rost,thick] (68,40)--(68,23);
+  \fill[Rost] (63,17) rectangle (73,25);
+  \node[white] at (68,21) {\bfseries 14 g};
+  \draw[weg,Rost] (80,36)--(80,24);
+  \node[Rost] at (84,27) {\bfseries F};
+  \draw[Grau,dashed] (68,17)--(68,9);
+  \draw[white,dashed] (150.5,29)--(150.5,10);
+  \draw[Petrol,<->,line width=1bp] (68,14)--(150.5,14);
+  \node[Petrol] at (109,17.8) {\bfseries \(r\) waagerecht};
+  \node[anchor=west,Grau] at (7,3.8) {Seitenansicht / schematisch};
+  \node[anchor=east,Grau] at (175,3.8) {Tischfläche};
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\begin{Messwerte}{25}{L{0.1223}|L{0.5612}|L{0.3165}}
+  \Kopf{Größe} & \Kopf{Vom Bezug zum Messpunkt} & \Kopf{Verwendung} \\
+  r in mm & Schulterwelle S bis zur senkrechten Schnur & Lastmoment in M1 und M2 \\\hline
+  \rowcolor{Zebra} h in mm & Tisch bis Oberkante der vorderen Greifbacke & Absenkung bei gleicher Pose \\\hline
+  R in mm & Drehachse der Basis bis zur Greifmitte in der Draufsicht & Reichweite und Planung \\\hline
+  \rowcolor{Zebra} z in mm & Tisch bis zum geplanten Greifpunkt zwischen den Backen & Greif- und Transithöhe \\\hline
+\end{Messwerte}
+
+\Abschnitt{Vorbereiten und absichern / Anschlussprüfung auf Seite 15}
+
+\Schritt{01}{Sockel festspannen. Arm, Schiene E–H, Kabel und Greifer auf Spiel, Schäden und freien Lauf prüfen. Weiche Auffangfläche und erreichbaren Netzteilschalter vorsehen. Hände aus dem Schwenkbereich halten.}
+
+\Schritt{02}{Waage nullen. Lineal mit 1-mm-Teilung dicht neben die Backe stellen. Anschlagwinkel, Faden, weiche Schlaufe, Halmakegel, Stoppuhr und optional Federkraftmesser 0–2~N bereitlegen.}
+
+\Schritt{03}{Projektstand prüfen. Laut Projekt liegen 12,0~V am Eingang VIN des HAT an, die Servos erhalten 5~V. Die Stromgrenze 1,4~A ist die bisherige Einstellung am Labornetzteil. Keine 12~V auf Servostecker oder XIAO geben.}
+
+\Schritt{04}{Vor dem Verbinden Seite 19 lesen. Der echte Treiber kann schon beim Verbinden den Arm bewegen. K0 dreht die Basis, K1 bewegt den Unterarm, K2 den Oberarm, K3 den Greifer. Kanalwerte protokollieren.}
+
+\Achtung{Bei Rutschen, Brummen, Blockade, Erwärmung oder weiterem Absinken abbrechen}{Last sicher abfangen und entlasten. Bei unkontrollierter Bewegung die Antriebsversorgung abschalten. Der Arm kann absinken. STOPP hält laut Projekt die Pulse aktiv. SPERREN kann die Haltekraft aufheben. Das Abziehen von USB schaltet den Treiber nicht zuverlässig ab.}
+\Zusatz{Bei 500~ms Funkstille hält die Firmware die Fahrt an. Der Treiber fragt alle 100~ms den Zustand ab. Das ist keine unabhängige Abschaltung. Hände aus dem Schwenkbereich halten.}
+
+\Eintrag{Versuchsdatum~\Feld{25.9}\hfill Softwarestand~\Feld{25.9}\hfill Prüfer~\Feld{30.2}}
+
+\Eintrag{Kameralage / Referenzfoto~\Feld{46.1}\hfill Netzteil geprüft \Wahl{}\hfill Schwenkraum frei \Wahl{}}
+
+\Fuss{Projektpläne S. 9–11 und 18–20 / Dokument 21, S. 2–4 / Waveshare Servo Driver HAT}
+
+% ------------------------------------------------------------------------
+% BLATT 03 | Das äußere Lastmoment bestimmen
+% ------------------------------------------------------------------------
+
+\Blatt{3}{M1.1 + M1.2 / BESTAND}{Das äußere Lastmoment bestimmen}{Welche Aussage erlauben die Halteproben mit 14~g und 26~g?}
+
+\Zeile{Die Waage erfasst die Masse \(m\) einschließlich Aufhängung. Für eine ruhende Last gilt mit der Erdbeschleunigung \(g \approx 9{,}81\,\mathrm{m/s^2}\) und dem waagerechten Hebelarm \(r\) die folgende Rechnung.}
+
+\Merke{Rechenweg / 14~g bei 130~mm}{Gewichtskraft \(F = m\,g = 0{,}014\,\mathrm{kg}\cdot 9{,}81\,\mathrm{m/s^2} = 0{,}13734\,\mathrm{N}\).\\
+Das Lastmoment beträgt \(M = F\,r = 0{,}13734\,\mathrm{N}\cdot130\mm = 17{,}8542\Nmilli = 0{,}0178542\,\mathrm{N\,m}\).\\
+Das entspricht rund \(\mathbf{17{,}85}\Nmilli\).}
+
+\Abschnitt{Messungen vom 16. Dezember 2026}
+
+\Zeile{Jede Tabellenzeile fasst drei gleich abgelesene Läufe zusammen. Die Höhenfolge zeigt vorher, nach 5~s unter Last und nach weiteren 5~s ohne Last. Der Strich kennzeichnet fehlende Werte.}
+
+\begin{Messwerte}{26}{L{0.1165}|C{0.0874}|C{0.2058}|C{0.2097}|C{0.1476}|C{0.0874}|C{0.1456}}
+  \Kopf{Reihe} & \Kopf{m (g)} & \Kopf{h (mm)} & \Kopf{I am Netzteil (mA)} & \Kopf{Absenkung} & \Kopf{Rest} & \Kopf{M (N\ensuremath{\cdot}mm)} \\
+  M1.1~A & 14 & 140 / 139 / – & 17 / 18 / – & 1~mm & – & 17,85 \\\hline
+  \rowcolor{Zebra} M1.1 B & 14 & 141 / 139 / 141 & – / – / – & 2~mm & 0~mm & 17,85 \\\hline
+  % Das Messblatt M1.2 und Bestand!H14:J16 belegen 14 mA in allen drei Phasen.
+
+  M1.2 & 26 & 140 / 139 / 140 & 14 / 14 / 14 & 1~mm & 0~mm & 33,16 \\\hline
+\end{Messwerte}
+
+\Zusatz{Messpunkt am Greifer, \(r=130\mm\). Die Pulse fehlen im Protokoll. Das Messblatt M1.2 belegt auch nach Entlastung dreimal 0,014~A. Damit entfällt der Übertragungsfehler von 24~mA aus Ausgabe 2.}
+
+\Abschnitt{Warum wird die Absenkung trotz größerer Last kleiner?}
+
+\Zeile{Bei 26~g ergibt sich \(F=0{,}25506\,\mathrm{N}\) und \(M=33{,}1578\Nmilli\). Das sind 85,7\,\% mehr Lastmoment. In allen Reihen liegt die belastete Höhe bei 139~mm. Allein der um 1~mm andere Startwert erklärt den Unterschied zwischen 1 und 2~mm Absenkung.}
+
+\par\addvspace{6bp}
+% Höhen in Millimetern. Die x-Achse zeigt die drei Messzeitpunkte.
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,39);
+  \node[anchor=west] at (4,35) {\(h\) (mm)};
+  \foreach \h in {138,139,140,141}{
+    \pgfmathsetmacro{\y}{10+7*(\h-138)}
+    \draw[Linie] (20,\y)--(119,\y);
+    \node[anchor=east] at (17,\y) {\h};}
+  \begin{scope}[shift={(24,10)},x=45mm,y=7mm]
+    \draw[Petrol,thick] plot[mark=*,mark size=3.1bp] coordinates {(0,3) (1,1) (2,3)};
+    \draw[Rost,thick] plot[mark=*,mark size=2bp] coordinates {(0,2) (1,1) (2,2)};
+  \end{scope}
+  \foreach \x/\name in {24/vorher,69/Last,114/entlastet}
+    \node at (\x,4) {\name};
+  \draw[Petrol,very thick] (128,27)--(136,27);
+  \draw[Rost,very thick] (128,17)--(136,17);
+  \node[anchor=west] at (139,27) {14 g / Reihe B};
+  \node[anchor=west] at (139,17) {26 g / M1.2};
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\Abschnitt{Was bleibt offen?}
+
+\Zeile{Bei Rundung auf ganze Millimeter kann schon die Differenz zweier Ablesungen um bis zu 1~mm abweichen. Ein abgelesener Rest von 0~mm bedeutet Rückkehr innerhalb der Ablesbarkeit. Eine höhere Steifigkeit bei 26~g ist damit nicht belegt.}
+
+\Merke{Was ist messbar?}{Das Zusatzmoment enthält weder Eigengewicht noch Gelenkreibung. Der Netzteilstrom liefert kein einzelnes Servomoment. Mit den angenommenen Fehlergrenzen von S. 24 ergeben sich rund \((17{,}9\pm0{,}8)\Nmilli\) und \((33{,}2\pm0{,}9)\Nmilli\). Die Halteproben belegen keine Maximallast.}
+
+\Fuss{Halteprobe M1.1, Reihen A und B, S. 1 / Messblatt M1.2, S. 1 / n = 3 je Reihe}
+
+% ------------------------------------------------------------------------
+% BLATT 04 | Eine Masse, drei Hebelarme
+% ------------------------------------------------------------------------
+
+\Blatt{4}{M1.3 / MESSBLATT}{Eine Masse, drei Hebelarme}{Wie verändert sich das äußere Moment bei gleichbleibender Masse?}
+
+\Schritt{01}{Dieselbe flache, frei gehaltene Armstellung für alle Läufe sichern. S mit dem Winkel auf den Tisch übertragen. Liegt S bei 20~cm und die Schnur bei 10~cm, beträgt r genau 100~mm.}
+
+\Schritt{02}{Bei Umbau Arm sichern und Antriebsenergie trennen. Die Aufhängung vor dem Start entfernen. FREIGABE bewegt alle vier Achsen nacheinander. Nur unbelastet mit freiem Weg starten, dann die geprüfte Pose anfahren. HILFE zeigt die Grenzen, PULS setzt einzelne Sollwerte. Keine Grenzwerte übernehmen.}
+
+\Schritt{03}{Nur eine außerhalb des Bewegungsbereichs bedienbare, entlastete Lastvorrichtung verwenden. Ohne geeignete Vorrichtung den Versuch auslassen. \(h_0\) ohne Zug, \(h_L\) nach 5~s mit Last und \(h_E\) 5~s nach Entlastung ablesen. Gesamtmasse samt Aufhängung und den Istabstand \(r\) notieren.}
+\Zusatz{Lastpunkt an der Schiene E–H vorab festlegen. Gelenke, Leitungen und Gestänge müssen frei bleiben. Beim Wechsel der Vorrichtung wieder mit Schritt 02 beginnen. Keine Schlaufe bei aktivem Antrieb von Hand anlegen.}
+
+\Eintrag{Datum~\Feld{25.9}\hfill m gesamt~\Feld{14.4}\,g\hfill Versorgung~\Feld{14.4}\,V\hfill Aufnahme~\Feld{20.2}}
+
+\Eintrag{K0~\Feld{14.4}\,µs\hfill K1~\Feld{14.4}\,µs\hfill K2~\Feld{14.4}\,µs\hfill K3~\Feld{14.4}\,µs\hfill Pose~\Feld{27.4}}
+
+\begin{Messwerte}{27}{L{0.1573}|C{0.1087}|C{0.101}|C{0.101}|C{0.101}|C{0.1282}|C{0.101}|C{0.101}|C{0.1008}}
+  \Kopf{Soll / Lauf} & \Kopf{\shortstack{r ist\\mm}} & \Kopf{\shortstack{\(h_0\)\\mm}} & \Kopf{\shortstack{\(h_\mathrm{L}\)\\mm}} & \Kopf{\shortstack{\(h_\mathrm{E}\)\\mm}} & \Kopf{\shortstack{M\\N\ensuremath{\cdot}mm}} & \Kopf{\shortstack{\(\Delta\)h\\mm}} & \Kopf{\shortstack{Rest\\mm}} & \Kopf{H/N/A} \\
+  100 / 1 &  &  &  &  &  &  &  &  \\\hline
+  100 / 2 &  &  &  &  &  &  &  &  \\\hline
+  100 / 3 &  &  &  &  &  &  &  &  \\\hline
+  130 / 1 &  &  &  &  &  &  &  &  \\\hline
+  130 / 2 &  &  &  &  &  &  &  &  \\\hline
+  130 / 3 &  &  &  &  &  &  &  &  \\\hline
+  150 / 1 &  &  &  &  &  &  &  &  \\\hline
+  150 / 2 &  &  &  &  &  &  &  &  \\\hline
+  150 / 3 &  &  &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Zeile{H = gehalten. N = weiter nachgegeben. A = abgebrochen oder ungültig. Bei N oder A sofort entlasten und die Ursache klären. Nur vollständige H-Läufe derselben Stellung gemeinsam auswerten.}
+
+\Merke{Kontrollrechnung mit 14~g / keine Messwerte}{Bei 100, 130 und 150~mm ergeben sich 13,73, 17,85 und 20,60~N·mm. Von 100 auf 150~mm steigt das Moment um 50\,\%. Die Absenkung muss diesem Verhältnis nicht folgen. Mit dem Istmaß rechnen. \(\Delta h=h_0-h_\mathrm{L}\) und \(\mathrm{Rest}=h_\mathrm{E}-h_0\).}
+
+\Eintrag{\textbf{Beobachtung, Ersatzposition oder Abbruchgrund}}
+\Schreiblinie\Schreiblinie
+
+\Fuss{Messblatt M1.3 und Messhilfe 100~mm / Auswertung in „Hebelarm“}
+
+% ------------------------------------------------------------------------
+% BLATT 05 | Wie stark gibt der Greifer nach?
+% ------------------------------------------------------------------------
+
+\Blatt{5}{M2 / MESSBLATT}{Wie stark gibt der Greifer nach?}{Wie viele Millimeter sinkt der Messpunkt pro Newton zusätzlicher Kraft?}
+
+\Zeile{Nachgiebigkeit \(c\) ist die Absenkung je Kraftänderung. Mechanik, Spiel und Servoregelung wirken gemeinsam. Last mittig zwischen den Backen ansetzen. Für Umbau und Wiederanlauf gelten die Schritte 02 und 03 auf S. 4.}
+
+\Schritt{01}{Eine ruhige Pose und einen festen Lastpunkt wählen. Mit 0~g, etwa 14~g und etwa 26~g beginnen. Je Stufe fünfmal wie in M1.3 messen. Die Nullstufe prüft die Drift ohne Belastung. Masse samt Aufhängung je Lauf eintragen. Das Lineal bleibt fest.}
+
+\Schritt{02}{Für eine unabhängige Kraftkontrolle die Masse am separat befestigten, genullten Federkraftmesser wiegen. 26~g entsprechen rund 0,255~N. Skalenauflösung beachten. Die Waage und die Federwaage erfassen dieselbe Last.}
+
+\Eintrag{Pose~\Feld{17.3}\hfill r~\Feld{14.4}\,mm\hfill Messpunkt~\Feld{28.8}\hfill kleinster Höhenschritt~\Feld{8.6}\,mm}
+
+\begin{Messwerte}{19.8}{L{0.1476}|C{0.101}|C{0.1223}|C{0.1223}|C{0.1223}|C{0.1243}|C{0.1359}|C{0.1243}}
+  \Kopf{Ziel / Nr.} & \Kopf{m (g)} & \Kopf{\(h_0\) (mm)} & \Kopf{\(h_\mathrm{L}\) (mm)} & \Kopf{\(h_\mathrm{E}\) (mm)} & \Kopf{\(\Delta\)h (mm)} & \Kopf{Rest (mm)} & \Kopf{H/N/A} \\
+  0~g / 1 &  &  &  &  &  &  &  \\\hline
+  0~g / 2 &  &  &  &  &  &  &  \\\hline
+  0~g / 3 &  &  &  &  &  &  &  \\\hline
+  0~g / 4 &  &  &  &  &  &  &  \\\hline
+  0~g / 5 &  &  &  &  &  &  &  \\\hline
+  14~g / 1 &  &  &  &  &  &  &  \\\hline
+  14~g / 2 &  &  &  &  &  &  &  \\\hline
+  14~g / 3 &  &  &  &  &  &  &  \\\hline
+  14~g / 4 &  &  &  &  &  &  &  \\\hline
+  14~g / 5 &  &  &  &  &  &  &  \\\hline
+  26~g / 1 &  &  &  &  &  &  &  \\\hline
+  26~g / 2 &  &  &  &  &  &  &  \\\hline
+  26~g / 3 &  &  &  &  &  &  &  \\\hline
+  26~g / 4 &  &  &  &  &  &  &  \\\hline
+  26~g / 5 &  &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Beispiel mit angenommenen Mittelwerten}
+
+\Zeile{Steigt die Absenkung zwischen 0,10~N und 0,25~N von 0,6 auf 1,5~mm, gilt
+\(\displaystyle c = \frac{(1{,}5-0{,}6)\mm}{(0{,}25-0{,}10)\,\mathrm{N}}=6{,}0\,\mathrm{mm/N}\).
+Die effektive Steifigkeit beträgt \(k=1/c\approx0{,}167\,\mathrm{N/mm}\). Für die Versuchsreihe wie im Blatt „Nachgiebigkeit“ eine Gerade mit freiem Achsenabschnitt an alle drei Stufenmittel einschließlich Nullstufe anpassen. Das Notebook berechnet den Standardfehler der Steigung.}
+
+\Achtung{Entscheidung vor einer Erweiterung}{Bei Absenkungen in der Größenordnung der Ableseunsicherheit die Höhenmessung verbessern. Keine höhere Last erzwingen. Die fünf Stufen in Dokument 20 sind 0 / 0,25 / 0,5 / 0,75 / 1,0~N. Diese Reihe ist noch offen.}
+
+\Fuss{Eigener Vorversuch zu Dokument 20, S. 7 / Auswertung in „Nachgiebigkeit“}
+
+% ------------------------------------------------------------------------
+% BLATT 06 | Vom Zielpunkt zur Gelenklage
+% ------------------------------------------------------------------------
+
+\Blatt{6}{KINEMATIK / RECHNUNG}{Vom Zielpunkt zur Gelenklage}{Wo kann der Greifer einen Kegel aufnehmen und später wieder absetzen?}
+
+\Zeile{Die Kinematik beschreibt die Lage des Arms aus seinen Gelenkwinkeln. Der Greifpunkt zwischen den Backen heißt TCP (Tool Center Point). Der Feldursprung liegt auf dem Blatt, die Drehachse bei B = (\(-\)2,6 | \(-\)25,5) mm. Der Winkel zählt von +x gegen den Uhrzeigersinn.}
+
+\par\addvspace{6bp}
+% Maßstab der Draufsicht 0,29 mm auf dem Papier je 1 mm am Roboter.
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,60);
+  \begin{scope}[shift={(52,6)}]
+    \draw[Petrol!26,line width=6.235mm,line cap=butt]
+       (18:47.9225mm) arc[start angle=18,end angle=162,radius=47.9225mm];
+    \foreach \a/\b/\farbe in {35/55/Petrol,125/145/Petrol,60/80/Rost,100/120/Rost}
+      \draw[\farbe,line width=1.7mm] (\a:49.3mm)
+        arc[start angle=\a,end angle=\b,radius=49.3mm];
+    \draw[Grau,->] (0,0)--(55,0) node[right=1mm] {\(x\)};
+    \draw[Grau,->] (0,0)--(0,52.3) node[right=1mm] {\(y\)};
+    \foreach \a in {45,90,135}{\fill[Tinte] (\a:49.3mm) circle(1.2mm);}
+    \node at (41,38) {45°};
+    \node at (-6.5,51.5) {90°};
+    \node at (-42,38) {135°};
+    \draw[Rost,line width=1.2bp] (0,0)--(70:49.3mm);
+    \fill[Rost] (70:49.3mm) circle(1.35mm);
+    \node[anchor=west,Rost] at (10.4,19) {\bfseries R = 170 mm};
+    \fill[Tinte] (0,0) circle(1.2mm);
+    \node at (-3, -3) {\bfseries B};
+  \end{scope}
+  \begin{scope}[every node/.append style={anchor=west}]
+    \node at (118,53) {\bfseries Greifring bei \(z=16\mm\)};
+    \node[Grau] at (118,46.8) {\(R\approx 154{,}5\) bis \(176\mm\)};
+    \node at (118,38.4) {\bfseries Transit bei \(z=55\mm\)};
+    \node[Grau] at (118,32) {\(R\approx133{,}5\) bis \(202\mm\)};
+    \node[Rost] at (118,22) {\bfseries Suchbereich für Kegel};
+    \node[Petrol] at (118,15) {\bfseries Ablagen links und rechts};
+    \node[Grau] at (118,6) {Draufsicht, Ausschnitt};
+  \end{scope}
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\Abschnitt{Vorwärtsrechnung und Rückrechnung}
+
+\Zeile{Die Winkel \(\alpha\) und \(\beta\) bezeichnen Ober- und Unterarm jeweils gegen die Waagerechte. Mit den wirksamen Projektwerten in Millimetern gilt für die beiden 80-mm-Glieder folgendes Modell.}
+
+\Formel{R = 2{,}7 + 80\cos\alpha + 80\cos\beta + 48}
+\Formel{z = 85 + 80\sin\alpha + 80\sin\beta - 10}
+
+\Zeile{Gesucht ist die Lage für \(R=170\mm\) und \(z=16\mm\). Zuerst die festen Versätze abziehen. Es bleiben \(a=119{,}3\mm\) und \(b=-59\mm\). Ihr Abstand \(d=\sqrt{a^2+b^2}\) beträgt 133,09~mm. Für gleich lange Glieder halbiert die Verbindung zum Ziel den Winkel zwischen den Gliedrichtungen.}
+
+\Zeile{\(\varphi=\atanZwei(b,a)=-26{,}31^\circ\). Der Halbwinkel ist \(\delta=\arccos(d/(160\mm))=33{,}71^\circ\). Eine geometrische Lösung lautet \(\alpha=\varphi+\delta\approx7{,}40^\circ\) und \(\beta=\varphi-\delta\approx-60{,}03^\circ\). Einsetzen ergibt wieder etwa 170~mm und 16~mm.}
+
+\Achtung{Vor jeder Fahrt}{Die Winkel beschreiben die Geometrie. Vor der Ansteuerung Koppelgestänge, Kalibrierung, Anfahrrichtung und Pulsgrenzen prüfen. Nur eine rechnerisch und mechanisch geprüfte Lösung einschließlich aller Zwischenstellungen verwenden.}
+
+\Abschnitt{Kontrolle am realen Arm vom 13. Dezember 2026}
+
+\begin{Messwerte}{20}{L{0.132}|C{0.1553}|C{0.1573}|C{0.1573}|C{0.1553}|C{0.2428}}
+  \Kopf{R} & \Kopf{z bei 45°} & \Kopf{z bei 90°} & \Kopf{z bei 135°} & \Kopf{Mittel} & \Kopf{Fehler zu 16~mm} \\
+  160~mm & 15~mm & 14~mm & 14~mm & 14,3~mm & \(-\)1,7~mm \\\hline
+  \rowcolor{Mint} 170~mm & 16~mm & 17~mm & 17~mm & 16,7~mm & +0,7~mm \\\hline
+\end{Messwerte}
+
+\Zusatz{Der Radius von 170~mm lag in diesem Ringtest näher an der Sollhöhe. Daher dient er als Ausgangspunkt.}
+
+\Fuss{Dokument 21, S. 3–4 und 15 / Wirksame Modellparameter vom 13.12.2026}
+
+% ------------------------------------------------------------------------
+% BLATT 07 | Wiederholung und Zielabweichung
+% ------------------------------------------------------------------------
+
+\Blatt{7}{M3 / MESSBLATT}{Wiederholung und Zielabweichung}{Trifft der Arm stets dieselbe Stelle und liegt diese Stelle auch im Ziel?}
+
+\Zeile{Für die erste Prüfung die Greifmitte mit einem Zeiger oder Lot berührungsfrei auf das Millimeterfeld übertragen. Für Kameramessungen zuerst Seite 9 bearbeiten. Die Position der Greifmitte bestimmen, nicht die unberichtigte Mitte der Greifermarke.}
+
+\begin{Messwerte}{23}{L{0.2913}|C{0.1942}|C{0.1942}|C{0.2039}|C{0.1164}}
+  \Kopf{Ziel bei R = 170~mm} & \Kopf{x Soll (mm)} & \Kopf{y Soll (mm)} & \Kopf{z Soll (mm)} & \Kopf{Läufe} \\
+  Rechts 45° & 117,61 & 94,71 & 16 & 10 \\\hline
+  \rowcolor{Zebra} Mitte 90° & \(-\)2,60 & 144,50 & 16 & 10 \\\hline
+  Links 135° & \(-\)122,81 & 94,71 & 16 & 10 \\\hline
+\end{Messwerte}
+
+\Schritt{01}{Je Ziel ein Blatt verwenden. Aus derselben geprüften Ausgangslage zehnmal über die Transithöhe anfahren. Gleiche Endanfahrrichtung einhalten, ausschwingen lassen, messen und zurückfahren.}
+
+\Schritt{02}{Istwerte x und y relativ zum Feld notieren. Bei der Greifermarke 10 zuerst die Höhe berücksichtigen. Dann die korrigierte Markermitte um 33~mm entlang der gemessenen Greiferrichtung zur Greifmitte verschieben. Den Versatz am Aufbau kontrollieren.}
+
+\Eintrag{Ziel~\Feld{25.9}\hfill Datum~\Feld{23.0}\hfill Messverfahren~\Feld{23.0}\hfill Wartezeit~\Feld{13.0}\,s}
+
+\begin{Messwerte}{23}{L{0.068}|C{0.1553}|C{0.1553}|C{0.1359}|C{0.1359}|C{0.1612}|C{0.1884}}
+  \Kopf{Nr.} & \Kopf{x Ist (mm)} & \Kopf{y Ist (mm)} & \Kopf{\(\Delta\)x (mm)} & \Kopf{\(\Delta\)y (mm)} & \Kopf{Fehler (mm)} & \Kopf{Beobachtung} \\
+  1 &  &  &  &  &  &  \\\hline
+  2 &  &  &  &  &  &  \\\hline
+  3 &  &  &  &  &  &  \\\hline
+  4 &  &  &  &  &  &  \\\hline
+  5 &  &  &  &  &  &  \\\hline
+  6 &  &  &  &  &  &  \\\hline
+  7 &  &  &  &  &  &  \\\hline
+  8 &  &  &  &  &  &  \\\hline
+  9 &  &  &  &  &  &  \\\hline
+  10 &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Zwei getrennte Kennzahlen}
+
+\Zeile{Der Zielversatz ist der Abstand der mittleren Istposition vom Soll. Liegt der Mittelwert bei \(\Ort{-1{,}6}{142{,}5}\mm\) statt \(\Ort{-2{,}6}{144{,}5}\mm\), beträgt der Versatz \(\sqrt{1^2+2^2}\mm \approx 2{,}24\mm\). Lägen alle zehn Treffer genau dort, wäre die Streuung trotzdem null.}
+
+\Zeile{Für die Streuung um den Mittelwert die quadrierten Abstände zum eigenen Mittelwert addieren, durch n \(-\) 1 teilen und die Wurzel ziehen. Bei großem Versatz mit kleiner Streuung zuerst Feldbezug und Marker prüfen. Bei großer Streuung zuerst Spiel, Halterung und Anfahrrichtung prüfen.}
+\Zusatz{AK-01 vom 13.12.2026 umfasste 20 Messpunkte an zwei Stellen. Die Spitze lag radial im Mittel 4,3~mm zu weit außen (\(s=0{,}40\mm\)), tangential bei \(-0{,}7\mm\) (\(s=0{,}64\mm\)). Für M3 Marker 10 und Kameraauflösung prüfen. Ein 10-mm-Raster allein reicht dafür nicht. Befehle im Projektleitfaden.}
+
+\Fuss{Dokument 20, S. 7–8 und Dokument 21, S. 11 / Auswertung in „Zielpunkte“}
+
+% ------------------------------------------------------------------------
+% BLATT 08 | Wann ist das nächste Bild brauchbar?
+% ------------------------------------------------------------------------
+
+\Blatt{8}{M4 / ZEITMESSUNG}{Wann ist das nächste Bild brauchbar?}{Wie viel Zeit vergeht zwischen Befehl, Antwort, Ruhe und verwertbarem Bild?}
+
+\Zeile{Die Antwort des Controllers bestätigt den Protokollzustand. Die tatsächliche Greiferlage erfasst eine separate Beobachtung. Für die Zeitmessung auf dem Mac dieselbe monotone Uhr verwenden, beispielsweise time.perf\_counter\_ns().}
+
+\par\addvspace{6bp}
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,35);
+  \draw[->,Grau] (7,18)--(176,18);
+  \foreach \x/\name/\zeit/\farbe in
+    {14/Anfrage/0/Petrol,45/Antwort/8/Petrol,86/Rampenende/800/Rost,
+     128/Ruhe/980/Rost,163/Bild/{1\,015}/Rost}{
+    \fill[\farbe] (\x,18) circle(1.5mm);
+    \node at (\x,26) {\bfseries\name};
+    \node[Grau] at (\x,11.3) {\ttfamily\zeit\ ms};}
+  \node[Grau,anchor=west] at (6,4) {\itshape Rechenbeispiel / Abstände der Ereignisse schematisch};
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\Schritt{01}{Ohne Bewegung eine Zustandsanfrage senden. Direkt vor dem Senden und nach der vollständigen Antwort Zeitstempel erfassen. Antwortzeit = Ende \(-\) Start. Erstaufruf separat ausweisen. Zeitüberschreitungen zählen.}
+
+\Schritt{02}{Für eine geprüfte Leerfahrt das Rampenende aus Sendezeit und \(\lvert\Delta t_\mathrm{Puls}\rvert/\mathrm{Rate}\) schätzen, etwa 300~µs bei 100~µs/s in 3~s. HALT ZIEL separat protokollieren. Im Video drei frische Bilder innerhalb eines 1-mm-Kreises um die Endlage als Ruhe werten, sofern die Auflösung reicht.}
+
+\Schritt{03}{Gepufferte alte Bilder verwerfen. Ein nach der Ruhe aufgenommenes Bild auswählen. Bei fehlendem Aufnahmezeitstempel nur die Empfangszeit berichten und die Frische separat prüfen.}
+
+\begin{Messwerte}{19}{L{0.1068}|C{0.1845}|C{0.2291}|C{0.2214}|C{0.2582}}
+  \Kopf{Lauf} & \Kopf{Antwort (ms)} & \Kopf{Ruhe ab Ende (ms)} & \Kopf{Bild ab Ruhe (ms)} & \Kopf{Fehler / Bemerkung} \\
+  Start &  &  &  &  \\\hline
+  1 &  &  &  &  \\\hline
+  2 &  &  &  &  \\\hline
+  3 &  &  &  &  \\\hline
+  4 &  &  &  &  \\\hline
+  5 &  &  &  &  \\\hline
+  6 &  &  &  &  \\\hline
+  7 &  &  &  &  \\\hline
+  8 &  &  &  &  \\\hline
+  9 &  &  &  &  \\\hline
+  10 &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Merke{Beispiel zur Zeitachse}{Antwortzeit 8~ms. Nach dem Rampenende vergehen 180~ms bis zur Ruhe und weitere 35~ms bis zum Bild. Das Bild liegt 215~ms nach Rampenende. Für die nächste Messung das längste beobachtete Ausschwingen plus eine geprüfte Bildreserve ansetzen.}
+
+\Zusatz{Das Kurzprotokoll mit zehn Wiederholungen dient der Vorbereitung. Für den projektierten Vergleich mit 1 000 Schreib-Lese-Zyklen sind eigene Rohdaten und Zeitstatistiken erforderlich.}
+
+\Fuss{Dokument 20, S. 9 / Auswertung in „Zeit“}
+
+% ------------------------------------------------------------------------
+% BLATT 09 | Vom Pixel zum Punkt auf dem Tisch
+% ------------------------------------------------------------------------
+
+\Blatt{9}{M5.1 / KALIBRIERUNG}{Vom Pixel zum Punkt auf dem Tisch}{Wie wird aus einem Bildpunkt ein Ziel in Millimetern?}
+
+\Schritt{01}{C270 senkrecht ausrichten. Höhe H und Lot C nach S. 21 messen. Blatt 14 für Handwahl, Blatt 22 für ArUco. Der GitHub-Stand nutzt Rohpixel. Nur bei vorhandener Kamerakalibrierung optional im Notebook entzerren. Pass-, Kontroll- und Objektpunkte immer im selben Bildsystem bestimmen.}
+\Achtung{Vor der Auswertung neu kalibrieren}{Die ältere JSON-Datei mit \(x=\pm125\mm\) und anderer y-Zuordnung passt nicht zu Blatt 22. Nach jedem Umbau neu einmessen. Ein kleiner Fehler an den vier Passpunkten allein ist kein Nachweis.}
+
+\Schritt{02}{P1 bis P4 entsprechen den quadratischen ArUco-Marken mit ID 0 bis 3. Die Homografie ist eine perspektivische Abbildung zwischen zwei Ebenen. Sie ordnet den Bildkoordinaten u nach rechts und v nach unten die Tischkoordinaten x nach rechts und y nach oben zu.}
+
+\begin{Messwerte}{23}{L{0.1592}|C{0.167}|C{0.167}|C{0.167}|C{0.167}|C{0.1728}}
+  \Kopf{Punkt} & \Kopf{x (mm)} & \Kopf{y (mm)} & \Kopf{u (px)} & \Kopf{v (px)} & \Kopf{Fehler (mm)} \\
+  P1 & -120 & 160 &  &  & – \\\hline
+  P2 & 120 & 160 &  &  & – \\\hline
+  P3 & 120 & 25 &  &  & – \\\hline
+  P4 & -120 & 25 &  &  & – \\\hline
+  K1 & -80 & 60 &  &  &  \\\hline
+  K2 & 80 & 60 &  &  &  \\\hline
+  K3 & 0 & 90 &  &  &  \\\hline
+  K4 & -60 & 130 &  &  &  \\\hline
+  K5 & 60 & 130 &  &  &  \\\hline
+\end{Messwerte}
+
+\Schritt{03}{K1 bis K5 nur prüfen, nie mit einpassen. Je Punkt den Abstand zwischen berechneter und bekannter Lage bilden. Als Lernziel gelten hier maximal 2~mm. Bei Überschreitung Kamerahalterung, Zuordnung und Verzeichnung prüfen. Der Wert ersetzt keine Greiftoleranz.}
+
+\Abschnitt{Rechenbeispiel mit 24~mm Höhe über dem Tisch}
+
+\Zeile{Im synthetischen Beispiel gilt \(x_P=(u-400)/2\) und \(y_P=(400-v)/2\) in mm. Aus \(\Ort{520}{126}\,\mathrm{px}\) wird der Schnittpunkt \(P=\Ort{60}{137}\mm\) des Sehstrahls mit dem Tisch. Die Kamera liegt \(H=400\mm\) über \(C=\Ort{0}{92}\mm\). Der anvisierte Punkt liegt auf der Kegelachse bei \(h=24\mm\).}
+
+\Merke{Höhenkorrektur entlang des Sehstrahls}{\(Q=C+(P-C)\cdot(1-h/H)\). Der Faktor ist 0,94. Damit gilt \(x=0+60\cdot0{,}94=56{,}40\mm\) und \(y=92+45\cdot0{,}94=134{,}30\mm\). Ohne die Korrektur läge das Ziel um \(\sqrt{3{,}60^2+2{,}70^2}\mm=4{,}50\mm\) daneben.}
+
+\Zusatz{Nur Punkte bekannter Höhe korrigieren. Bei einem Fußpunkt gilt h = 0. Der Detektor setzt 12~mm als Näherung an. Seite 23 vergleicht die Höhen. Eine einzelne Aufnahme liefert keine beliebige unbekannte Tiefe.}
+
+\Eintrag{H~\Feld{14.4}\,mm\hfill \(C_x\)~\Feld{14.4}\,mm\hfill \(C_y\)~\Feld{14.4}\,mm\hfill Bildformat~\Feld{28.8}\,px}
+
+\Eintrag{Größter Kontrollfehler~\Feld{13.0}\,mm\hfill Position~\Feld{15.8}\hfill Messung wiederholen \Wahl{}\hfill Weiter \Wahl{}}
+
+\Fuss{Dokument 20, S. 8 und Dokument 21, S. 3 / OpenCV Homography / Prüffeld auf Seite 14}
+
+% ------------------------------------------------------------------------
+% BLATT 10 | Farberkennung mit OpenCV prüfen
+% ------------------------------------------------------------------------
+
+\Blatt{10}{M5.2 / BILDVERARBEITUNG}{Farberkennung mit OpenCV prüfen}{Welche Verwechslung führt zu einer falschen Ablage?}
+
+\Schritt{01}{Für jede Farbe eine kleine Bildprobe unter konstanter Beleuchtung aufnehmen. In OpenCV den Bildbereich auf das Suchfeld begrenzen und in HSV umrechnen. H steht für Farbton, S für Sättigung und V für Helligkeit. Schwellwerte aus den Proben ableiten.}
+
+\Schritt{02}{CLAHE gleicht Helligkeit lokal im V-Kanal aus (Grenze 2, Raster \(8\times8\)). Auf diesem HSV-Bild mit inRange maskieren. Öffnen entfernt kleine Störungen, Schließen füllt Lücken. Rot kann an beiden Enden der Farbtonskala liegen.}
+
+\Schritt{03}{Zusammenhängende Flächen über findContours erfassen. Größe und Form mit einem Referenzkegel vergleichen. Mehrere Kandidaten als unklar protokollieren. Ohne Erkennung „Leer“ notieren. Im Wertungslauf das Bild behalten.}
+
+\Merke{Einfaches Flächenmittel / der GitHub-Detektor gewichtet die Bildpunkte}{Für \(m_{00}>0\) gilt \(u=m_{10}/m_{00}\) und \(v=m_{01}/m_{00}\). Mit \(m_{00}=400\), \(m_{10}=208\,000\) und \(m_{01}=50\,400\) folgen 520~px und 126~px. Nur wenn die segmentierte Fläche die Oberseite mittig abbildet, gilt die Höhenannahme aus Seite 9. Andernfalls den Versatz am Kegel messen.}
+
+\Abschnitt{Verwechslungsmatrix für ein Verfahren und eine Lichtlage}
+
+\Zeile{Je Zeile fünf neue Bilder, je Bild ein Eintrag. „Leer“ bezeichnet das leere Feld, „?“ eine unklare oder ungültige Antwort und damit einen Fehler. Für das Modell dieselben Bilder auf einem zweiten Blatt auswerten.}
+
+\Eintrag{Verfahren\hfill \Wahl{} OpenCV\hfill \Wahl{} KI\hfill Licht\hfill \Wahl{} L1 Decke\hfill \Wahl{} L2 Schatten\hfill \Wahl{} L3 Mischlicht\hfill Satz~\Feld{14.4}}
+
+\begin{Messwerte}{24}{L{0.1709}|C{0.1049}|C{0.0951}|C{0.1029}|C{0.101}|C{0.1379}|C{0.0951}|C{0.101}|C{0.0912}}
+  \Kopf{Ist / erkannt} & \Kopf{Blau} & \Kopf{Rot} & \Kopf{Grün} & \Kopf{Gelb} & \Kopf{Schwarz} & \Kopf{Lila} & \Kopf{Leer} & \Kopf{?} \\
+  Blau &  &  &  &  &  &  &  &  \\\hline
+  Rot &  &  &  &  &  &  &  &  \\\hline
+  Grün &  &  &  &  &  &  &  &  \\\hline
+  Gelb &  &  &  &  &  &  &  &  \\\hline
+  Schwarz &  &  &  &  &  &  &  &  \\\hline
+  Lila &  &  &  &  &  &  &  &  \\\hline
+  Leer &  &  &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Beispiel für Rot}
+
+\Zeile{Von fünf roten Kegeln erkennt das Verfahren vier. Einen fremden Kegel stuft es zusätzlich als rot ein. Der Anteil richtiger Rotmeldungen (Precision) beträgt \(4/(4+1)=80\,\%\). Die Erkennungsrate für echte rote Kegel (Recall) beträgt \(4/5=80\,\%\). Die Nenner haben unterschiedliche Bedeutungen.}
+
+\Zusatz{Eine Farbe im Leerbild ist ein Fehlalarm. Ohne Rotmeldungen bleibt Precision undefiniert.}
+
+\Achtung{Leerfeld vor dem Sortieren prüfen}{Bei \(1095\times774\) Pixeln blieben mit Testmaske 0 statt 4 Kandidaten. Bei \(1754\times1241\) Pixeln blieb 1 blauer Fehlalarm. Die Testmaske wirkt nur im Skript. Bei Fehlalarmen am realen Leerfeld keine Sortierung starten.}
+
+\Fuss{Dokument 20, S. 9–10 / OpenCV Contour Features / Vergleich einschließlich „?“ auf S. 17–18}
+
+% ------------------------------------------------------------------------
+% BLATT 11 | Einen roten Kegel nach links setzen
+% ------------------------------------------------------------------------
+
+\Blatt{11}{M6.1 / PLANUNG}{Einen roten Kegel nach links setzen}{Welche Prüfungen müssen bestanden sein, bevor sich der Arm bewegt?}
+
+\Zeile{Notebook-Beispiel aus M5. Die korrigierte Objektmitte liegt bei \(Q=\Ort{56{,}40}{134{,}30}\mm\). Vom Drehzentrum \(B\) aus ergibt das \(\Delta x=59{,}00\mm\) und \(\Delta y=159{,}80\mm\). Daraus folgen \(R=\sqrt{(\Delta x)^2+(\Delta y)^2}\approx170{,}34\mm\) und \(\theta=\atanZwei(\Delta y,\Delta x)\approx69{,}74^\circ\). Das Ziel liegt im Suchsektor 60° bis 80°. Für den Detektor gilt das zweite Beispiel auf Seite 23.}
+
+\begin{Messwerte}{21}{L{0.3107}|C{0.1825}|C{0.5068}}
+  \Kopf{Farben} & \Kopf{Zone} & \Kopf{Mögliche Plätze bei R = 170~mm} \\
+  Rot, Gelb, Lila & Links & 125° / 135° / 145° \\\hline
+  \rowcolor{Zebra} Blau, Grün, Schwarz & Rechts & 55° / 45° / 35° \\\hline
+\end{Messwerte}
+
+\Zeile{Als Beispiel ist der linke Platz bei 125° frei. Mit \(x=-2{,}6+170\cos125^\circ\) und \(y=-25{,}5+170\sin125^\circ\) folgt \(A\approx\Ort{-100{,}11}{113{,}76}\mm\). Im Projekt bleiben die beiden Plätze in der Mitte ohne Farbzuordnung. Am Arm gelten die hinterlegten Koordinaten.}
+
+\Abschnitt{Plan zuerst ohne Antrieb durchspielen}
+
+\begin{Messwerte}{21}{C{0.0602}|L{0.2}|C{0.2252}|C{0.0932}|L{0.4214}}
+  \Kopf{Nr.} & \Kopf{Aktion} & \Kopf{x / y (mm)} & \Kopf{z (mm)} & \Kopf{Prüfung vor dem nächsten Schritt} \\
+  1 & Szene erfassen & – & – & Frisches Bild, ein eindeutiger Kegel \\\hline
+  \rowcolor{Zebra} 2 & Offen über Q & 56,40 / 134,30 & 55 & Weg frei, Greifer offen \\\hline
+  3 & Absenken & 56,40 / 134,30 & 16 & Kegel zwischen den Backen \\\hline
+  \rowcolor{Zebra} 4 & Greifen & 56,40 / 134,30 & 16 & Kegel sitzt, keine Blockade \\\hline
+  5 & Anheben & 56,40 / 134,30 & 55 & Kegel frei und gehalten \\\hline
+  \rowcolor{Zebra} 6 & Über A fahren & \(-\)100,11 / 113,76 & 55 & Ganzer Schwenkweg und Platz frei \\\hline
+  7 & Absenken & \(-\)100,11 / 113,76 & 16 & Kegelfuß steht auf \\\hline
+  \rowcolor{Zebra} 8 & Öffnen & \(-\)100,11 / 113,76 & 16 & Kegel bleibt stehen \\\hline
+  9 & Abheben, prüfen & \(-\)100,11 / 113,76 & 55 & Sicht frei, Farbe und Zone prüfen \\\hline
+\end{Messwerte}
+
+\Zeile{Die Tabelle nennt Zielpunkte. Der geplante Weg führt zuerst nach oben, vor der Drehung nach innen und erst am Ziel nach unten. Jede Zwischenlage gegen Tisch, Bauteile, andere Kegel, Kabel und Pulsgrenzen prüfen. Erst ein Leerlauf ohne Kegel, dann ein beaufsichtigter Einzelversuch.}
+
+\Merke{Zeitrechnung für eine Einzelachse / Ablaufprüfung auf Seite 19}{Bei einer beispielhaften Änderung um 300~µs mit einer linearen Rampe von 100~µs/s dauert die Sollwertänderung 3,0~s. Zur Zykluszeit kommen die übrigen Achsen, Anfahrkorrekturen, Greifen, Bildaufnahme und Wartezeiten hinzu.}
+
+\Zeile{{\Klein\color{Rost}\bfseries Bei unklarer Lage, belegter Zone oder ungültigem Weg keinen Auftrag starten. Bei verlorenem Kegel während der Fahrt anhalten, den Aufbau sichern und die Szene neu erfassen.\par}}
+
+\Zusatz{Die Prüfspalte gilt für die Beobachtung. Die Steuerung fährt die Bewegungen ohne automatische Greif- oder Standkontrolle ab. Erst der nächste Planerschritt erhält ein neues Bild. Strg+C kann über SPERREN die Haltekraft aufheben. Das Absinken vorab absichern.}
+
+\Fuss{Dokument 17, S. 4 und 13 / Dokument 21, S. 4 / Geometrisches Beispiel ohne Bewegungsfreigabe}
+
+% ------------------------------------------------------------------------
+% BLATT 12 | Sortieren und Fehlversuche zählen
+% ------------------------------------------------------------------------
+
+\Blatt{12}{M6.2 / ABSCHLUSSVERSUCH}{Sortieren und Fehlversuche zählen}{Wie oft steht der Kegel aufrecht in der zur tatsächlichen Farbe gehörenden Zone?}
+
+\Zeile{Leeres Feld und volle Zone zuerst ohne Antrieb prüfen. Bei unklarer Sicht oder schwarzen Scheinkegeln an den Marken abbrechen. Die Testmaske verändert das Laufzeitprogramm nicht.}
+
+\Schritt{01}{Istfarbe verdeckt festhalten. Je einen Kegel bei \(R\approx170\mm\) in 60–80° oder 100–120° setzen. Handwahl und Automatik trennen. Das Programm wählt den ersten freien erreichbaren Platz in Listenreihenfolge (S. 11).}
+
+\Schritt{02}{Bei gesichertem Arm nur den Suchsektor leeren. Je Zone bis zu drei Plätze belegen. Die volle Zone prüfen und erst dann räumen. Ablehnungen mitzählen. Pro Verfahren mindestens zehn vollständige Zyklen erfassen.}
+
+\Schritt{03}{„Zyklus fertig?“ meint eine abgeschlossene Umsetzung. Bei Ablehnung oder Abbruch N eintragen. „Zone voll?“ erfasst die Belegung vor dem Griff. Pro Zeile Log-ID und Planerschritt aus S. 19 notieren.}
+
+\begin{Messwerte}{23}{C{.05}|C{.102}|C{.103}|C{.102}|C{.089}|C{.087}|C{.08}|C{.075}|L{.147}|L{.165}}
+  \Kopf{ID} & \Kopf{Istfarbe} & \Kopf{Erkannt} & \Kopf{\shortstack{Ziel / Ist\\L oder R}} & \Kopf{\shortstack{Zone\\voll?}} & \Kopf{\shortstack{Zyklus\\fertig?}} & \Kopf{Steht?} & \Kopf{t (s)} & \Kopf{Erster Fehler} & \Kopf{\shortstack{Log-ID /\\Schritt}} \\
+  1 &  &  &  &  &  &  &  &  &  \\\hline
+  2 &  &  &  &  &  &  &  &  &  \\\hline
+  3 &  &  &  &  &  &  &  &  &  \\\hline
+  4 &  &  &  &  &  &  &  &  &  \\\hline
+  5 &  &  &  &  &  &  &  &  &  \\\hline
+  6 &  &  &  &  &  &  &  &  &  \\\hline
+  7 &  &  &  &  &  &  &  &  &  \\\hline
+  8 &  &  &  &  &  &  &  &  &  \\\hline
+  9 &  &  &  &  &  &  &  &  &  \\\hline
+  10 &  &  &  &  &  &  &  &  &  \\\hline
+  11 &  &  &  &  &  &  &  &  &  \\\hline
+  12 &  &  &  &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Beispiel für die Auswertung}
+
+\Zeile{Beispiel mit zwölf Starts und zwei Abbrüchen. Neun von zehn abgeschlossenen Zyklen treffen die richtige Zone (90\,\%, Wilson-Intervall bei 95\,\% etwa 60–98\,\%). Stehen diese neun aufrecht, ergibt die strengere Quote über alle Starts \(9/12=75\,\%\). Die echte Sortierquote ist offen.}
+
+\Zusatz{Fehlerstellen können Erkennung, Zuordnung, Planung, Greifen, Transport oder Ablage sein. Der interne Prüfplan AK-04 sieht zehn vollständige Zyklen mit Protokoll vor. Das Projektblatt gibt keine Mindestquote vor.}
+
+\Eintrag{Begonnen~\Feld{10.1}\hfill Vollständig~\Feld{10.1}\hfill Richtig und aufrecht~\Feld{10.1}\hfill Anteil aller Versuche~\Feld{14.4}\,\%}
+
+\Eintrag{Erste Fehlerstelle~\Feld{33.1}\hfill Vermutete Ursache~\Feld{54.7}}
+
+\Eintrag{Modus~\Feld{37.4}\hfill Richtige Zone~\Feld{10.1}\,/~\Feld{10.1}\,vollständig\hfill Protokoll-ID~\Feld{20.2}}
+
+\Fuss{Dokument 17 / M6/Sortierlaeufe.csv / Protokoll auf S. 19 / eine Methode je Blatt}
+
+% ------------------------------------------------------------------------
+% BLATT 13 | Den Plan offline nachrechnen
+% ------------------------------------------------------------------------
+
+\Blatt{13}{TRANSFER / RECHENHILFE UND QUELLEN}{Den Plan offline nachrechnen}{Lässt sich die Kette vom Bildpunkt zum Ablageort unabhängig überprüfen?}
+
+\Zeile{In JupyterLab das Kameralabor von oben nach unten ausführen. Das Testbild zuerst ohne Kamera prüfen. Für einen unabhängigen Vergleich im Terminal den Ordner mit Kameraplan.py öffnen und die drei Befehle mit Python ab Version 3.9 ausführen.}
+
+\begin{Konsole}
+  \Befehl{python3 Kameraplan.py}
+  \Befehl{python3 Kameraplan.py --vorlage messung.csv}
+  \Befehl{python3 Kameraplan.py messung.csv --H 400 --cx 0 --cy 92 --grenze 2}
+\end{Konsole}
+
+\Schritt{01}{In einer Kopie der Vorlage die Pixelwerte der Pass- und Kontrollpunkte durch eigene Werte ersetzen. P1 bis P4 und K1 bis K5 entsprechen Seite 14. Bei O1 den Bildpunkt, seine Höhe, die erkannte Farbe, den Platzwinkel und dessen tatsächliche Verfügbarkeit eintragen.}
+
+\Schritt{02}{H, Lotpunkt und Schwelle in mm anpassen. Alle Pixel stammen aus demselben Rohbild oder aus derselben entzerrten Aufnahme. Die Rechenhilfe erwartet bereits erkannte Farben und sendet keine Befehle.}
+
+\Schritt{03}{Für eine Gegenprobe O1 von Rot auf Blau ändern, den linken Platz 125° beibehalten. Es darf kein Zielvorschlag erscheinen. Danach mit Blau und dem freien Platz 45° rechnen. Eine zweite Zeile mit demselben Platz muss abgewiesen werden.}
+
+\Abschnitt{Kameralabor / Fehler eingrenzen}
+
+\begin{Messwerte}{22}{L{0.2971}|L{0.3184}|L{0.3845}}
+  \Kopf{Beobachtung} & \Kopf{Zuerst prüfen} & \Kopf{Kontrollversuch} \\
+  Alle Punkte verschoben & Blattlage und Kameralot & K1 bis K5 erneut messen \\\hline
+  \rowcolor{Zebra} Nur hohe Punkte falsch & Höhe und Markerabstand & Fuß und Oberseite vergleichen \\\hline
+  Ziel streut bei gleicher Pose & Spiel, Halterung, Bildalter & Zehn Anfahrten aus gleicher Richtung \\\hline
+  \rowcolor{Zebra} Farbe richtig, Kegel kippt & Absetzhöhe und Öffnen & Einzelablage seitlich filmen \\\hline
+\end{Messwerte}
+
+\Abschnitt{Quellen und Geltungsbereich}
+
+\Zeile{Projektunterlagen vom 13.–16.12.2026. Halteproben M1.1 und M1.2, Hebelarm M1.3, Messhilfe 100~mm, Messblatt Arm und RC-Servo-Pläne. Dokument 17 definiert Ziele und Abnahme, Dokument 20 die Messmethoden und Dokument 21 die korrigierten Armparameter und den Ringtest.}
+
+\Zeile{Das Projektblatt „RC-Servo-Roboterarm“ nennt die Fragestellung und den KI-Einsatz. Der interne Plan AK-05 ergänzt Rohdaten, Unsicherheiten und Diagramme für M1 bis M3. M2 und M4 sind hier Vorversuche. Das Notebook verwendet Handwahl für Punkt, Farbe und freien Platz.}
+
+\Zeile{\href{https://www.waveshare.com/servo-driver-hat.htm}{\Wert{\Klein Waveshare / Servo Driver HAT, technische Daten}}}
+
+\Zeile{\href{https://docs.opencv.org/4.x/d9/dab/tutorial_homography.html}{\Wert{\Klein OpenCV / Homografie und ebene Koordinatentransformation}}}
+
+\Zeile{\href{https://docs.opencv.org/4.x/dd/d49/tutorial_py_contour_features.html}{\Wert{\Klein OpenCV / Flächenmomente und Schwerpunkt einer Kontur}}}
+
+\Zeile{\href{https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-2-of-2/}{\Wert{\Klein Lynch und Park / Modern Robotics, Kapitel 9.1 und 9.2, zeitlicher Verlauf einer Bahn}}}
+
+\Fuss{Verlinkte technische Quellen / Funktionsumfang der Rechenhilfe ohne Anschluss an den Roboter}
+
+% ------------------------------------------------------------------------
+% BLATT 14 | Prüffeld im Maßstab 1 zu 1
+% ------------------------------------------------------------------------
+
+\begin{Druckfeld}{14}{Prüffeld im Maßstab 1 zu 1}
+  \node[anchor=west,Petrol] at (-136,179)
+    {\Grad{10.6}{12}\bfseries M5\quad / \quad PRÜFFELD FÜR MANUELLE PUNKTWAHL};
+  \node[anchor=east,Grau] at (136,179) {\ttfamily A4 QUER \quad / \quad 100\,\% \quad / \quad \thepage\ VON \pageref*{seite-24}};
+  \node[anchor=west,Grau] at (-136,173)
+    {Ohne Seitenanpassung drucken. Maßstab vor der Messung prüfen. Für die automatische Erkennung dient Seite 22.};
+  \foreach \x in {-120,-110,...,120}\draw[Linie!53] (\x,25)--(\x,160);
+  \foreach \y in {30,40,...,160}\draw[Linie!53] (-120,\y)--(120,\y);
+  \foreach \x in {-100,-50,...,100}\draw[Linie] (\x,25)--(\x,160);
+  \foreach \y in {25,50,100,150}\draw[Linie] (-120,\y)--(120,\y);
+  \Kreuz{P1}{-120}{160}{Tinte}{right}{3.8}
+  \Kreuz{P2}{120}{160}{Tinte}{left}{3.8}
+  \Kreuz{P3}{120}{25}{Tinte}{left}{3.8}
+  \Kreuz{P4}{-120}{25}{Tinte}{right}{3.8}
+  \Kontrollpunkte{3.8}
+  \Massstab{-120}{7}
+  \node[anchor=west,Petrol] at (4,10.6) {\bfseries P1–P4 zum Einpassen. K1–K5 nur zur Kontrolle.};
+  \node[anchor=west,Grau] at (4,5.1) {Alle Angaben in mm. Feldrichtung \(+x\) nach rechts, \(+y\) nach oben.};
+  \Grundlinie
+  \node[anchor=west,Grau] at (-136,-9)
+    {Vorderkante der Bodenplatte an \(y=0\) ausrichten. Die Grundlinie liegt 20 mm über der Blattkante. Mittenkreuz = Feldursprung.};
+\end{Druckfeld}
+
+
+% ------------------------------------------------------------------------
+% BLATT 15 | Den Bausatz am Tisch prüfen
+% ------------------------------------------------------------------------
+
+\Blatt{15}{M0 / AUFBAU UND INBETRIEBNAHME}{Den Bausatz am Tisch prüfen}{Passt die Mechanik zum Kegel und ist jeder Anschluss eindeutig zugeordnet?}
+
+\Zeile{Das Aufgabenblatt nennt AliExpress und Funduino als Beispiele. Gewählt ist der vorhandene Waveshare 17257 (Stückliste 54,90~€). Der Greifer passt zum Kegel. Das starre Handgelenk und der enge Greifring begrenzen die nutzbare Fläche.}
+
+\Abschnitt{Datenweg und Versorgung getrennt verfolgen}
+
+\par\addvspace{6bp}
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,50);
+  \foreach \x/\y/\titel/\sub/\farbe in
+    {26/39/Mac/{Python / Armsoftware}/white,91/39/{XIAO ESP32-S3 Plus}/Mikrocontroller/white,
+     156/39/{Servo Driver HAT}/PCA9685/white,26/11/{Logitech C270}/{Bild vom Prüffeld}/white,
+     91/11/Labornetzteil/{VIN und GND}/Sand,156/11/{Vier Servos}/{K0 bis K3}/white}{
+    \fill[\farbe] (\x-22,\y-7.5) rectangle (\x+22,\y+7.5);
+    \node at (\x,\y+2.35) {\Grad{10.3}{11}\bfseries \titel};
+    \node[Grau] at (\x,\y-3.3) {\sub};}
+  \draw[Petrol,<->,thick] (49,38)--(68,38) node[midway,above=1.6mm]{\bfseries USB};
+  \draw[Petrol,<->,thick] (114,38)--(133,38) node[midway,above=1.6mm]{\bfseries I²C};
+  \draw[weg] (26,19.5)--(26,30.5) node[midway,right=2mm]{\bfseries USB};
+  \draw[weg,Rost] (91,18.5)--(91,25)--(142,25)--(142,30.7);
+  \node[Rost] at (117,21) {\bfseries 12 V im Projekt};
+  \draw[weg] (156,30.6)--(156,19.5);
+  \node[anchor=west,Petrol] at (158,25) {\Grad{8.8}{10}5 V / Puls};
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\Schritt{01}{Arm abstützen, Antriebsversorgung abschalten und USB trennen. Befestigung, Kabel, Kegelmaß und Öffnung oben und unten prüfen. Die Backen sollen symmetrisch und ohne Höhenversatz schließen.}
+
+\Schritt{02}{HAT prüfen. VIN 6–12~V, Servos 5~V, Logik 3,3~V. Nur GND, SDA (D4/GPIO5) und SCL (D5/GPIO6) zum XIAO. Je \(4{,}7\,\mathrm{k\Omega}\) von SDA und SCL an XIAO-3V3. P2 Pin 1 und P4 Pins 2/4 frei lassen. XIAO über USB speisen. Adresse \texttt{0x40}. Servoreihen GND, 5~V und Signal kontrollieren.}
+
+\Schritt{03}{Nach Servo- oder Hebeltausch Montage, Nullstellung und Endanschläge neu prüfen. FREIGABE bewegt K0 bis K3 nacheinander. Nur bei freier Startbahn ohne Last. Richtung je Kanal in kleinen Schritten protokollieren.}
+\Zusatz{Der RC-Servo ist ein positionsgeregelter Motor. Bei 50,08~Hz gibt die Pulsbreite den Sollwert vor. Der Regelkreis sitzt im Servo. Der Mac erhält keine Istlage. Beispiel S. 6 mit Achstabellen und Kopplung ergibt etwa 751~µs an K1 und 2296~µs an K2. Das sind Vergleichswerte.}
+
+\begin{Messwerte}{23.5}{L{0.1126}|L{0.2272}|C{0.1689}|C{0.233}|C{0.2583}}
+  \Kopf{Kanal} & \Kopf{Funktion} & \Kopf{Start (µs)} & \Kopf{Richtung bei +Puls} & \Kopf{Befund / Kürzel} \\
+  K0 & Basis \ensuremath{\cdot} MG996R &  &  &  \\\hline
+  K1 & Unterarm \ensuremath{\cdot} MG996R &  &  &  \\\hline
+  K2 & Oberarm \ensuremath{\cdot} MG90S &  &  &  \\\hline
+  K3 & Greifer \ensuremath{\cdot} MG90S &  &  &  \\\hline
+\end{Messwerte}
+
+\Eintrag{Kegelbreite auf 16~mm Höhe~\Feld{8.6}\,mm\hfill Backenöffnung~\Feld{8.6}\,mm\hfill Spiel / Kontakt~\Feld{25.9}}
+
+\Eintrag{SDA am XIAO~\Feld{11.5}\hfill SCL~\Feld{11.5}\hfill VIN gemessen~\Feld{8.6}\,V\hfill Versorgung der Servos gemessen~\Feld{8.6}\,V}
+
+\Achtung{Freigabe für den nächsten Versuch}{Erst bei bestätigter Kanalzuordnung, freiem Fahrweg und erreichbarer Abschaltung zu M1 wechseln. Das Schema zeigt den Funktionszusammenhang. Die konkrete Steckerbelegung am Gerät prüfen.}
+
+\Fuss{Waveshare, Servo Driver HAT und Robot Arm for Pi / Herstellerlink S. 13 / Projektstand und Abbruchregeln S. 2}
+
+% ------------------------------------------------------------------------
+% BLATT 16 | KI-Vorschläge nachvollziehbar prüfen
+% ------------------------------------------------------------------------
+
+\Blatt{16}{PROJEKT 2 / ARBEITSTEILUNG UND KI}{KI-Vorschläge nachvollziehbar prüfen}{Was hat die KI beigetragen und welche unabhängige Prüfung stützt das Ergebnis?}
+
+\Zeile{Die Aufgabe sieht zwei oder drei Personen vor. Die eigenständige Einzelarbeit weicht davon ab. Eine zweite Person sollte die Referenz prüfen. Code und Heft entstanden mit KI-Unterstützung. Gegenproben, Fehler und Änderungen dokumentieren (Dokument 20, Abschnitt 5).}
+
+\Dreischritt{Auftrag eingrenzen}{Eingabe und Sollwert}{Vorschlag sichern}{Modell und Ausgabe}{Gegenprobe}{übernehmen oder verwerfen}
+
+\Abschnitt{Rollen für den Gruppen- oder Einzelversuch}
+
+\Zeile{A betreut Aufbau, Abschaltung und Messwerte. B bereitet Bilder, Python und Prüfprotokoll vor. C prüft unabhängig die Referenz und protokolliert Fehler. Bei zwei Personen übernimmt A die Referenz vor dem Versuch. Bei Einzelarbeit die Referenzliste bis zur Auswertung abdecken.}
+
+\begin{Messwerte}{26}{L{0.1845}|L{0.3845}|L{0.431}}
+  \Kopf{Einsatz} & \Kopf{Möglicher Auftrag an die KI} & \Kopf{Unabhängige Kontrolle} \\
+  Mechanik & Für 14~g drei Momente vorhersagen. & Mit F = m \ensuremath{\cdot} g und r in mm nachrechnen. \\\hline
+  \rowcolor{Zebra} Programmierung & Tests für die Umrechnung entwerfen. & Punkt bei h = 0 muss unverändert bleiben. \\\hline
+  Erkennung & Kegelfarbe im Einzelbild bestimmen. & Vorher verdeckt markierte Klasse abgleichen. \\\hline
+  \rowcolor{Zebra} Ablauf & Nächsten zulässigen Schritt nennen. & Regeltabelle auf Seite 19 anwenden. \\\hline
+  Fehlersuche & Zwei Ursachen für Kippen nennen. & Nur eine Größe ändern und erneut filmen. \\\hline
+\end{Messwerte}
+
+\Abschnitt{Beispiel für einen widerlegbaren Vorschlag}
+
+\Zeile{Eine KI errechnet aus der Bildposition (60 | 137) mm und empfiehlt, den Greifer dorthin zu bewegen. Der Punkt beschreibt den Schnitt mit der Tischfläche. Ein zweiter Rechenweg mit 24~mm Objekthöhe ergibt (56,40 | 134,30) mm. Der erste Vorschlag verfehlt das Beispielziel um 4,50~mm. Entscheidung auf Seite 9 nachrechnen.}
+
+\Abschnitt{Nachweis je Einsatz / Blatt bei Bedarf kopieren}
+
+\Eintrag{Datum~\Feld{18.7}\hfill Person~\Feld{17.3}\hfill Modell / Version~\Feld{30.2}\hfill Lauf-ID~\Feld{14.4}}
+
+\Eintrag{Aufgabe, Eingabedatei und genaue Anweisung\enspace{\color{Grau}\hrulefill}}
+
+\Eintrag{Wesentliche Ausgabe und archivierte Rohantwort\enspace{\color{Grau}\hrulefill}}
+
+\Eintrag{Referenz, Gegenprobe und Messwert\enspace{\color{Grau}\hrulefill}}
+
+\Eintrag{\Wahl{}Übernommen\hfill \Wahl{}Geändert und erneut geprüft\hfill \Wahl{}Verworfen}
+
+\Eintrag{Begründung und verbleibende Unsicherheit\enspace{\color{Grau}\hrulefill}}
+
+\Merke{Was lässt sich erklären?}{Belegbar sind Eingabe, sichtbare Merkmale, Antwort und das Verhalten bei einer Gegenprobe. Eine vom Modell formulierte Begründung belegt keinen internen Rechenweg.}
+
+\Fuss{Projektblatt S. 1 / Rollen, Gegenproben und Protokoll sind Vorschläge für diesen Versuchsaufbau.}
+
+% ------------------------------------------------------------------------
+% BLATT 17 | Dieselben Bilder zweimal auswerten
+% ------------------------------------------------------------------------
+
+\Blatt{17}{M5.3 / GEPAARTER BILDTEST}{Dieselben Bilder zweimal auswerten}{Wie oft finden OpenCV und das KI-Modell die richtige Farbe unter wechselndem Licht?}
+
+\Zeile{Ein Bild-Sprach-Modell verarbeitet Bild und Text gemeinsam. Hier erhält es denselben festen Bildausschnitt wie das regelbasierte OpenCV-Verfahren. Die richtige Klasse steht vor der Auswertung fest. Die Referenzliste bis zur Auswertung getrennt aufbewahren.}
+
+\par\addvspace{6bp}
+\begin{tikzpicture}[labor]
+  \fill[Nebel] (0,0) rectangle (182,41);
+  \foreach \x/\y/\w/\titel/\sub/\farbe in
+    {25/20.5/21/{Ein Bild}/{neutrale Bild-ID}/white,
+     89/30/28/OpenCV/{Farbmaske und Kontur}/white,
+     89/11/28/KI-Modell/{Bild und fester Auftrag}/white,
+     156/20.5/22/Vergleich/{mit Referenzklasse}/Mint}{
+    \fill[\farbe] (\x-\w,\y-7.8) rectangle (\x+\w,\y+7.8);
+    \node at (\x,\y+2.6) {\bfseries\Grad{10.45}{11}\titel};
+    \node[Grau] at (\x,\y-3) {\sub};}
+  \foreach \y in {30,11}{
+    \draw[weg] (46,20.5)--(54,20.5)--(54,\y)--(60,\y);
+    \draw[Petrol,thick] (117,\y)--(125,\y)--(125,20.5);}
+  \draw[weg] (125,20.5)--(133,20.5);
+\end{tikzpicture}
+\par\addvspace{3bp}
+
+\Abschnitt{Prüfsatz vor der Auswertung festlegen}
+
+\Schritt{01}{Sechs Farben und ein leeres Feld bei drei Lichtlagen aufnehmen. L1 ist Deckenlicht, L2 Seitenlicht mit Schatten, L3 gedimmtes Mischlicht mit Reflexen. Jede Klasse je Lichtlage fünfmal neu aufbauen. Das ergibt 7 \(\times\) 3 \(\times\) 5 = 105 Bilder, davon 15 Leerbilder. Positionen variieren und Reihenfolge mischen.}
+
+\Schritt{02}{Zusätzliche Einstellbilder für die HSV-Grenzen und die Anweisung verwenden. Vor dem Test alle Einstellungen festhalten. Die Bildnamen dürfen die Klasse nicht verraten. Erst nach beiden Durchläufen die Referenz ergänzen. Pro Bild je Methode genau einen ersten Versuch werten.}
+
+\Schritt{03}{OpenCV nach Seite 10 auswerten. Dasselbe Bild dem Modell einzeln ohne frühere Antworten geben. Bild-ID, Dauer, Version und Rohantwort sichern. Für beide Verfahren die Zeit vom bereitstehenden Bild bis zur ausgewerteten Antwort messen. Bei Ausfall Dauer bis zum Abbruch erfassen.}
+
+\Merke{Feste Anweisung an das Bild-Sprach-Modell}{„Welche Farbe hat der einzelne aufrecht stehende Halmakegel? Antworte mit genau einem Wort aus Rot, Gelb, Lila, Blau, Grün, Schwarz, Leer oder Unklar. Bei leerem Feld antworte Leer. Bei mehreren Kegeln oder Zweifeln antworte Unklar.“}
+
+\Abschnitt{Regeln vor dem ersten Test}
+
+\Zeile{Lokaler Vergleich mit Ollama und \texttt{qwen3-vl:8b-instruct}, Temperatur 0. Vorab ein Einstellbild zum Aufwärmen nutzen. Zeitlimit, Belichtung, Weißabgleich und Beleuchtungsstärke in Lux notieren. Leere, ungültige und verspätete Antworten als „Unklar“ zählen.}
+
+\Eintrag{Modell / Version~\Feld{25.9}\hfill OpenCV / Grenzen~\Feld{27.4}\hfill Zeitlimit~\Feld{17.3}\,ms}
+
+\Eintrag{Datensatz~\Feld{33.1}\hfill Anweisung~\Feld{17.3}\hfill Bildformat~\Feld{20.2}\hfill Datum~\Feld{13.0}}
+
+\Merke{Zwei verschiedene Aufgaben}{Der Bildtest fragt die Farbe ab. Bei der Ablaufplanung erhält das Modell Bild und Objektliste. Zusatztest mit zwei bis sechs Kegeln getrennt nach Anzahl, Farbe und Lage auswerten. Ablauf und Werkzeuge im Projektleitfaden.}
+
+\Fuss{Projektblatt S. 1 / Auswertung S. 10 und 18 / Für den Vergleich sind ausschließlich Bilder des Prüffelds nötig.}
+
+% ------------------------------------------------------------------------
+% BLATT 18 | Bild für Bild vergleichen
+% ------------------------------------------------------------------------
+
+\Blatt{18}{M5.3 / AUSWERTUNG}{Bild für Bild vergleichen}{Wo verbessert das Modell die Erkennung und wo entstehen neue Fehler?}
+
+\Zeile{Beide Verfahren auf dieselben unabhängigen Einzelbilder anwenden. Für einen fairen Einzelbildtest vor jedem Bild den Detektor mit reset() zurücksetzen. Der Livebetrieb mit Mittelung über vier Bilder und Gedächtnis ist ein eigener Versuch. Vorhersagen unabhängig voneinander ablegen.}
+
+\Abschnitt{Rohdaten je Bild / im Projektpaket auch als Tabelle}
+
+\begin{Messwerte}{24}{L{0.1243}|C{0.0835}|C{0.1476}|C{0.1379}|C{0.1282}|C{0.1029}|C{0.1029}|C{0.1727}}
+  \Kopf{Bild-ID} & \Kopf{Licht} & \Kopf{Referenz} & \Kopf{OpenCV} & \Kopf{KI} & \Kopf{\shortstack{Zeit CV\\ms}} & \Kopf{\shortstack{Zeit KI\\ms}} & \Kopf{Befund} \\
+   &  &  &  &  &  &  &  \\\hline
+   &  &  &  &  &  &  &  \\\hline
+   &  &  &  &  &  &  &  \\\hline
+   &  &  &  &  &  &  &  \\\hline
+   &  &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Gepaarter Vergleich / Beispiel für eine Lichtlage}
+
+\begin{Messwerte}{24}{L{0.1456}|C{0.1748}|C{0.2272}|C{0.1845}|C{0.165}|C{0.1029}}
+  \Kopf{Licht} & \Kopf{Beide richtig} & \Kopf{Nur OpenCV richtig} & \Kopf{Nur KI richtig} & \Kopf{Beide falsch} & \Kopf{Summe} \\
+  \rowcolor{Mint} Beispiel & 27 & 3 & 4 & 1 & 35 \\\hline
+  \rowcolor{Zebra} L1 &  &  &  &  &  \\\hline
+  L2 &  &  &  &  &  \\\hline
+  \rowcolor{Zebra} L3 &  &  &  &  &  \\\hline
+  Gesamt &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Zeile{OpenCV trifft 27 + 3 = 30 von 35 Fällen (85,7 \%). Die KI trifft 27 + 4 = 31 von 35 (88,6 \%). Die Differenz beträgt 1 / 35 = 2,9 Prozentpunkte. Für die Fehlersuche sind die sieben Bilder entscheidend, in denen nur ein Verfahren richtig liegt. Ein einzelner Treffer Vorsprung belegt keine allgemeine Überlegenheit.}
+
+\Abschnitt{Was bleibt in einer einzigen Trefferquote verborgen?}
+
+\Zeile{Pro Lichtlage den Mittelwert der Zeiten, die Zahl unklarer Antworten und etwaige Kosten berichten. Ein fälschlich als farbig erkanntes Leerbild zählt als Fehlalarm. Zwei Fehlalarme bei 15 Leerbildern ergeben 2 / 15 = 13,3~\%. Für die Klasse Rot zählen dagegen alle tatsächlich nicht roten Bilder als Vergleichsmenge.}
+
+\Merke{Auswertung vor dem Test festlegen}{Bildvergleich.py wertet 105 Bildpaare aus. Die CSV-Auswertung enthält sieben Sollklassen und acht Antworten einschließlich „Unklar“. Exakter zweiseitiger McNemar-Test über alle Paare mit \(\alpha=0{,}05\). Pro Lichtlage deskriptiv berichten. Für 3 gegen 4 gilt \(p=1\).}
+
+\Eintrag{Auffällige Bild-IDs~\Feld{33.1}\hfill Vermutete Ursache~\Feld{54.7}}
+
+\Eintrag{Kontrollversuch~\Feld{46.1}\hfill Befund~\Feld{60.5}}
+
+\Fuss{GitHub, Dokument 20, M5 / Gepaarte Zusatzprüfung / Das Zahlenbeispiel stammt aus keiner Messreihe.}
+
+% ------------------------------------------------------------------------
+% BLATT 19 | Wer wählt den nächsten Schritt?
+% ------------------------------------------------------------------------
+
+\Blatt{19}{M6 / ABLAUF UND ENTSCHEIDUNG}{Wer wählt den nächsten Schritt?}{Welche Entscheidung trifft das Modell und was prüft die Software danach?}
+
+\Zeile{Im Projekt erkennt OpenCV Kegel und markiert sie im Bild mit Nummern. Der Planer erhält diese Nummern, Farben und Positionen. Ein Sprachmodell (LLM) kann eine Aktion und eine Zielzone vorschlagen. Der Regelplaner „fallback“ verwendet die feste Zuordnung auf Seite 11 und ignoriert den freien Auftragstext.}
+
+\Dreischritt{Wahrnehmen}{Bild und Objektliste}{Vorschlagen}{Kegel-ID und Zone}{Prüfen}{annehmen oder sperren}
+
+\Abschnitt{Beispiel / Rot ist sichtbar und der linke Platz ist frei}
+
+\Zeile{Für Kegel Nr. 1 schlägt der Planer \texttt{pick\_and\_place} mit \texttt{mark\_id} = 1 und \texttt{target\_zone} = links vor. Die Prüfregeln kontrollieren die Sichtbarkeit, den Vertrauenswert, die Erreichbarkeit und freie Plätze. Die korrekte Farbzuordnung separat mit der Istfarbe prüfen. Auch ein erreichbarer Platz kann farblich falsch sein.}
+
+\begin{Messwerte}{24}{L{0.3864}|L{0.3612}|L{0.2524}}
+  \Kopf{Gegenprobe ohne Antrieb} & \Kopf{Erwartung} & \Kopf{Beobachtung / ID} \\
+  Nur gespeicherte Sichtung [MEM] & Greifen ablehnen &  \\\hline
+  \rowcolor{Zebra} Vertrauenswert unter 0,5 & Greifen ablehnen &  \\\hline
+  Links besetzt, alle drei Plätze & Kein Ausweichen nach rechts &  \\\hline
+  \rowcolor{Zebra} Rot, aber rechts vorgeschlagen & Farbfehler kennzeichnen, sperren\textsuperscript{1} &  \\\hline
+  Leeres Feld oder fremde Objekt-ID & Keine Greifbewegung &  \\\hline
+\end{Messwerte}
+
+\Zusatz{\textsuperscript{1} Die Sollfarbe ist eine zusätzliche Laborprüfung. Der Vertrauenswert ist ein Zähler von 0 bis 10. Sichtbar beginnt er bei 1. Verdeckung wird zuerst geprüft. Gegenproben im Notebook sind separate Labortests.}
+
+\Abschnitt{Entscheidungsprotokoll / ein Eintrag pro Schritt}
+
+\Eintrag{Lauf-ID und Schritt~\Feld{30.2}\hfill Bild-ID~\Feld{17.3}\hfill Auftrag~\Feld{47.5}}
+
+\Eintrag{Modus\hfill \Wahl{} Handwahl\hfill \Wahl{} Regelplaner\hfill \Wahl{} lokales Modell\hfill \Wahl{} Rückfall auf Regelplaner}
+
+\Eintrag{Objekt-ID~\Feld{8.6}\hfill Farbe~\Feld{15.8}\hfill Zielzone~\Feld{15.8}\hfill Grund der Auswahl~\Feld{34.6}}
+
+\Eintrag{Prüfurteil / Grund~\Feld{40.3}\hfill Ausgeführte Schritte~\Feld{50.4}}
+
+\Eintrag{Nachbild / Ergebnis~\Feld{41.8}\hfill Datei unter \texttt{data/llm\_logs/}~\Feld{37.4}}
+
+\Zusatz{Je Eintrag in \texttt{data/llm\_logs/} die Felder \texttt{world\_model}, \texttt{tool\_call.backend\_name}, \texttt{safety\_check} und \texttt{execution} prüfen. Nach drei Ablehnungen kann der Regelplaner übernehmen, auch wenn \texttt{degraded\_to\_fallback} falsch bleibt. Lokalen Planer und Regelplaner mit gleicher Szene vergleichen.}
+
+\Achtung{Die Verbindung zum Arm kann bereits Bewegung auslösen}{Im geprüften Stand ruft der Planer auch bei \texttt{-{}-dry-run} die Verbindung auf. Mit dem echten Treiber kann FREIGABE die Startstellung anfahren. Beim Trennen kann SPERREN die Haltekraft aufheben. Für Versuche ohne Antrieb ausschließlich \texttt{mock\_4dof} verwenden. Die Kamera separat testen.}
+
+\Fuss{GitHub 4ecfa8c / ai/llm\_planner.py, drivers/waveshare\_4dof.py und config/waveshare\_4dof.yaml}
+
+% ------------------------------------------------------------------------
+% BLATT 20 | Wofür reicht der Arm aus?
+% ------------------------------------------------------------------------
+
+\Blatt{20}{PROJEKT 2 / SCHLUSSAUSWERTUNG}{Wofür reicht der Arm aus?}{Was ist unter den geprüften Bedingungen bereits belegt und welche Aussage bleibt offen?}
+
+\Merke{Bestand am 13. Dezember 2026 / AK-01}{Zehn von zehn Umsetzungen zwischen zwei bekannten Stellen gelangen. G1 liegt bei (0 | 144,5) mm und A1 bei (\(-\)87,6 | 121,7) mm, jeweils bei z = 16~mm. Dieser Versuch belegt die Bewegung zwischen festen Punkten. Wie oft eine unbekannte Farbe richtig sortiert wird, bleibt offen.}
+
+\Abschnitt{Angepasster Prüfplan nach Dokument 20 / eigene Ergebnisse ergänzen}
+
+\begin{Messwerte}{26}{L{0.2272}|L{0.4019}|L{0.3709}}
+  \Kopf{Abschnitt} & \Kopf{Beleg oder Messgröße} & \Kopf{Ergebnis mit Einheit / Datei} \\
+  M0 Aufbau & Montage, Kanaltest, freie Sicht auf 0–3 &  \\\hline
+  M1 Last & Kraft und Moment mit Unsicherheit &  \\\hline
+  M2 Nachgiebigkeit & Steigung in mm/N und Rest in mm &  \\\hline
+  M3 Wiederholung & Zielversatz und Streuung je Position &  \\\hline
+  M4 Zeit & Antwort, Ruhe, Bildalter in ms &  \\\hline
+  M5 Erkennung & Fehlalarme, Treffer und Laufzeit je Licht &  \\\hline
+  M6 Sortieren & Richtige Zone, Stand und Abbrüche &  \\\hline
+\end{Messwerte}
+
+\Abschnitt{Auswertung nach AK-04 und AK-05}
+
+\Zeile{AK-04 verlangt mindestens zehn vollständige Umsetzungen über Kamera, Erkennung, Planer, Prüfung und Arm mit Entscheidungsprotokoll. Die Projektquote zählt die richtige Zone. Zusätzlich den aufrechten Stand und alle begonnenen Versuche auswerten. Manuelle Handwahl oder simulierte Zyklen separat führen.}
+
+\Eintrag{Richtige Zone~\Feld{7.2}\,/~\Feld{7.2}\,vollständig\hfill Richtig und aufrecht~\Feld{7.2}\,/~\Feld{7.2}\,begonnen\hfill Abbrüche~\Feld{8.6}}
+
+\Zeile{Für AK-05 zu M1 bis M3 Rohdaten, Unsicherheit und Diagramm ablegen. Die Vorversuche ersetzen die vollständigen Reihen nicht. Eine weitere Person soll im simulierten Ablauf Start, Rückmeldung und Abbruch erklären. Unklare Anzeigen als Befund festhalten.}
+
+\Abschnitt{Spielzeug oder mehr? Das Urteil begründen}
+\Zusatz{Messbare Aufgabe, Kosten, Gewicht, Wartbarkeit und fehlende Rückmeldung gegeneinander abwägen. Für feste Ziele, wechselnde Szenen und den Einsatz außerhalb des Labors getrennt urteilen.}
+
+\Eintrag{\Wahl{}Feste Ziele belegt\hfill \Wahl{}Farbsortieren belegt\hfill \Wahl{}Noch unzureichende Daten}
+
+\Eintrag{\textbf{Die Aussage gilt für folgende Last, Beleuchtung und Fläche}}
+\Schreiblinie
+
+\Eintrag{\textbf{Das Ergebnis begrenzen vor allem folgende Beobachtungen}}
+\Schreiblinie
+
+\Eintrag{\textbf{Die nächste Änderung prüft diese Ursache mit folgendem Gegenversuch}}
+\Schreiblinie
+
+\Fuss{Projektblatt S. 1 / GitHub, Dokument 17, ANF-AUF-01 bis 06 und AK-01, AK-04, AK-05 / stellen.json}
+
+% ------------------------------------------------------------------------
+% BLATT 21 | Senkrechter Blick auf den Arm
+% ------------------------------------------------------------------------
+
+\Blatt{21}{KAMERA / MONTAGE UND LOTPUNKT}{Senkrechter Blick auf den Arm}{Wo liegt der Punkt direkt unter der Kamera und wie beeinflusst er die Messung?}
+
+\par\addvspace{6bp}
+% Die Bilddatei ist der 703 x 703 Pixel große Ausschnitt aus dem Laborheft.
+\begin{minipage}[t]{85mm}
+  \vspace{0pt}
+  \IfFileExists{bilder/werkstatt.png}{%
+    \includegraphics[width=85mm]{bilder/werkstatt.png}%
+  }{%
+    \colorbox{Nebel}{\parbox[c][85mm][c]{85mm}{\centering
+    Werkstattfoto aus dem Projektordner\\[2mm]\texttt{bilder/werkstatt.png}}}%
+  }\par
+  \vspace{2bp}{\Grad{8.85}{10}\itshape\color{Grau}Werkstattfoto / Ausschnitt des Versuchsaufbaus}
+\end{minipage}\hfill
+\begin{minipage}[t]{92mm}
+  \vspace{0pt}
+  \begin{tikzpicture}[labor]
+    \fill[Nebel] (0,0) rectangle (92,85);
+    \node[anchor=west,Grau] at (4,79) {\bfseries Seitenansicht / schematisch};
+    \draw[Tinte,line width=2bp] (5,15)--(87,15);
+    \draw[Grau,line width=4bp] (81,15)--(81,70)--(43,70);
+    \fill[Tinte] (36,66) rectangle (50,72);
+    \fill[Petrol] (40,64) rectangle (46,66);
+    \node at (26,69) {\bfseries C270};
+    \draw[Petrol,densely dashed,thick] (43,64)--(43,15);
+    \draw[Petrol,<->,thick] (7,64)--(7,15.7);
+    \node[Petrol] at (11,40) {\bfseries H};
+    \draw[Rost,thick] (43,64)--(20,22);
+    \draw[Rost,densely dashed] (20,22)--(16.17,15);
+    \fill[Rost] (18.6,15) rectangle (21.4,20);
+    \fill[Rost] (20,22) circle(1.45mm);
+    \fill[Tinte] (63,15) rectangle (77,20);
+    \draw[Tinte,line width=6bp] (70,20)--(70,29);
+    \draw[Petrol,line width=5bp] (70,29)--(55,41)--(20,34);
+    \foreach \p in {(70,29),(55,41),(20,34)}\draw[gelenk] \p circle(1.4mm);
+    \draw[Tinte,thick] (20,32.5)--(20,28) (17,24)--(17,28)--(23,28)--(23,24);
+    \fill[Petrol] (43,15) circle(1.3mm);
+    \fill[Tinte] (70,15) circle(1.3mm);
+    \node[Petrol] at (43,10.5) {\bfseries C};
+    \node at (70,10.5) {\bfseries B};
+    \node[Petrol,anchor=west] at (4,4) {\bfseries C\quad Kameralot};
+    \node[anchor=west] at (46,4) {\bfseries B\quad Drehachse};
+  \end{tikzpicture}
+\end{minipage}
+\par\addvspace{3bp}
+
+\Zeile{Die Kamera blickt senkrecht nach unten. Der Ausleger kommt von rechts. Der Lotpunkt C ist die Projektion des optischen Zentrums auf das Blatt. B bezeichnet die Achse des Drehtellers. Die Seitenaufnahme zeigt die Anordnung. Sie liefert weder den Millimeterabstand C–B noch eine neue Kalibrierung.}
+
+\Abschnitt{Neue Aufstellung prüfen}
+
+\Schritt{01}{Blatt 22 plan fixieren. Vorderkante der Bodenplatte an y = 0 ausrichten. Alle vier Marken und die Ablagen müssen im Bild liegen. Kontrollieren, ob Ausleger, Kabel oder Arm eine Marke verdecken. Nach dem Festziehen ein Referenzbild speichern.}
+
+\Schritt{02}{H von der Tischebene zum optischen Zentrum bestimmen. Bei senkrechter Blickachse den kalibrierten Bildhauptpunkt auf das Blatt abbilden. Er liefert C. Die Bildmitte ist nur eine Näherung. Alternativ ein Lot am Objektiv verwenden und dessen seitlichen Versatz berücksichtigen.}
+
+\Schritt{03}{K1 bis K5 prüfen. B nach dem Umsetzen separat über die Kreisbahn von Marker 10 kontrollieren. Erst dann einen bekannten Kegel mit seiner Fußmitte vergleichen. Nur wenn das Lot die Achse trifft, gilt C = B.}
+
+\Merke{Alte GitHub-Kalibrierung vom 12.12.2026 / Vergleichswert}{H = 498,8~mm und C = (13,9 | 81,3) mm. Mit B = (\(-\)2,6 | \(-\)25,5) mm ergibt sich ein Abstand von 108,1~mm. Die senkrechte Ausrichtung allein hebt den Höhenfehler außerhalb von C nicht auf.}
+
+\Eintrag{Neu gemessen\hfill H~\Feld{10.1}\,mm\hfill \(C_x\)~\Feld{10.1}\,mm\hfill \(C_y\)~\Feld{10.1}\,mm\hfill Datum~\Feld{17.3}\hfill Bild-ID~\Feld{11.5}}
+
+\Eintrag{C und B deckungsgleich?\hfill \Wahl{} ja\hfill \Wahl{} nein\hfill \Wahl{} ungeprüft\hfill Abstand |C \(-\) B|~\Feld{20.2}\,mm}
+
+\Eintrag{Leerfeld mit C270\hfill ohne Maske~\Feld{10.1}\,Meldungen\hfill mit Maske~\Feld{10.1}\,Meldungen\hfill Bild-ID~\Feld{20.2}}
+
+\Fuss{Werkstattfoto und Angabe zur Kamerarichtung / GitHub 4ecfa8c, \texttt{vision\_calibration} / Rechnung auf S. 23}
+
+% ------------------------------------------------------------------------
+% BLATT 22 | ArUco-Prüffeld für die senkrechte Kamera
+% ------------------------------------------------------------------------
+
+\begin{Druckfeld}{22}{ArUco-Prüffeld für die senkrechte Kamera}
+  \node at (0,181) {\bfseries M5\quad / \quad ArUco 4×4\_50\quad • \quad A4 quer\quad • \quad 100\,\% drucken\quad • \quad \thepage\ von \pageref*{seite-24}};
+  \node[Grau] at (0,175) {Vier Marken mit 30 mm Kantenlänge. Die Grundlinie liegt 20 mm über der unteren Blattkante.};
+  \foreach \x in {-120,-100,...,120}\draw[Linie!53] (\x,0)--(\x,169);
+  \foreach \y in {20,40,...,160}\draw[Linie!53] (-120,\y)--(120,\y);
+  \draw[Grau,dashed] (0,0)--(0,150);
+  \Grundlinie
+  % Für die vier IDs gilt dieselbe Orientierung wie im GitHub-Prüffeld.
+  \Marke{0}{-120}{160}{
+    {1,1,1,1,1,1},{1,0,1,0,0,1},{1,1,0,1,0,1},
+    {1,1,1,0,0,1},{1,1,1,0,1,1},{1,1,1,1,1,1}}
+  \Marke{1}{120}{160}{
+    {1,1,1,1,1,1},{1,1,1,1,1,1},{1,0,0,0,0,1},
+    {1,0,1,1,0,1},{1,0,1,0,1,1},{1,1,1,1,1,1}}
+  \Marke{2}{120}{25}{
+    {1,1,1,1,1,1},{1,1,1,0,0,1},{1,1,1,0,0,1},
+    {1,1,1,0,1,1},{1,0,0,1,0,1},{1,1,1,1,1,1}}
+  \Marke{3}{-120}{25}{
+    {1,1,1,1,1,1},{1,0,1,1,0,1},{1,0,1,1,0,1},
+    {1,1,0,1,1,1},{1,1,0,0,1,1},{1,1,1,1,1,1}}
+  \Kontrollpunkte{2.6}
+  \Massstab{-50}{157}
+  \node at (0,6) {\bfseries Ursprung (0 | 0) \quad / \quad Vorderkante der Bodenplatte};
+  \node[anchor=west,Petrol] at (-140,-8) {\bfseries \(x\) nach rechts \quad / \quad \(y\) vom Arm weg \quad / \quad Maße in mm};
+  \node[anchor=east,Grau] at (140,-8) {K1 bis K5 nur prüfen \quad / \quad Greifermarke 10 sitzt am Arm};
+\end{Druckfeld}
+
+
+% ------------------------------------------------------------------------
+% BLATT 23 | Welche Höhe gehört zum Bildpunkt?
+% ------------------------------------------------------------------------
+
+\Blatt{23}{RECHENBLATT / HÖHENKORREKTUR}{Welche Höhe gehört zum Bildpunkt?}{Wie unterscheiden sich Fußpunkt, Detektorschwerpunkt und Kegeloberseite?}
+
+\Zeile{Der am Tisch eingemessene Bildpunkt liefert zunächst P. Bei einer Punkthöhe h über dem Blatt liegt der tatsächliche Punkt in der Draufsicht näher am Kameralot C. Die Korrektur folgt aus ähnlichen Dreiecken. H und C müssen zur Aufnahme passen.}
+
+\Merke{Geometrie für eine ebene Tischfläche}{\(Q=C+(P-C)\cdot(1-h/H)\). Der Abstand zwischen \(P\) und \(Q\) beträgt \(\lVert P-C\rVert\cdot h/H\). Bei \(h=0\) liegt der Bildpunkt auf dem Tisch. Direkt unter dem Objektiv ist \(P=C\) und die Verschiebung ebenfalls null.}
+
+\Abschnitt{Ein Bildstrahl mit drei Höhenannahmen}
+
+\Zeile{Vergleichsrechnung mit dem angenommenen Tischpunkt P = (60 | 137) mm und dem früheren GitHub-Stand H = 498,8~mm und C = (13,9 | 81,3) mm. Der gleiche Strahl dient hier nur dazu, den Einfluss der gewählten Höhe sichtbar zu machen.}
+
+\begin{Messwerte}{25}{L{0.3359}|C{0.1262}|C{0.1573}|C{0.1573}|C{0.2233}}
+  \Kopf{Auswahl} & \Kopf{h (mm)} & \Kopf{Qx (mm)} & \Kopf{Qy (mm)} & \Kopf{Korrektur (mm)} \\
+  Fußpunkt auf dem Tisch & 0 & 60,00 & 137,00 & 0,00 \\\hline
+  \rowcolor{Mint} Detektor im Repository & 12 & 58,89 & 135,66 & 1,74 \\\hline
+  Handklick auf die Oberseite & 24 & 57,78 & 134,32 & 3,48 \\\hline
+\end{Messwerte}
+
+\Zeile{Im Detektor ist 12~mm die angenommene mittlere Höhe des gewichteten Farbschwerpunkts. Bei einer gezielt angeklickten 24~mm hohen Oberseite wird h = 24~mm eingesetzt. Beide Punkte können im Bild verschiedene Pixel haben. Die tatsächliche Lage am Fuß kontrollieren.}
+
+\Abschnitt{Detektorbeispiel bis zur Drehachse}
+
+\Zeile{Der Faktor beträgt \(1-12/498{,}8\approx0{,}97594\). Daraus folgen \(Q_x=13{,}9+46{,}1\cdot0{,}97594\approx58{,}89\mm\) und \(Q_y=81{,}3+55{,}7\cdot0{,}97594\approx135{,}66\mm\). Mit \(B=\Ort{-2{,}6}{-25{,}5}\mm\) erhält man \(R\approx172{,}49\mm\) und \(\theta\approx69{,}12^\circ\). Die Farbzuordnung und der freie Platz sind damit noch offen.}
+
+\Achtung{Vier verschiedene Höhen im Projekt}{16~mm ist die Greifhöhe. Die Transithöhe beträgt 55~mm. Marker 10 liegt bei Greifhöhe etwa 53~mm über dem Tisch. Vom korrigierten Markerzentrum noch 33~mm in Greiferrichtung zur Greifmitte gehen. Im Repository bereits korrigierte Kegelkoordinaten kein zweites Mal korrigieren.}
+
+\Abschnitt{Eigene Kontrollmessung / H und C von Seite 21}
+
+\begin{Messwerte}{25}{L{0.132}|C{0.1553}|C{0.1049}|C{0.1476}|C{0.1476}|C{0.1728}|C{0.1398}}
+  \Kopf{Punkt} & \Kopf{u / v (px)} & \Kopf{h (mm)} & \Kopf{P (mm)} & \Kopf{Q (mm)} & \Kopf{Fuß Soll (mm)} & \Kopf{Fehler (mm)} \\
+  Fuß &  &  &  &  &  &  \\\hline
+  Detektor &  &  &  &  &  &  \\\hline
+  Oberseite &  &  &  &  &  &  \\\hline
+\end{Messwerte}
+
+\Fuss{GitHub 4ecfa8c, vision/calibration.py und vision/peg\_detector.py / Das separate Notebook-Beispiel steht auf S. 9.}
+
+% ------------------------------------------------------------------------
+% BLATT 24 | Vom Laborheft zum Programm
+% ------------------------------------------------------------------------
+
+\Blatt{24}{WERKSTATT / REPOSITORY UND NACHWEISE}{Vom Laborheft zum Programm}{Welcher Programmteil gehört zum jeweiligen Versuch?}
+
+\Zeile{Der Vergleich bezieht sich auf unger-robotics/roboterarm, Stufe 0, Commit 4ecfa8c. Das Repository beschreibt eine eigenständige Umsetzung. Die Links unten führen zum geprüften Stand. Für die Befehle im Projektordner die eingerichtete Python-Umgebung verwenden.}
+
+\par\addvspace{5bp}\begingroup\Grad{9.5}{12}
+\begin{tabular}{L{.49}L{.51}}
+  \rowcolor{Nebel} \rule[-5bp]{0pt}{17.9bp}Projekt und Abgrenzung & \Projektdatei{README.md}{README.md} \\
+  \rule[-5bp]{0pt}{17.9bp}Aufbau, Achsen und Kamera & \Projektdatei{config/waveshare_4dof.yaml}{config/waveshare\_4dof.yaml} \\
+  \rowcolor{Nebel} \rule[-5bp]{0pt}{17.9bp}Verdrahtung und Befehle & \Projektdatei{firmware/README.md}{firmware/README.md} \\
+  \rule[-5bp]{0pt}{17.9bp}Projektanforderungen und Abnahme & \Projektdatei{doku/docs/17_anforderungsspezifikation_modulare_roboterarm_plattform.md}{Dokument 17} \\
+  \rowcolor{Nebel} \rule[-5bp]{0pt}{17.9bp}Messmethoden M1 bis M6 & \Projektdatei{doku/docs/20_mess_sicherheits_und_evaluationskonzept.md}{Dokument 20} \\
+  \rule[-5bp]{0pt}{17.9bp}Messwerte und Servotausch & \Projektdatei{doku/docs/21_stufe0_messwerte_stueckliste_datenblaetter.md}{Dokument 21} \\
+  \rowcolor{Nebel} \rule[-5bp]{0pt}{17.9bp}Kameramodell und Marker & \Projektdatei{vision/calibration.py}{vision/calibration.py} \\
+  \rule[-5bp]{0pt}{17.9bp}Farberkennung & \Projektdatei{vision/peg_detector.py}{vision/peg\_detector.py} \\
+  \rowcolor{Nebel} \rule[-5bp]{0pt}{17.9bp}Planer und Entscheidungsprotokoll & \Projektdatei{ai/llm_planner.py}{ai/llm\_planner.py} \\
+  \rule[-5bp]{0pt}{17.9bp}Verbindungsaufbau und Fahrweg & \Projektdatei{drivers/waveshare_4dof.py}{drivers/waveshare\_4dof.py} \\
+\end{tabular}\par\endgroup
+
+\Abschnitt{Kamera allein / jeweils mit q beenden}
+
+\begin{Konsole}
+  \Befehl{python3 -m experiments.kamera_ausrichten}
+  \Befehl{python3 -m vision.calibration --preview --config config/waveshare_4dof.yaml}
+  \Befehl{python3 -m vision.peg_detector --live --config config/waveshare_4dof.yaml}
+\end{Konsole}
+
+\Zeile{Alte JSON sichern. Mit Blatt 22 neu kalibrieren (Taste c), dann K1 bis K5 prüfen. Erst danach den Detektor öffnen (m für Maske). H und C separat in \texttt{vision\_calibration} und \texttt{workspace\_scan} prüfen. Vor Sortierversuchen das echte Leerfeld testen.}
+
+\Abschnitt{M6.3 / Regelplaner und lokales Modell vergleichen}
+
+\begin{Konsole}
+  \Befehl{python3 -m ai.llm_planner --driver mock_4dof --backend fallback}
+  \Befehl{python3 -m ai.llm_planner --driver mock_4dof --backend lokal}
+\end{Konsole}
+
+\Zeile{Voraussetzung für Lauf zwei ist Ollama mit \texttt{qwen3-vl:8b-instruct}. Beide Läufe mit identischem Auftrag beginnen. Tatsächlichen Planer, Wahl, Ablehnungen, Fehler und Zeiten je Schritt vergleichen. Siehe Projektleitfaden.}
+
+\Zusatz{Vorhandenes Protokoll 20261221\_152242, nur Regelplaner und Mock. Schritt 1 setzt Rot links, Schritt 2 Blau rechts, jeweils neun Einträge in \texttt{fsm\_trace}. Schritt 3 beendet die Aufgabe. Ein Modellversuch bleibt offen.}
+
+\Abschnitt{Vom Vorversuch zur vollständigen Messreihe}
+
+\Zeile{M1.3 vergleicht eine kleine bekannte Masse an mehreren Stellen der Schiene. Dokument 20 sieht ergänzend einen Kraftmesser und den größten erreichbaren Hebelarm vor. Beispiel für die Unsicherheit bei \(r=130\mm\) und \(F=0{,}13734\,\mathrm{N}\). Mit angenommenen Fehlergrenzen von \(1\mm\) und \(0{,}005\,\mathrm N\) ergibt die lineare Abschätzung \(\Delta M\approx r\,\Delta F+F\,\Delta r=(130\cdot0{,}005+0{,}13734\cdot1)\Nmilli\approx0{,}79\Nmilli\).}
+
+\Zusatz{Dokument 20 sieht einen Kraftmesser bis zum Nachgeben und fünf Kraftstufen für M2 vor. Diese Ausgabe begrenzt M1 und M2 auf Halteproben und M4 auf eine Zeitvorprobe. Grenzlast und vollständige Reihen bleiben offen.}
+
+\Fuss{Quellenstand 4ecfa8c / GitHub-Links sind anklickbar / Die Befehle ändern keine Firmware.}
+
+\end{document}

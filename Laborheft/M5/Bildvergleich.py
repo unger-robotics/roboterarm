@@ -11,6 +11,24 @@ METHODEN = ('OpenCV', 'KI')
 LICHT = ('L1', 'L2', 'L3')
 
 
+def mcnemar(nur_cv, nur_ki):
+    """Exakt, zweiseitig. Konkordante Paare tragen keinen Richtungsunterschied bei."""
+    if any(type(n) is not int or n < 0 for n in (nur_cv, nur_ki)):
+        raise ValueError("Anzahlen als nichtnegative ganze Zahlen angeben.")
+    n = nur_cv + nur_ki
+    klein = min(nur_cv, nur_ki)
+    return min(1.0, 2 * sum(math.comb(n,i) for i in range(klein+1)) / (2**n))
+
+def wilson(treffer, n):
+    """95-%-Wilson-Intervall für eine binomiale Quote."""
+    if type(n) is not int or type(treffer) is not int or n < 1 or not 0 <= treffer <= n:
+        raise ValueError("Für die Quote gilt 0 ≤ Treffer ≤ n und n > 0.")
+    z, p = 1.959963984540054, treffer/n
+    mitte = (p+z*z/(2*n))/(1+z*z/n)
+    halb = z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
+    return max(0, mitte-halb), min(1, mitte+halb)
+
+
 def einlesen(pfad):
     daten, ids = [], set()
     with Path(pfad).open(encoding='utf-8-sig', newline='') as f:
@@ -64,6 +82,12 @@ def bericht(label, daten):
     print(f'\n{label}  n = {n}')
     print(f'Beide richtig {beide} | nur OpenCV {cv} | nur KI {ki} | beide falsch {falsch}')
     print('Differenz KI minus OpenCV in Prozentpunkten', f'{100*(ki-cv)/n:+.2f}'.replace('.', ','))
+    if label=="Gesamt":
+        p = mcnemar(cv,ki)
+        print(f"Exakter McNemar-Test, zweiseitig p = {p:.5g}")
+        if n!=105: print("Unvollständige Reihe. Nur deskriptiv berichten.")
+        elif p<0.05: print("Unterschied bei α = 0,05 zugunsten von", "KI" if ki>cv else "OpenCV")
+        else: print("Kein Unterschied nachgewiesen. Gleichwertigkeit bleibt offen.")
     for m in METHODEN:
         richtig = sum(r[m] == r['Referenz'] for r in daten)
         leere = [r for r in daten if r['Referenz'] == 'Leer']
@@ -71,6 +95,8 @@ def bericht(label, daten):
         unklar = sum(r[m] == 'Unklar' for r in daten)
         zeiten = [r[m+'_ms'] for r in daten if r[m+'_ms'] != '']
         print(m, 'Treffer', quote(richtig, n), '| Leerbild-Fehlalarme', quote(fp, len(leere)), '| Unklar', unklar)
+        lo,hi=wilson(richtig,n)
+        print(f"Wilson 95 %: {100*lo:.1f} bis {100*hi:.1f} %")
         if zeiten:
             print(f'Mittlere Zeit {mean(zeiten):.1f} ms aus {len(zeiten)} von {n} Messungen'.replace('.', ','))
         print('Referenz / erkannt  ' + ' '.join(f'{k:>7}' for k in KLASSEN+['Unklar']))

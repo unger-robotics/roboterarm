@@ -48,5 +48,12 @@ doku/projekt/rc-servo-ki-protokoll.md
 doku/projekt/rc-servo-ki-protokoll.pdf
 doku/images/buecher/schaeuffele-zurawka-v-modell.svg
 
-# Nur lokal: Laborheft als PDF (Foto vom Arbeitsplatz mit privatem Hintergrund)
+# Nur lokal: Laborheft als PDF und das Foto darin (Arbeitsplatz mit privatem Hintergrund);
+# der LaTeX-Quelltext setzt ohne Foto einen Platzhalter
 Laborheft/Roboterarm-Laborheft.pdf
+Laborheft/Laborheft/Roboterarm-Laborheft-LaTeX.pdf
+Laborheft/Laborheft/bilder/
+
+# Nur lokal: Aufgabenstellung und Eingangsprüfbericht zum Laborheft
+Laborheft/PRUEFUNG.md
+Laborheft/Quellen/

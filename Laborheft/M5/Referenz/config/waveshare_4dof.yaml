@@ -1,0 +1,243 @@
+# =============================================================================
+# Konfiguration: Stufe 0 – Waveshare 17257 (4-DOF RC-Servo-Roboterarm)
+# Projekt 2 – RC-Servo-Roboterarm (4-DOF -> SO(101))
+# Konfigurations- & Variantenmanagement nach ANF-SW-02 / Entwicklungsprozesse
+# =============================================================================
+
+arm:
+  name: "Waveshare_17257_4DOF"
+  stage: "Stufe_0"
+  dof: 4
+  has_feedback: false
+  description: "4-DOF Alu-Arm (2x MG996R + 2x MG90S, Unterarm seit 2026-12-13 MG996R) über Waveshare Servo Driver HAT (PCA9685) & XIAO ESP32-S3 Plus"
+  # Herkunft aller Messwerte: doku/messungen/ (Messblatt Arm, Achsenbereiche, Oszilloskop, Notizen).
+  # Marken: [gemessen JJJJ-MM-TT], [gerechnet, Stelle], [gewählt];
+  # [ANF-...] und AK-01 = doku/17; [doku/21: Zeile] = Tabelle in doku/21; F1..F11 und M1..M6 = doku/20.
+
+hardware:
+  controller: "Seeed Studio XIAO ESP32-S3 Plus (16 MB Flash, 8 MB PSRAM)"
+  servo_driver: "Waveshare Servo Driver HAT (PCA9685, 5-V-Schaltregler max. 3 A)"
+  i2c_address: "0x40"
+  i2c_pins: "SDA D4/GPIO5, SCL D5/GPIO6, 2x 4,7 kOhm Pull-up nach 3V3"
+  pca9685_osc_hz: 25848000      # [gemessen 2026-12-03] Oszilloskop, Vorteiler 125 -> 50,08 Hz
+  psu_voltage_v: 12.0           # [ANF-HW-03, seit 2026-12-11] VIN des HAT 6..12 V: NIEMALS höher!
+  psu_current_limit_a: 1.4      # [ANF-HW-03, seit 2026-12-11] Strombegrenzung PeakTech 6225 A
+
+serial:
+  # Firmware: firmware/ (PlatformIO, Etappe 1), Protokoll siehe firmware/README.md
+  port: "/dev/cu.usbmodem101"   # [gemessen 2026-12-10]; `pio device list` zeigt den Port
+  baudrate: 115200
+  timeout_s: 0.25               # [ANF-FW-15] Antwortwartezeit je Befehl
+  boot_delay_s: 0.0             # natives USB: Öffnen startet den XIAO nicht neu
+  protocol: "rc_servo_xiao"     # FREIGABE | SPERREN | STOPP | ZUSTAND | HILFE | FAHRE | PULS
+  simulated_serial: false       # Für SIL-Tests ohne angeschlossenen XIAO auf true setzen
+
+firmware:
+  zustand_abfrage_s: 0.1        # ZUSTAND in jeder Fahrt; Firmware hält nach 0,5 s Funkstille (ANF-FW-07)
+  fahrt_reserve_s: 2.0          # [gewählt] Zuschlag auf die gerechnete Rampendauer
+  anlauf_timeout_s: 6.0         # [gewählt] FREIGABE schaltet die 4 Achsen im Abstand von 1 s
+  freigabe_beim_verbinden: true # connect() sendet FREIGABE, wenn die Firmware GESPERRT ist
+  sperren_beim_trennen: true    # disconnect() sendet SPERREN: Arm wird kraftlos (vorher in Ruhe fahren)
+
+servos:
+  # Kanal = Achse nach doku/21: Kanäle (Blick vom XIAO zum Greifer). Endanschläge nach doku/21: Endanschläge [gemessen 2026-12-10],
+  # identisch mit firmware/lib/achsen/achsen.cpp; im Betrieb gelten die Werte, die HILFE meldet.
+  # home_us = Ruhestellung [gemessen 2026-12-10]; Achse 1 von oben anfahren (die Tabelle ist von oben gemessen; der frühere MG90S brummte von unten).
+  - id: 0
+    name: "drehachse"
+    model: "MG996R"
+    channel: 0
+    pwm_min_us: 575             # [gemessen 2026-12-12] = 3 Uhr (−0,4°), kein Anschlag
+    pwm_max_us: 2500            # [gemessen 2026-12-12] 2475 µs = 175,5°; 2500 µs Grenze des MG996R
+    home_us: 1500               # 4,1° rechts von 12 Uhr
+  - id: 1
+    name: "armgelenk_links_unterarm"   # kippt den Unterarm (beta), Messblatt Teil B
+    model: "MG996R"             # seit 2026-12-13, vorher MG90S (unter Last nur bis ~700 µs)
+    channel: 1
+    pwm_min_us: 600             # [gemessen 2026-12-13] darunter dreht der MG996R nicht weiter
+    pwm_max_us: 1450            # ab 1500 µs brummte der MG90S, von unten angefahren [2026-12-10]; MG996R bei 1450 µs von unten ohne Brummen, 0,036 A [gemessen 2026-12-13]
+    home_us: 1400
+  - id: 2
+    name: "armgelenk_rechts_oberarm"   # dreht den Oberarm (alpha), Messblatt Teil B
+    model: "MG90S"
+    channel: 2
+    pwm_min_us: 950             # ab 900 µs steigt der Strom, bei 850 µs gibt das Gestänge nach
+    pwm_max_us: 2325            # [gemessen 2026-12-12] bei 2350 µs Anschlag oder Hänger; vorher 2200
+    home_us: 1500
+  - id: 3
+    name: "greifer"
+    model: "MG90S"
+    channel: 3
+    pwm_min_us: 1200            # zu, Spalt 1..2 mm
+    pwm_max_us: 1800            # ganz offen, 55 mm an der Spitze
+    home_us: 1500
+
+gripper:
+  # Normierung nach ANF-SW-04: open_ratio = 0.0 (gegriffen) .. 1.0 (offen zum Anfahren), linear in µs
+  closed_us: 1235               # [gewählt 2026-12-11, doku/21: Greifer] zwischen 1250 (locker) und 1225 µs (fest)
+  open_us: 1450                 # [gemessen 2026-12-11] 28 mm Spitze / 24 mm engste Stelle, 6..8 mm Spiel
+  # Öffnung an der Spitze [gemessen 2026-12-11]: 1200 µs 2 mm, 1450 µs 28 mm, 1500 µs 35 mm,
+  # 1600 µs 40 mm, 1800 µs 55 mm
+
+kinematics:
+  # Gemessene Kinematik (drivers/kinematik_4dof.py). Koordinaten = Feld des A4-Kalibrierblatts:
+  # Ursprung Schnitt Grundlinie/Mittellinie, x nach rechts, y vom Arm weg, z über dem Blatt.
+  # Mit den Endanschlägen erreicht der Greifpunkt den Tisch (z = 16 mm) nur auf einem Ring von
+  # etwa 154,5..176 mm um die Drehachse; in z = 55 mm etwa 133,5..202 mm [gerechnet 2026-12-13,
+  # mit h0 = 85 und r0 = 2,7 mm; vorher 157..183,5 bzw. 132..207,5 mm mit h0 = 80 und r0 = 6,2 mm].
+  # Wirksame Höhe: gemessen 80,0 [2026-12-11, A1] Tisch bis Schulterachse S; der Greifer stand bei Soll
+  # 15 mm aber 20 mm hoch [gemessen 2026-12-13, von Hand an G1], deshalb 5 mm höher gerechnet
+  # (mit 75 mm stand er noch höher: Fotos IMG_8116/8117)
+  h0_mm: 85.0
+  l1_mm: 80.0                   # [gemessen 2026-12-11, A2] Oberarm S-E
+  l2_mm: 80.0                   # [gemessen 2026-12-11, A3] Unterarm E-H
+  d_mm: 48.0                    # [gemessen 2026-12-11, A4] H bis Greifpunkt G waagerecht
+  e_mm: 10.0                    # [gemessen 2026-12-11, A5] G liegt so viel tiefer als H
+  # [gemessen 2026-12-13, Kreisscheibe z = 15 mm mit neuer Drehachse] Spitze im Mittel 5,2 mm zu weit innen;
+  # dann 2 mm und noch 1,5 mm weniger: Kegel saß beim Umsetzen zu weit vorn an der Greiferspitze
+  # [gemessen 2026-12-13, von Hand]; vorher 11,4 [gerechnet, Teil C] 15 mm von Hand minus 3,6 mm Kameraversatz
+  r0_mm: 2.7
+  # [gemessen 2026-12-13, experiments/drehachse_messen.py] Kreis durch 28 Orte von Marker 10, Rest 0,34 mm;
+  # vorher (-3,1 | -30,6) [gemessen 2026-12-09]
+  drehachse_mm: [-2.6, -25.5]
+  # [gemessen 2026-12-13] Winkel um die neue Achse minus Tabelle im Mittel -2,2° (auf und ab, 700..2400 µs)
+  # -> -2,6; an G1 von Hand nachgestellt, Achse 0 immer von unten: mit -2,6 Backen 3 mm links, mit -1,6
+  # 2 mm rechts -> -2,3 (1 mm bei R 170 mm = 0,34°) [gemessen 2026-12-13]; vorher -0,4 [gerechnet, G1 und A1]
+  achse0_versatz_grad: -2.3
+  beta_bezug_grad: -1.8         # [gemessen 2026-12-11] Mittel von beta in Teil C, Tabelle 2
+  kopplung: 0.158               # [gerechnet, G1] alpha sinkt bei tiefem Unterarm
+  # [µs, Grad]: Achse 0 Drehwinkel im Feld (0° = +x, gegen die Uhr) [gemessen 2026-12-10]
+  # 575–700 und 2450–2500 µs [gemessen 2026-12-12, Kamera, experiments/drehbereich.py], Ausgleichsgerade
+  # je Seite; 575 µs = 3 Uhr; 2500 µs [gerechnet, Gerade durch 2400–2475 µs]
+  achse0_tabelle: [[575, -0.6], [600, 1.8], [650, 6.5], [700, 11.2],
+                   [750, 15.6], [800, 20.3], [850, 24.5], [900, 29.4], [950, 33.9], [1000, 39.6],
+                   [1100, 50.7], [1200, 60.0], [1300, 69.2], [1400, 77.4], [1500, 85.9],
+                   [1600, 93.7], [1700, 102.8], [1800, 112.3], [1900, 121.6], [2000, 132.1],
+                   [2050, 136.4], [2100, 141.9], [2150, 146.1], [2200, 150.7], [2250, 156.0],
+                   [2300, 160.6], [2350, 164.7], [2400, 168.9], [2450, 173.3], [2475, 175.6],
+                   [2500, 177.8]]
+  # Achse 1 Unterarm beta, nach unten negativ, von oben angefahren; MG996R [gemessen 2026-12-13,
+  # Kamera, experiments/achse1_messen.py, Mittel aus Achse 2 = 1500 und 1700 µs, 600 µs nur 1500 µs]
+  achse1_tabelle: [[600, -71.3], [800, -56.4], [1000, -38.5], [1100, -30.6], [1200, -22.0],
+                   [1300, -14.5], [1400, -7.9], [1450, -7.1]]
+  # Achse 2 Oberarm alpha, Unterarm etwa waagerecht [gemessen 2026-12-11, Teil C, Fotos]
+  # 2250–2325 µs [gemessen 2026-12-12, Kamera, experiments/achse2_bereich.py], Ausgleichsgerade
+  achse2_tabelle: [[950, 134.7], [1100, 124.8], [1300, 105.3], [1500, 87.3], [1700, 70.1],
+                   [1900, 52.2], [2100, 34.5], [2200, 26.4], [2250, 21.1], [2300, 15.8], [2325, 13.1]]
+
+safety:
+  # Deterministische Schutzschicht (ANF-SW-06 / FMEA F1–F13); Endanschläge prüft zusätzlich die Firmware (ANF-FW-03)
+  z_min_mm: 5.0                 # Harte Tisch-Schutzgrenze für Ziel und alle Zwischenstellungen
+  z_max_mm: 165.0
+  x_min_mm: -205.0              # [gewählt 2026-12-12] 3 bis 9 Uhr, R bis 199,5 mm um die Drehachse;
+  x_max_mm: 205.0               #   Tisch neben dem A4-Blatt frei halten
+  y_min_mm: -45.0               # [gewählt 2026-12-12] 3/9 Uhr liegen bei y ≈ -31 mm (unter der Grundlinie)
+  y_max_mm: 210.0
+  tempo_min_us_je_s: 10.0       # [gewählt]
+  tempo_max_us_je_s: 200.0      # Firmware-Grenze; speed 0.5 -> 100 µs/s, am Arm erprobt (Spitze 0,3 A)
+  default_speed: 0.5
+  ueberschwingen_links_us: 50.0 # [gemessen 2026-12-10] Achse 1 hebt immer erst 50 µs darüber
+  ueberschwingen_rechts_us: 50.0 # [gewählt] Achse 2 kommt immer von unten an (Umkehrspanne 3,5° ≈ 34 µs)
+  ueberschwingen_dreh_us: 40.0  # [gewählt 2026-12-13] Achse 0 ebenso (Umkehrspanne 1,1°, höchstens 1,7° ≈ 19 µs)
+
+vision_calibration:
+  camera_model: "Logitech C270 HD"
+  camera_index: 0
+  aruco_dict: "DICT_4X4_50"
+  gripper_marker_id: 10
+  # Passmarken-Mitten des A4-Kalibrierfelds (Kante 30 mm, Grundlinie 20 mm über der Blattkante;
+  # `python3 -m vision.calibration --generate-sheet`); dasselbe Koordinatensystem wie kinematics
+  board_corner_coords_mm:
+    0: [-120.0, 160.0]          # oben links
+    1: [120.0, 160.0]           # oben rechts
+    2: [120.0, 25.0]            # unten rechts
+    3: [-120.0, 25.0]           # unten links
+  # Kamera am 2026-12-12 um etwa 6 cm zum Arm verschoben, damit 3 und 9 Uhr im Bild liegen
+  # (Bild auf dem Tisch x -252..203, y -68..190 mm). Vorher: 530 mm von Hand, Pose 521,6 über (4,0 | 68,5).
+  h_cam_mm: 498.8               # [gemessen 2026-12-12, Kamerapose aus den Passmarken, 55° Bilddiagonale gewählt; Logitech nennt 60° bzw. 30° ohne Bezugsrichtung, Stückliste]
+  x_cam_mm: 13.9                # [gemessen 2026-12-12, Kamerapose] Lotpunkt unter der Kamera (x)
+  y_cam_mm: 81.3                # [gemessen 2026-12-12, Kamerapose] Lotpunkt unter der Kamera (y)
+  h_marker_mm: 53.0             # [gemessen 2026-12-13, von Hand] Marker 10 bei Backen auf 16 mm (Kamera 52,0); vorher 50
+  d_tip_mm: 33.0                # [gemessen 2026-12-11, Teil E] Markermitte -> Kegelachse waagerecht
+
+workspace_scan:
+  # Direkt kompatibel mit experiments/workspace_heatmap.py (ScanConfig.from_yaml)
+  h_cam_mm: 498.8               # wie vision_calibration
+  x_cam_mm: 13.9
+  y_cam_mm: 81.3
+  h_marker_mm: 53.0
+  d_tip_mm: 33.0
+  z_greif_mm: 16.0              # [gemessen 2026-12-13] Backen 16 mm über dem Tisch greifen den Halmakegel am besten (vorher 15, doku/21: Greifpunkt zu Marker 10)
+  z_safe_mm: 55.0
+  move_speed: 0.5
+  safe_jump_threshold_mm: 45.0
+  settle_time_s: 0.5
+  n_frames: 8
+  frame_interval_s: 0.03
+  temp_peephole_every_n: 5
+  stufe: "Stufe_0"
+  messreihe: "M3_Workspace"
+  licht_szenario: "L1_Deckenlicht"
+
+peg_detector:
+  # OpenCV-Kegelerkennung (Mannherz 2024, Ruiz Holtgrefe 2025, Pessel 2025)
+  temporal_window: 4          # Zeitliches Tiefpassfilter gegen Kunstlichtflackern
+  illumination_mode: "clahe"  # "clahe", "global_he" oder "none" auf V-Kanal
+  clahe_clip_limit: 2.0
+  clahe_grid_size: [8, 8]
+  morph_open_kernel: 5        # Entfernt dünne DIN-A3-Millimeterpapier-Linien
+  morph_close_kernel: 5       # Schließt Glanzpunkte auf lackierten Kegeln
+  min_area_px: 80.0
+  max_area_px: 12000.0
+  min_circularity: 0.25
+  peg_height_mm: 12.0         # Mittlere Höhe der 24x12 mm Holzspielkegel für Parallaxe
+  memory_enabled: true        # Kurzzeitgedächtnis (Decay/Confidence) gegen Arm-Okklusion
+  match_radius_mm: 16.0
+  decay_max: 12
+
+llm_planner:
+  # High-Level Function Calling gegen RobotArmBase + HAZOP/STPA-Sicherheitswächter
+  backend: "fallback"         # "fallback" (offline), "lokal" (LLM auf dem Mac), "openai" oder "gemini" (Cloud)
+  # Lokales LLM, Entscheidung 2026-12-14 (Roadmap Schritt 3): OpenAI-kompatibler Server auf dem Mac,
+  # nur localhost/127.0.0.1/::1 zulässig, kein API-Schlüssel; Kamerabild bleibt auf dem Rechner (FMEA F11)
+  lokal_api_base_url: "http://localhost:11434/v1"   # Ollama
+  lokal_model: "qwen3-vl:8b-instruct"               # [gewählt] Bild + Tools, etwa 6 GB, Ollama ab 0.12.7
+  lokal_api_timeout_s: 120.0                        # erster Aufruf lädt das Modell in den Speicher
+  # Cloud (nur noch zum Vergleich): Schlüssel nur als Umgebungsvariable (FMEA F11)
+  model: "gpt-4o-mini"        # z. B. "gpt-4o-mini" oder "gemini-2.5-flash"
+  api_base_url: "https://api.openai.com/v1"
+  api_key_env: "OPENAI_API_KEY"
+  api_timeout_s: 20.0
+  temperature: 0.0
+  send_som_image: true        # Sendet annotiertes Set-of-Mark-Bild an multimodales LLM
+  z_place_mm: 16.0            # Stufe 0: Ablage in Greifhöhe wie beim Umsetztest AK-01 (G1 <-> A1)
+  min_speed: 0.15
+  max_speed: 0.85
+  default_speed: 0.5
+  settle_time_s: 0.25
+  min_peg_confidence: 0.5
+  allow_occluded_pick: false  # SOTIF: Verdeckte Kegel ([MEM]) nicht blind greifen
+  occupancy_clearance_mm: 18.0
+  max_steps: 20
+  max_consecutive_rejections: 3
+  degrade_to_fallback_on_error: true
+  dry_run: false
+  decision_log_dir: "data/llm_logs"
+  save_som_snapshots: true
+  sorting_zones_mm:
+    # Stufe 0: Ablagen nur auf dem erreichbaren Ring, auf R = 170 mm (Ring etwa 154,5..176 mm,
+    # Stand 2026-12-13 nach dem Umsetztest AK-01; die Mitte des Rings läge bei 165 mm) um die Drehachse (-2,6 | -25,5);
+    # Winkel im Feld in Klammern [gerechnet].
+    # Abstand je Zone 29,6 mm (Mitte 23,7 mm) > occupancy_clearance_mm.
+    # Freier Bereich für Kegel zum Sortieren: etwa 60°..80° und 100°..120°.
+    links:
+      - [-100.1, 113.8]   # 125°
+      - [-122.8, 94.7]    # 135°
+      - [-141.9, 72.0]    # 145°
+    mitte:
+      - [9.3, 144.1]      # 86°
+      - [-14.5, 144.1]    # 94°
+    rechts:
+      - [94.9, 113.8]     # 55°
+      - [117.6, 94.7]     # 45°
+      - [136.7, 72.0]     # 35°

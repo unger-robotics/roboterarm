@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="tit des" xml:lang="de" stroke-linecap="round" stroke-linejoin="round">
+  <title id="tit">Protokoll des Sortierlaufs</title>
+  <desc id="des">Simulierte Planerschritte und Beispielquoten. Keine Messung am Arm.</desc>
+  <defs>
+    <linearGradient id="blau" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#Eff9ff"/>
+      <stop offset="100%" stop-color="#D1EAF9"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EBFAF7"/>
+      <stop offset="100%" stop-color="#CAEEEA"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F5FE"/>
+      <stop offset="50%" stop-color="#91BFD3"/>
+      <stop offset="100%" stop-color="#517A9C"/>
+    </linearGradient>
+    <linearGradient id="dark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#557590"/>
+      <stop offset="50%" stop-color="#1D4262"/>
+      <stop offset="100%" stop-color="#0B2745"/>
+    </linearGradient>
+    <linearGradient id="arm" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7CD7EF"/>
+      <stop offset="50%" stop-color="#2389C5"/>
+      <stop offset="100%" stop-color="#166497"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#62D3D0"/>
+      <stop offset="50%" stop-color="#1099A2"/>
+      <stop offset="100%" stop-color="#006D84"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F82C46"/>
+      <stop offset="100%" stop-color="#CA0B2C"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5fcff"/>
+      <stop offset="100%" stop-color="#e1f3fc"/>
+    </linearGradient>
+    <linearGradient id="Rot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A20927"/>
+      <stop offset="33%" stop-color="#FA505D"/>
+      <stop offset="67%" stop-color="#D11638"/>
+      <stop offset="100%" stop-color="#820D26"/>
+    </linearGradient>
+    <linearGradient id="Gruen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#156E64"/>
+      <stop offset="33%" stop-color="#64DDA9"/>
+      <stop offset="67%" stop-color="#22A77E"/>
+      <stop offset="100%" stop-color="#0C6E51"/>
+    </linearGradient>
+    <linearGradient id="Blau" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#19568B"/>
+      <stop offset="33%" stop-color="#4EBAFD"/>
+      <stop offset="67%" stop-color="#1975CD"/>
+      <stop offset="100%" stop-color="#103F78"/>
+    </linearGradient>
+    <linearGradient id="Gelb" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C4870B"/>
+      <stop offset="33%" stop-color="#FFF08A"/>
+      <stop offset="67%" stop-color="#FEC535"/>
+      <stop offset="100%" stop-color="#B77705"/>
+    </linearGradient>
+    <linearGradient id="Lila" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#503589"/>
+      <stop offset="33%" stop-color="#A18BE4"/>
+      <stop offset="67%" stop-color="#8557BE"/>
+      <stop offset="100%" stop-color="#482779"/>
+    </linearGradient>
+    <linearGradient id="Schwarz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0C1828"/>
+      <stop offset="33%" stop-color="#6B7E91"/>
+      <stop offset="67%" stop-color="#2B4052"/>
+      <stop offset="100%" stop-color="#152039"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1920" height="1080" fill="#FAFDFE" rx="0"/>
+  <text x="960" y="31" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#10588B" font-weight="700" text-anchor="middle" id="Beschriftung-000">PROJEKT 2    ·    WAVESHARE 17257    /    06 VON 06</text>
+  <text x="960" y="87" font-family="Arial, Liberation Sans, sans-serif" font-size="52" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-001">Wer hat entschieden und was zählt als Treffer?</text>
+  <text x="960" y="130" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-002">Ein Planerschritt kann neun Bewegungsphasen auslösen. Wie lässt sich der Ablauf nachprüfen?</text>
+  <line x1="628" y1="191" x2="648" y2="191" stroke="#CF1031" stroke-width="4"/>
+  <path d="M642 184 l12 7 -12 7Z" fill="#CF1031"/>
+  <line x1="1259" y1="191" x2="1279" y2="191" stroke="#CF1031" stroke-width="4"/>
+  <path d="M1273 184 l12 7 -12 7Z" fill="#CF1031"/>
+  <g id="Abschnitt-6-1" transform="translate(24 153)">
+    <rect x="0" y="0" width="608" height="430" fill="white" rx="15" stroke="#389CC2" stroke-width="2"/>
+    <circle cx="39" cy="37" r="26" fill="#CF1031"/>
+    <text x="39" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="white" font-weight="700" text-anchor="middle" id="Beschriftung-003">6.1</text>
+    <text x="80" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-004">Gleiche Ausgangslage</text>
+    <text x="588" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#175082" font-weight="700" text-anchor="end" id="Beschriftung-005">S. 19, 24</text>
+    <rect x="16" y="75" width="576" height="211" fill="#E5F4FB" rx="12"/>
+    <rect x="33" y="91" width="200" height="76" fill="white" rx="9"/>
+    <text x="133" y="124" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-006">Regelplaner</text>
+    <text x="133" y="151" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-007">fallback</text>
+    <line x1="249" y1="129" x2="293" y2="129" stroke="#007C88" stroke-width="3"/>
+    <path d="M349 119 l-13 34 q20 7 40 0 l-13 -34Z" fill="url(#Rot)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="356" cy="111" r="14" fill="url(#Rot)"/>
+    <text x="394" y="131" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-008">#1</text>
+    <path d="M473 119 l-13 34 q20 7 40 0 l-13 -34Z" fill="url(#Blau)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="480" cy="111" r="14" fill="url(#Blau)"/>
+    <text x="518" y="131" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-009">#2</text>
+    <rect x="33" y="185" width="200" height="76" fill="white" rx="9"/>
+    <text x="133" y="218" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-010">Lokales Modell</text>
+    <text x="133" y="245" font-family="Arial, Liberation Sans, sans-serif" font-size="20" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-011">lokal</text>
+    <line x1="249" y1="223" x2="293" y2="223" stroke="#007C88" stroke-width="3"/>
+    <path d="M349 213 l-13 34 q20 7 40 0 l-13 -34Z" fill="url(#Rot)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="356" cy="205" r="14" fill="url(#Rot)"/>
+    <text x="394" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-012">#1</text>
+    <path d="M473 213 l-13 34 q20 7 40 0 l-13 -34Z" fill="url(#Blau)" stroke="#09264D" stroke-width="2"/>
+    <circle cx="480" cy="205" r="14" fill="url(#Blau)"/>
+    <text x="518" y="225" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-013">#2</text>
+    <text x="304.0" y="326" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-014">Rot links und Blau rechts als Auftrag.</text>
+    <text x="304.0" y="361" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-015">Modus und Startbild je Lauf festhalten.</text>
+    <rect x="16" y="379" width="576" height="42" fill="#D8F3F0" rx="10"/>
+    <text x="304.0" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-016">Beide Versuche mit mock_4dof</text>
+  </g>
+  <g id="Abschnitt-6-2" transform="translate(656 153)">
+    <rect x="0" y="0" width="608" height="430" fill="white" rx="15" stroke="#389CC2" stroke-width="2"/>
+    <circle cx="39" cy="37" r="26" fill="#CF1031"/>
+    <text x="39" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="white" font-weight="700" text-anchor="middle" id="Beschriftung-017">6.2</text>
+    <text x="80" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-018">Protokoll lesen</text>
+    <text x="588" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#175082" font-weight="700" text-anchor="end" id="Beschriftung-019">S. 19, 24</text>
+    <rect x="17" y="75" width="574" height="49" fill="#E3F3FA" rx="6"/>
+    <text x="38" y="108" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-020">world_model</text>
+    <text x="558" y="108" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="400" text-anchor="end" id="Beschriftung-021">Was ist sichtbar?</text>
+    <rect x="17" y="129" width="574" height="49" fill="#E3F7F1" rx="6"/>
+    <text x="38" y="162" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-022">tool_call</text>
+    <text x="558" y="162" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="400" text-anchor="end" id="Beschriftung-023">Wer wählt was?</text>
+    <rect x="17" y="183" width="574" height="49" fill="#E3F3FA" rx="6"/>
+    <text x="38" y="216" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-024">safety_check</text>
+    <text x="558" y="216" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="400" text-anchor="end" id="Beschriftung-025">Zugelassen?</text>
+    <rect x="17" y="237" width="574" height="49" fill="#E3F7F1" rx="6"/>
+    <text x="38" y="270" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-026">execution</text>
+    <text x="558" y="270" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="400" text-anchor="end" id="Beschriftung-027">Was lief ab?</text>
+    <text x="304.0" y="326" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-028">tool_call.backend_name pro Schritt lesen.</text>
+    <text x="304.0" y="361" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-029">Auch nach drei Ablehnungen nachprüfen.</text>
+    <rect x="16" y="379" width="576" height="42" fill="#FFF0D0" rx="10"/>
+    <text x="304.0" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#914100" font-weight="700" text-anchor="middle" id="Beschriftung-030">Ein Rückfall kann ohne Fehlerflag erfolgen.</text>
+  </g>
+  <g id="Abschnitt-6-3" transform="translate(1288 153)">
+    <rect x="0" y="0" width="608" height="430" fill="white" rx="15" stroke="#389CC2" stroke-width="2"/>
+    <circle cx="39" cy="37" r="26" fill="#CF1031"/>
+    <text x="39" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="white" font-weight="700" text-anchor="middle" id="Beschriftung-031">6.3</text>
+    <text x="80" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-032">Simulationsbeleg</text>
+    <text x="588" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#175082" font-weight="700" text-anchor="end" id="Beschriftung-033">S. 24</text>
+    <text x="27" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-034">Rot → links</text>
+    <rect x="221" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="248" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="275" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="302" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="329" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="356" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="383" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="410" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="437" y="84" width="22" height="32" fill="#007C88" rx="5"/>
+    <text x="580" y="110" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="end" id="Beschriftung-035">9 × OK</text>
+    <text x="27" y="180" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-036">Blau → rechts</text>
+    <rect x="221" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="248" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="275" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="302" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="329" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="356" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="383" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="410" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <rect x="437" y="154" width="22" height="32" fill="#007C88" rx="5"/>
+    <text x="580" y="180" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="end" id="Beschriftung-037">9 × OK</text>
+    <text x="27" y="250" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-038">finish_task</text>
+    <text x="340" y="250" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-039">COMPLETED</text>
+    <text x="580" y="250" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="end" id="Beschriftung-040">Ende</text>
+    <text x="304.0" y="320" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-041">Drei Planerschritte im vorhandenen Log.</text>
+    <text x="304.0" y="355" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-042">Je Umsetzung neun Einträge in fsm_trace.</text>
+    <rect x="16" y="379" width="576" height="42" fill="#D8F3F0" rx="10"/>
+    <text x="304.0" y="408" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-043">Belegt ist nur der Regelplaner.</text>
+  </g>
+  <g id="Abschnitt-6-4" transform="translate(24 608)">
+    <rect x="0" y="0" width="886" height="422" fill="white" rx="15" stroke="#389CC2" stroke-width="2"/>
+    <circle cx="39" cy="37" r="26" fill="#CF1031"/>
+    <text x="39" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="white" font-weight="700" text-anchor="middle" id="Beschriftung-044">6.4</text>
+    <text x="80" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-045">Jeden Versuch protokollieren</text>
+    <text x="866" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#175082" font-weight="700" text-anchor="end" id="Beschriftung-046">S. 12, 19</text>
+    <rect x="19" y="79" width="848" height="54" fill="#E7F5FA" rx="7"/>
+    <text x="38" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-047">Zone voll?</text>
+    <text x="297" y="115" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="400" text-anchor="start" id="Beschriftung-048">Vor der Aufnahme alle drei Plätze belegt?</text>
+    <rect x="19" y="138" width="848" height="54" fill="#E4F6F1" rx="7"/>
+    <text x="38" y="174" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-049">Zyklus fertig?</text>
+    <text x="297" y="174" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="400" text-anchor="start" id="Beschriftung-050">Bis zur Ablage durchgelaufen?</text>
+    <rect x="19" y="197" width="848" height="54" fill="#E7F5FA" rx="7"/>
+    <text x="38" y="233" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-051">Richtige Zone?</text>
+    <text x="297" y="233" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="400" text-anchor="start" id="Beschriftung-052">Istfarbe und tatsächliche Zone vergleichen.</text>
+    <rect x="19" y="256" width="848" height="54" fill="#E4F6F1" rx="7"/>
+    <text x="38" y="292" font-family="Arial, Liberation Sans, sans-serif" font-size="25" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-053">Steht der Kegel?</text>
+    <text x="297" y="292" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#09264D" font-weight="400" text-anchor="start" id="Beschriftung-054">Aufrechten Stand getrennt eintragen.</text>
+    <text x="443.0" y="350" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-055">Lauf, Log-ID, Schritt und erste Fehlerstelle je Zeile festhalten.</text>
+    <rect x="19" y="368" width="848" height="42" fill="#FDE7ED" rx="10"/>
+    <text x="443.0" y="397" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#AB1435" font-weight="700" text-anchor="middle" id="Beschriftung-056">Bei Abbruch bleibt der Versuch im Nenner aller Starts.</text>
+  </g>
+  <g id="Abschnitt-6-5" transform="translate(934 608)">
+    <rect x="0" y="0" width="962" height="422" fill="white" rx="15" stroke="#389CC2" stroke-width="2"/>
+    <circle cx="39" cy="37" r="26" fill="#CF1031"/>
+    <text x="39" y="45" font-family="Arial, Liberation Sans, sans-serif" font-size="22" fill="white" font-weight="700" text-anchor="middle" id="Beschriftung-057">6.5</text>
+    <text x="80" y="47" font-family="Arial, Liberation Sans, sans-serif" font-size="31" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-058">Zwei Quoten für dieselbe Reihe</text>
+    <text x="942" y="44" font-family="Arial, Liberation Sans, sans-serif" font-size="21" fill="#175082" font-weight="700" text-anchor="end" id="Beschriftung-059">S. 12, 20</text>
+    <text x="34" y="116" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-060">Alle Starts</text>
+    <rect x="382" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="422" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="462" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="502" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="542" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="582" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="622" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="662" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="702" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="742" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="782" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <rect x="822" y="91" width="34" height="32" fill="#176997" rx="4"/>
+    <text x="917" y="117" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-061">12</text>
+    <text x="34" y="167" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-062">Zyklus fertig</text>
+    <rect x="382" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="422" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="462" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="502" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="542" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="582" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="622" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="662" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="702" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="742" y="142" width="34" height="32" fill="#007C88" rx="4"/>
+    <rect x="782" y="142" width="34" height="32" fill="#E4EDF3" rx="4"/>
+    <rect x="822" y="142" width="34" height="32" fill="#E4EDF3" rx="4"/>
+    <text x="917" y="168" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-063">10</text>
+    <text x="34" y="218" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="700" text-anchor="start" id="Beschriftung-064">Richtige Zone und aufrecht</text>
+    <rect x="382" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="422" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="462" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="502" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="542" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="582" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="622" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="662" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="702" y="193" width="34" height="32" fill="#008166" rx="4"/>
+    <rect x="742" y="193" width="34" height="32" fill="#E4EDF3" rx="4"/>
+    <rect x="782" y="193" width="34" height="32" fill="#E4EDF3" rx="4"/>
+    <rect x="822" y="193" width="34" height="32" fill="#E4EDF3" rx="4"/>
+    <text x="917" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="26" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-065">9</text>
+    <text x="481" y="264" font-family="Arial, Liberation Sans, sans-serif" font-size="23" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-066">Beispiel mit neun richtigen Zonen, alle neun aufrecht</text>
+    <rect x="16" y="284" width="455" height="42" fill="#D8F3F0" rx="10"/>
+    <text x="243.5" y="313" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#007C88" font-weight="700" text-anchor="middle" id="Beschriftung-067">AK-04 · richtig / fertig = 9/10 = 90 %</text>
+    <rect x="483" y="284" width="463" height="42" fill="#DBEEFB" rx="10"/>
+    <text x="714.5" y="313" font-family="Arial, Liberation Sans, sans-serif" font-size="23.0" fill="#09264D" font-weight="700" text-anchor="middle" id="Beschriftung-068">Streng · Treffer / Starts = 9/12 = 75 %</text>
+    <text x="481.0" y="360" font-family="Arial, Liberation Sans, sans-serif" font-size="25.0" fill="#09264D" font-weight="400" text-anchor="middle" id="Beschriftung-069">Wilson-Intervall für 9/10 bei 95 % Konfidenz rund 60–98 %.</text>
+    <text x="483" y="398" font-family="Arial, Liberation Sans, sans-serif" font-size="24" fill="#CF1031" font-weight="700" text-anchor="middle" id="Beschriftung-070">Für den realen Arm fehlen die Sortierdaten.</text>
+  </g>
+  <text x="25" y="1064" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#315776" font-weight="400" text-anchor="start" id="Beschriftung-071">GitHub 4ecfa8c · ai/llm_planner.py · Simulation 20261221_152242 · Rechenbeispiel aus Blatt 12</text>
+  <text x="1893" y="1064" font-family="Arial, Liberation Sans, sans-serif" font-size="19" fill="#315776" font-weight="400" text-anchor="end" id="Beschriftung-072">Laborheft · Ausgabe 3   /   S. = Blatt im Laborheft</text>
+</svg>
