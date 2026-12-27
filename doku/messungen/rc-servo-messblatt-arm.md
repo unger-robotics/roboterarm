@@ -59,7 +59,7 @@ Alle Ströme in dieser Tabelle sind am Netzteil bei \qty{7,0}{\volt} abgelesen. 
 
 Der Arm von links gesehen, Greifer links wie im Foto vom 10.12.2026, in der Ruhestellung (Achse 0, 2 und 3 auf \qty{1500}{\micro\second}, Achse 1 auf \qty{1400}{\micro\second}, von oben angefahren). Sockel, Wanne und $L_1$ sind nach dem Maßbild von Waveshare gezeichnet (Waveshare o. J., Abschnitt „Dimensions“), $h_0 = \qty{78}{\milli\metre}$ ist aus dessen Seitenansicht abgegriffen [KI-Ergänzung]. Die übrigen Proportionen sind aus den Fotos und dem Teilefoto der Montageanleitung geschätzt (Waveshare 2019, Teileübersicht), die Maße selbst kommen aus Teil A. Die Vorderkante der Bodenplatte steht an der x-Achse des Kalibrierfelds (Foto des Nutzers vom 10.12.2026):
 
-![Seitenansicht des Arms von links in der Ruhestellung mit den Messpunkten S, E, H, G, K, C und Marker 10 und den Maßen A1 bis A10](images/messungen/rc-servo-messblatt-arm-seitenansicht.svg){width=100%}
+![Seitenansicht des Arms von links in der Ruhestellung mit den Messpunkten S, E, H, G, K, C und Marker 10 und den Maßen A1 bis A10](../images/messungen/rc-servo-messblatt-arm-seitenansicht.svg){width=100%}
 
 So ist der Arm gebaut (Waveshare 2019, Schritte 5 bis 13; Fotos des Nutzers vom 10.12.2026 von links, von vorn und von hinten):
 
@@ -89,7 +89,7 @@ Die Schrauben F, T, A und P der Parallelführung gehören nicht zu den Messpunkt
 
 Der Arm von oben in der Ruhestellung, Greifer nach vorn. Hier ist zu sehen, was links und was rechts sitzt, und von oben misst sich $r_0$. Die Backen bilden ein vorn offenes Sechseck, der Kegel sitzt zwischen den Spitzen (Foto des Nutzers vom 10.12.2026); das Gestänge ist seitlich nur geschätzt:
 
-![Draufsicht des Arms in der Ruhestellung mit Drehachse, Achse S, den Servos von Achse 1 und 2 und den Maßen A4 und A6](images/messungen/rc-servo-messblatt-arm-draufsicht.svg){width=85%}
+![Draufsicht des Arms in der Ruhestellung mit Drehachse, Achse S, den Servos von Achse 1 und 2 und den Maßen A4 und A6](../images/messungen/rc-servo-messblatt-arm-draufsicht.svg){width=85%}
 
 Zum Ausprobieren gibt es das 3D-Modell `rc-servo-arm-3d.html`: Dort lassen sich die vier Achsen in \unit{\micro\second} bewegen und Kegel umsetzen. Seit dem 13.12.2026 rechnet es wie `drivers/kinematik_4dof.py`: $L_1$, $L_2$, $d$ und $e$ aus Teil A, $h_0$ und $r_0$ als wirksame Werte (Teil A, erster Absatz), die Stützstellen von Achse 2 aus Teil C und die von Achse 1 aus der Messung mit dem MG996R vom 13.12.2026 (Dokument 21).
 

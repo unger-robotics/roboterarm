@@ -311,9 +311,9 @@ Die Dateinamen im Text verweisen auf Quellen, die zum Teil außerhalb dieses Rep
 | Quelle | Ort | Wo die volle Angabe herkommt |
 | :--------------- | :-------------------- | :-------------------------- |
 | Aufgabenstellung `RC-Servo-Roboterarm.pdf` | `doku/projekt/` | Dokument 19, Quellen: Loviscach (o. J.) |
-| Lehrmaterial `2526ws`, Ingenieurmathematik 1 und 2 | `~/daten/fachbuecher/loviscach/` | Dokument 19, Quellen: Loviscach (2025, 2025/2026a, 2025/2026b, 2026) |
-| Sechs Abschlussarbeiten | `~/daten/fachbuecher/humanoiden-robotik/` | Dokument 18, Quellen; Seitenangaben in der Notiz `abschlussarbeiten-myon-fundstellen.md` dort |
-| Fachbücher | `~/daten/fachbuecher/` mit `INDEX.md` und `literatur.bib` | Lesehinweise unten |
+| Lehrmaterial `2526ws`, Ingenieurmathematik 1 und 2 | `~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/loviscach/` | Dokument 19, Quellen: Loviscach (2025, 2025/2026a, 2025/2026b, 2026) |
+| Sechs Abschlussarbeiten | `~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/humanoiden-robotik/` | Dokument 18, Quellen; Seitenangaben in der Notiz `abschlussarbeiten-myon-fundstellen.md` dort |
+| Fachbücher | `~/daten/Fachbibliothek/` mit `INDEX.md` und `literatur.bib` | Lesehinweise unten |
 
 Am 2026-12-13 mit Stichwörtern und Textstellen gegen die Abschlussarbeiten und das Lehrmaterial geprüft; vollständig gelesen sind die Quellen dafür nicht. Berichtigt sind die Zuschreibungen an Mannherz, Pessel und Ruiz Holtgrefe (Abschnitt 2.2 und M5); eigene Annahmen und Beispiele sind seitdem als solche benannt.
 

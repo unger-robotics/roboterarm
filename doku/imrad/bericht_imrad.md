@@ -104,7 +104,7 @@ Table: Kanalbelegung und Aktorik des eingefrorenen Aufbaus (`stufe0-ms1`, Stand 
 - **Servoversorgung:** Labornetzteil `-G1` (PeakTech 6225 A) bei $12{,}0\,\text{V}$ / Strombegrenzung $1{,}4\,\text{A}$, allpolige Trennstelle `-X1` (XT60), *Servo Driver HAT* `-K2` mit Abwärtsregler MP1584 ($5\,\text{V}$, max. $3\,\text{A}$) und Linearregler RT9193-33 ($3{,}3\,\text{V}$ für PCA9685 `VDD`, Pin 28) [@waveshare2022schematic; @nxp2009pca9685]. Eigene Messung am 13.12.2026 (Prüfpunkt `MP1`: $3{,}3\,\text{V}$ gegen Masse bei abgezogenem XIAO; kein Durchgang zwischen `P4` Pin 1 und `VDD`).
 - **Logikversorgung & Bus:** Seeed XIAO ESP32-S3 Plus (`-K1`) getrennt über USB ($5\,\text{V} \rightarrow 3{,}3\,\text{V}$) vom Mac (`-K3`); `3V3` des XIAO speist nur die Pull-up-Widerstände `-R1`, `-R2` ($4{,}7\,\text{k}\Omega$) am *Inter-Integrated-Circuit*-Bus (I²C: `SDA` GPIO5, `SCL` GPIO6); `P2` Pin 1 ($5\,\text{V}$) bleibt gegen Rückspeisung frei.]
 
-![Übersichtsschaltplan des Gesamtaufbaus mit Versorgung, Datenwegen, Pulsweitenmodulation (PWM) sowie Optik und Mechanik (Blatt 1; SVG mit KI-Unterstützung nach eigenen Vorgaben erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](images/plaene/rc-servo-uebersichtsplan.pdf){width=95%}
+![Übersichtsschaltplan des Gesamtaufbaus mit Versorgung, Datenwegen, Pulsweitenmodulation (PWM) sowie Optik und Mechanik (Blatt 1; SVG mit KI-Unterstützung nach eigenen Vorgaben erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](../images/plaene/rc-servo-uebersichtsplan.svg){width=95%}
 
 [SCHREIBIMPULS – 1 Absatz zur PWM-Takterzeugung selbst verfassen: 12-Bit-Auflösung (4096 Schritte) des PCA9685 [@nxp2009pca9685], Formel für den Vorteiler (unten), eigener Messwert $f_{\text{osz}} = 25{,}848\,\text{MHz}$ (statt $25\,\text{MHz}$ Datenblatt-Nennwert), resultierender Vorteiler 125 bei $f_{\text{PWM}} = 50\,\text{Hz}$ (Periode $\approx 19{,}97\,\text{ms}$, Schrittweite $\approx 4{,}87\,\mu\text{s}$, $1{,}5\,\text{ms} \approx 308$ Schritte).]
 
@@ -118,7 +118,7 @@ $$\text{Vorteiler} = \operatorname{round}\!\left(\frac{f_{\text{osz}}}{4096 \cdo
 - **Absatz 2 (Firmware-Zustandsautomat):** `firmware/lib/zustand/zustand.cpp` (11 der 38 automatisierten Firmware-Unit-Tests, `pio test -d firmware -e native`), *Finite State Machine* (`GESPERRT`, `BEREIT`, `FAHRT`), *Fail-Safe*-Anlauf (`setup()` schaltet PWM ab, `ANF-FW-05`), gestaffeltes Zuschalten alle $1000\,\text{ms}$ (`ANF-FW-14`), achsweise Rampen (`ANF-FW-04`), Endanschläge (`ANF-FW-03`), 500-ms-Watchdog (`ANF-FW-07`), Vorteiler-Rücklesen (`ANF-FW-10`), Vorrang von `STOPP` (hält) und `SPERREN` (kraftlos, `ANF-FW-12`).
 - **Absatz 3 (Kamera & zweistufige Kinematik):** Logitech C270 ($1280 \times 720\,\text{Pixel}$) mit vier ArUco-Marken und projektiver Homographie (`vision/calibration.py`, `ANF-SW-03`, `[QUELLE PRÜFEN & LESEN: @szeliski2022vision]`). Zweistufige Berechnung (`drivers/kinematik_4dof.py`): (1) Zielkoordinaten über die Armmaße in Gelenkwinkel (`[QUELLE PRÜFEN & LESEN: @lynch2017modern]`; $h_0 = 85\,\text{mm}$ und $r_0 = 2{,}7\,\text{mm}$ sind keine gemessenen Maße, sondern beim Greifen an G1 nachgestellte Wirkwerte, Dokument 21), (2) empirisch vermessene Stützstellen-Tabellen (`config/waveshare_4dof.yaml`) in Pulsbreiten (`PULS <achse> <us> <us/s>`), da reale Servos vom Nennbereich ($500\,\mu\text{s}$ bis $2500\,\mu\text{s}$) [@waveshare2018hat] abweichen.]
 
-![Funktionsschaltplan Signalweg von der Bildaufnahme über Erkennung, Umrechnung und Firmware bis zur Greiferlage (Blatt 4; SVG mit KI-Unterstützung erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](images/plaene/rc-servo-funktionsplan-signalweg.pdf){width=95%}
+![Funktionsschaltplan Signalweg von der Bildaufnahme über Erkennung, Umrechnung und Firmware bis zur Greiferlage (Blatt 4; SVG mit KI-Unterstützung erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](../images/plaene/rc-servo-funktionsplan-signalweg.svg){width=95%}
 
 ## Objekterkennung, KI-Planung, Schutzschicht und Datenschutz
 
@@ -128,7 +128,7 @@ $$\text{Vorteiler} = \operatorname{round}\!\left(\frac{f_{\text{osz}}}{4096 \cdo
 - **Absatz 2 (Datenschutz / *Privacy by Design* nach Art. 5 Abs. 1 Verordnung (EU) 2016/679 [DSGVO]):** Entschieden ist das lokale LLM (14.12.2026): Das Kamerabild bleibt auf dem Mac, der Planer lässt nur Adressen auf dem eigenen Rechner zu (FMEA F11). Nur falls doch ein Cloud-LLM zum Vergleich läuft, dokumentieren: Bildbeschnitt auf das Arbeitsfeld (FMEA F11), organisatorische Regel gegen Hände/Personen/Dokumente im Sichtfeld, API-Schlüssel nur als Umgebungsvariable, geprüfte Anbieter-Bedingungen zu Drittlandtransfer/Speicherdauer/Trainings-Opt-out, lokale Lösung bzw. Einwilligung für den Bedientest M6 sowie Speicher- und Löschkonzept für `data/llm_logs/`.
 - **Absatz 3 (Sortierablauf, Schutzschicht & Degradation `ANF-AUF-04`):** `run_sorting_session` (`ai/llm_planner.py`), max. 20 Planungszyklen (*Wahrnehmen, Planen, Prüfen, Ausführen, Protokollieren*), nummerierte Kegel im Bild (`[QUELLE PRÜFEN & LESEN: @yang2023som]`, `[QUELLE PRÜFEN & LESEN: @liu2024moka]`). Deterministische Schutzschicht (`ANF-SW-06`) aus Fehlermöglichkeits- und Einflussanalyse (FMEA), *Hazard and Operability Study* (HAZOP) und *Systems-Theoretic Process Analysis* (STPA, `[QUELLE PRÜFEN & LESEN: @leveson2018stpa]`): Prüfung von Format, Erreichbarkeit, Tempo, Zonenbelegung (max. 3 Kegel je Zone) und Erkennungssicherheit. Gestufte **Degradation**: Bei LLM-Ausfall plant der regelbasierte Planer nur diesen einen Zug, im nächsten Zyklus fragt das Programm wieder das LLM; nach 3 Ablehnungen in Folge übernimmt der regelbasierte Planer ganz; nach erneut 3 Ablehnungen in Folge geordneter Abbruch mit Ruhestellung – klar abgrenzen vom Sofortabbruch (`Strg+C` / Laufzeitfehler sendet `SPERREN`, Arm wird kraftlos ohne Ruhestellung). Übergabe (*Handover*) an Menschen, 9 feste Bewegungsschritte, Trockenlauf `--dry-run` (wahrnehmen, planen, prüfen und protokollieren, aber kein Fahrbefehl an den Arm; die Schritte stehen nur als `DRY_RUN` im Log, unabhängig vom gewählten Treiber). Davon getrennt: `--driver mock_4dof` nutzt den echten Treiber mit simuliertem Transport (Nachbildung der Firmware mit virtueller Uhr), aber ohne Physikmodell der Mechanik.]
 
-![Programmablaufplan des Sortierbetriebs mit Schutzschicht, Degradation auf den regelbasierten Planer und Handover (Blatt 6; SVG mit KI-Unterstützung erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](images/plaene/rc-servo-funktionsplan-sortierablauf.pdf){width=75%}
+![Programmablaufplan des Sortierbetriebs mit Schutzschicht, Degradation auf den regelbasierten Planer und Handover (Blatt 6; SVG mit KI-Unterstützung erstellt, geprüft 13.12.2026, neu gesetzt 14.12.2026).](../images/plaene/rc-servo-funktionsplan-sortierablauf.svg){width=75%}
 
 ## Versuchs- und Messdesign
 
@@ -172,19 +172,19 @@ Table: Gemessene statische Kräfte und berechnete Drehmomente der Messreihe M1 (
 | 150 | [TODO] | [TODO] | [TODO] |
 | [TODO: $r_{\max}$] | [TODO] | [TODO] | [TODO] |
 
-![Kraft und Drehmoment in Abhängigkeit vom Hebelarm in Anlehnung an DIN 461 (M1; Fehlerbalken zeigen den Größtfehler).](../plots/m1_kraft_drehmoment.pdf){width=85%}
+**Geplante Abbildung** · Kraft und Drehmoment in Abhängigkeit vom Hebelarm in Anlehnung an DIN 461 (M1; Fehlerbalken zeigen den Größtfehler). Datei nach der Messung einfügen (`../../plots/m1_kraft_drehmoment.pdf`).
 
 ### M2: Elastizität und Nachschwingen
 
 [GEPLANT – nach MS2 Auslenkungen für $0{,}5\,\text{N}$ bis $2{,}0\,\text{N}$ (Mittelwert und Standardabweichung über je 5 Wiederholungen), Nachgiebigkeit in $\text{mm}/\text{N}$, gemessene Bildrate der C270 in $\text{Bilder}/\text{s}$ (fps), theoretische Frequenzgrenze (halbe Bildrate) und beobachtetes Nachschwingen sachlich berichten; auf Abbildung 5 verweisen.]
 
-![Auslenkung am Greifer über der Prüflast in Anlehnung an DIN 461 (M2; Fehlerbalken zeigen die Standardabweichung aus $n = 5$ Wiederholungen).](../plots/m2_elastizitaet.pdf){width=85%}
+**Geplante Abbildung** · Auslenkung am Greifer über der Prüflast in Anlehnung an DIN 461 (M2; Fehlerbalken zeigen die Standardabweichung aus $n = 5$ Wiederholungen). Datei nach der Messung einfügen (`../../plots/m2_elastizitaet.pdf`).
 
 ### M3: Wiederholgenauigkeit und Umkehrspiel
 
 [GEPLANT – nach MS2 systematischen Positionsfehler, zufällige Streuung (Wiederholgenauigkeit) und Umkehrspiel in mm aus [TODO: Zahl] Anfahrten je Rasterpunkt getrennt berichten; auf Abbildung 6 verweisen.]
 
-![Räumliche Verteilung von Positionsfehler, Wiederholstreuung und Umkehrspiel auf dem Polarraster (M3; $n =$ [TODO] Anfahrten je Punkt).](../plots/m3_wiederholgenauigkeit.pdf){width=85%}
+**Geplante Abbildung** · Räumliche Verteilung von Positionsfehler, Wiederholstreuung und Umkehrspiel auf dem Polarraster (M3; $n =$ [TODO] Anfahrten je Punkt). Datei nach der Messung einfügen (`../../plots/m3_wiederholgenauigkeit.pdf`).
 
 ## Zeitverhalten und Latenz (M4)
 
@@ -198,7 +198,7 @@ Table: Ergebnisse der Latenzmessungen (M4).
 | Kamera-Erfassungsverzögerung (Logitech C270) | [TODO] | [TODO] | [TODO] | [TODO] |
 | Antwortzeit multimodales LLM pro Planungszyklus | [TODO] | [TODO] | [TODO] | [TODO] |
 
-![Histogramm der seriellen Bus-Latenz über $n = 1000$ Schreib-Lese-Zyklen in Anlehnung an DIN 461 (M4).](../plots/m4_latenz_histogramm.pdf){width=85%}
+**Geplante Abbildung** · Histogramm der seriellen Bus-Latenz über $n = 1000$ Schreib-Lese-Zyklen in Anlehnung an DIN 461 (M4). Datei nach der Messung einfügen (`../../plots/m4_latenz_histogramm.pdf`).
 
 ## Objekterkennung: OpenCV und multimodales LLM im Vergleich (M5)
 

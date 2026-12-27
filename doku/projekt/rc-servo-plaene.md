@@ -72,7 +72,7 @@ rsvg-convert -f pdf -w 210mm -h 297mm -o ablauf.pdf images/plaene/rc-servo-funkt
 
 Der Übersichtsschaltplan zeigt den ganzen Aufbau:
 
-![Blatt 1, Übersichtsschaltplan: Geräte des Aufbaus mit Versorgung, Daten, Servo-PWM sowie Optik und Mechanik](images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
+![Blatt 1, Übersichtsschaltplan: Geräte des Aufbaus mit Versorgung, Daten, Servo-PWM sowie Optik und Mechanik](../images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
 
 Der Plan trennt drei Wege:
 
@@ -86,7 +86,7 @@ Die Aufbauanleitung zeigt den MG996R unter der Grundplatte des Arms als Antrieb 
 
 Dieser Plan zeigt jede Leitung, die du selbst steckst oder klemmst:
 
-![Blatt 2, Verbindungsschaltplan: Netzteil, XIAO, Servo Driver HAT und vier Servos](images/plaene/rc-servo-schaltplan-verdrahtung.svg){width=100%}
+![Blatt 2, Verbindungsschaltplan: Netzteil, XIAO, Servo Driver HAT und vier Servos](../images/plaene/rc-servo-schaltplan-verdrahtung.svg){width=100%}
 
 Die Farben der Linien entsprechen den Leitungen am Aufbau. Weil eine Farbe allein nichts aussagen darf, steht an jeder Leitung zusätzlich das Kurzzeichen der Aderfarbe:
 
@@ -134,7 +134,7 @@ Links und rechts gelten mit Blick vom XIAO in Richtung Greifer. Dieselbe Zuordnu
 
 Dieser Plan zeigt, woher jede Spannung kommt und welche Anschlüsse nicht verbunden werden dürfen:
 
-![Blatt 3, Übersichtsschaltplan Versorgung: Servoversorgung über das Netzteil und Logikversorgung des XIAO über USB](images/plaene/rc-servo-schaltplan-versorgung.svg){width=100%}
+![Blatt 3, Übersichtsschaltplan Versorgung: Servoversorgung über das Netzteil und Logikversorgung des XIAO über USB](../images/plaene/rc-servo-schaltplan-versorgung.svg){width=100%}
 
 > [!warning] Die Logikspannung des PCA9685 kommt vom HAT selbst
 >
@@ -163,7 +163,7 @@ Der HAT führt seine 5-V-Schiene an P2 Pin 1 und über den Widerstand R17 mit \q
 
 Der Plan zeigt, welche Größe von Stufe zu Stufe weitergegeben wird:
 
-![Blatt 4, Funktionsschaltplan Signalweg: vom Kamerabild über Erkennung, Umrechnung und Firmware bis zur Lage des Greifers](images/plaene/rc-servo-funktionsplan-signalweg.svg){width=100%}
+![Blatt 4, Funktionsschaltplan Signalweg: vom Kamerabild über Erkennung, Umrechnung und Firmware bis zur Lage des Greifers](../images/plaene/rc-servo-funktionsplan-signalweg.svg){width=100%}
 
 Jede Stufe hat einen Eingang und einen Ausgang, die sich einzeln prüfen lassen:
 
@@ -202,7 +202,7 @@ Welche Pulsbreite zu welchem Winkel gehört, ist je Achse gemessen. Die Firmware
 
 Der Plan zeigt die drei Zustände der Firmware und was sie wechseln lässt:
 
-![Blatt 5, Zustandsdiagramm Firmware: Zustände Gesperrt, Bereit und Fahrt mit ihren Übergängen; die Freigabe führt nach Bereit, dort schalten die Achsen nacheinander zu](images/plaene/rc-servo-funktionsplan-firmware.svg){width=100%}
+![Blatt 5, Zustandsdiagramm Firmware: Zustände Gesperrt, Bereit und Fahrt mit ihren Übergängen; die Freigabe führt nach Bereit, dort schalten die Achsen nacheinander zu](../images/plaene/rc-servo-funktionsplan-firmware.svg){width=100%}
 
 Die Übergänge mit Antwort und Regel, so wie `firmware/lib/zustand/zustand.cpp` sie umsetzt; das Zuschalten und `FEHLER ANLAUF` stehen in `firmware/src/main.cpp`:
 
@@ -252,7 +252,7 @@ Die Zustände heißen in der Firmware `GESPERRT`, `BEREIT` und `FAHRT`. Die Befe
 
 Blatt 6 zeigt einen Durchlauf, so wie `run_sorting_session` in `ai/llm_planner.py` ihn ausführt:
 
-![Blatt 6, Programmablaufplan Sortieren: wahrnehmen, planen, prüfen, ausführen und protokollieren, höchstens 20 Schritte](images/plaene/rc-servo-funktionsplan-sortierablauf.svg){width=100%}
+![Blatt 6, Programmablaufplan Sortieren: wahrnehmen, planen, prüfen, ausführen und protokollieren, höchstens 20 Schritte](../images/plaene/rc-servo-funktionsplan-sortierablauf.svg){width=100%}
 
 Die Schritte im Einzelnen:
 
@@ -272,7 +272,7 @@ Der Entwurf vom 3. Dezember 2026 sah nach jedem Ablegen eine eigene Prüfung vor
 
 Blatt 7 fasst den Aufbau für den Einstieg zusammen. Es zeigt dieselben Geräte wie Blatt 1, legt den Blick aber auf die Frage, wer was tut:
 
-![Blatt 7, Aufbau und Aufgabenteilung: Mac mit Python für Bild, Erkennung, Umrechnung und Ablauf, XIAO ESP32-S3 Plus nur für die Servos](images/plaene/rc-servo-aufbau-aufgabenteilung.svg){width=100%}
+![Blatt 7, Aufbau und Aufgabenteilung: Mac mit Python für Bild, Erkennung, Umrechnung und Ablauf, XIAO ESP32-S3 Plus nur für die Servos](../images/plaene/rc-servo-aufbau-aufgabenteilung.svg){width=100%}
 
 - **Mac mit Python (-K3):** holt das Bild, erkennt Kegel und Passmarken, rechnet Pixel in Millimeter und über die Gelenkwinkel in Pulsbreiten um und führt den Sortierablauf.
 - **XIAO ESP32-S3 Plus (-K1):** nimmt `PULS`-Befehle an, prüft die Endanschläge, fährt die Rampe und meldet nur auf Anfrage. Winkel rechnet er nur für `FAHRE` und für die Anzeige in `ZUSTAND` und `HILFE` um; `FAHRE` benutzt der Treiber nicht.

@@ -124,7 +124,7 @@ Die Erkenntnisse aus den sechs Abschlussarbeiten (Dokument 18), dem `2526ws`-Mat
 
 # Quellen
 
-Im Text stehen die Dateinamen; sie gehören zu Loviscach (2025, 2025/2026a, 2025/2026b, 2026). Die lokalen Kopien liegen außerhalb dieses Repos unter `~/daten/fachbuecher/loviscach/`. Dieses Material ist am 12.12.2026 abgerufen, die Skripte `IMA2_07` und `IMA2_09` am 13.12.2026. Am 13.12.2026 geprüft: Jede im Text genannte Datei liegt dort vor, und die Aussagen der Abschnitte 2 und 3 sind mit Stichwörtern und Textstellen gegen die docx-Fassungen, die Praktikumsblätter, die Skripte und die Modulübersichten gehalten. Nicht prüfbar war die handschriftliche Tafelmitschrift `Extended_Kalman_Filter.pdf`.
+Im Text stehen die Dateinamen; sie gehören zu Loviscach (2025, 2025/2026a, 2025/2026b, 2026). Die lokalen Kopien liegen außerhalb dieses Repos unter `~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/loviscach/`. Dieses Material ist am 12.12.2026 abgerufen, die Skripte `IMA2_07` und `IMA2_09` am 13.12.2026. Am 13.12.2026 geprüft: Jede im Text genannte Datei liegt dort vor, und die Aussagen der Abschnitte 2 und 3 sind mit Stichwörtern und Textstellen gegen die docx-Fassungen, die Praktikumsblätter, die Skripte und die Modulübersichten gehalten. Nicht prüfbar war die handschriftliche Tafelmitschrift `Extended_Kalman_Filter.pdf`.
 
 Loviscach, J. (2025): *Ingenieurmathematik 1 (Analysis).* Modulübersicht mit Stand 2025-10-11. Skripte `IMA1_AN_02` bis `IMA1_AN_14` und Seminaraufgaben bis `IMA1_AN_15`. Lokale Kopie `Ingenieurmathematik_1/`.
 

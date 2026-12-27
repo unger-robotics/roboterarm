@@ -81,7 +81,7 @@ Zu jedem Dokument 01 bis 21 liegt seit 13.12.2026 daneben ein PDF gleichen Namen
 
 | Quelle | Ort auf dem Mac | Wofür | Volle Angabe |
 | :--- | :--- | :--- | :--- |
-| Aufgabenstellung (Loviscach, Projekt 2, Wintersemester 2026/27) | [projekt/RC-Servo-Roboterarm.pdf](../projekt/RC-Servo-Roboterarm.pdf), im Repo | Herkunft und Rahmen des Projekts | Dokument 19, Quellen |
-| Lehrmaterial `2526ws`, Ingenieurmathematik 1 und 2 (Loviscach) | `~/daten/fachbuecher/loviscach/` | Maßstäbe für Umsetzung, Messung, Sicherheit, Bericht und Vortrag | Dokument 19, Quellen |
-| Sechs Abschlussarbeiten aus dem Neurorobotik-Labor | `~/daten/fachbuecher/humanoiden-robotik/` | Übertragbare Lösungen für Bus-Servos, Bildverarbeitung und Mechanik | Dokument 18, Quellen |
-| Fachbuch-Bibliothek | `~/daten/fachbuecher/` mit `INDEX.md` und `literatur.bib` | Grundlagen; zitiert wird nach Autor-Jahr mit gedruckter Buchseite (`latex/SCHREIB-HINWEISE.md`) | Lesehinweise in Dokument 20, Abschnitt 7.1 |
+| Aufgabenstellung (Loviscach, Projekt 2, Wintersemester 2026/27) | [Projektrahmen](../links.md) · `RC-Servo-Roboterarm.pdf` nur lokal | Herkunft und Rahmen des Projekts | Dokument 19, Quellen |
+| Lehrmaterial `2526ws`, Ingenieurmathematik 1 und 2 (Loviscach) | `~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/loviscach/` | Maßstäbe für Umsetzung, Messung, Sicherheit, Bericht und Vortrag | Dokument 19, Quellen |
+| Sechs Abschlussarbeiten aus dem Neurorobotik-Labor | `~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/humanoiden-robotik/` | Übertragbare Lösungen für Bus-Servos, Bildverarbeitung und Mechanik | Dokument 18, Quellen |
+| Fachbuch-Bibliothek | `~/daten/Fachbibliothek/` mit `INDEX.md` und `literatur.bib` | Grundlagen; zitiert wird nach Autor-Jahr mit gedruckter Buchseite (`latex/SCHREIB-HINWEISE.md`) | Lesehinweise in Dokument 20, Abschnitt 7.1 |

@@ -26,7 +26,7 @@ tags:
 
 ## Hardware
 * [github.com/unger-robotics](https://github.com/unger-robotics)
-* [github.com/unger-robotics/amr-projekt](https://github.com/unger-robotics/amr-projekt)
+* [github.com/unger-robotics/amr-autonomy-lab](https://github.com/unger-robotics/amr-autonomy-lab)
 * STM32U575
 * ESP32S3 SEEED
 * Bare-Metal-Entwicklung

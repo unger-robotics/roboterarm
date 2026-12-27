@@ -65,7 +65,7 @@ Der Weg vom Kamerabild zum Greifpunkt hat fünf Teilvorgänge [KI-Ergänzung]:
 
 Die Seitenansicht zeigt den Arm in der Ebene, in der er sich hebt und streckt (Schema mit frei gewählten Längen und Winkeln [KI-Ergänzung]):
 
-![Seitenansicht des Arms mit Winkeln und Längen](images/lernen/rc-servo-kinematik-aruco-erklaeren-seitenansicht.svg){.hoch}
+![Seitenansicht des Arms mit Winkeln und Längen](../images/lernen/rc-servo-kinematik-aruco-erklaeren-seitenansicht.svg){.hoch}
 
 **So liest man die Seitenansicht:** Die Drehachse steht senkrecht auf der Grundplatte. Von der Schulter führt der Oberarm zum Ellbogen, der Unterarm weiter zum Handgelenk und der Greifer von dort zum Greifpunkt P. Orange sind die Größen, die gemessen oder gerechnet werden.
 
@@ -89,13 +89,13 @@ Die Größen der Seitenansicht [KI-Ergänzung]:
 
 Die Draufsicht zeigt, wie Kalibrierfeld und Arm zueinander liegen (Vorschlag für die Skizze nach T5 [KI-Ergänzung]):
 
-![Draufsicht: Kalibrierfeld, Koordinaten und Lage des Arms](images/lernen/rc-servo-kinematik-aruco-erklaeren-draufsicht.svg){.hoch}
+![Draufsicht: Kalibrierfeld, Koordinaten und Lage des Arms](../images/lernen/rc-servo-kinematik-aruco-erklaeren-draufsicht.svg){.hoch}
 
 **So liest man die Draufsicht:** Der Ursprung O liegt im Schnitt von Grundlinie und Mittellinie. Die x-Achse zeigt nach rechts, die y-Achse vom Arm weg. Der Arm steht unterhalb des Blatts; seine Drehachse D liegt auf der verlängerten Mittellinie im Abstand $a$ von der Grundlinie. Die Quadrate ID 0 bis ID 3 sind die Passmarken, P1 bis P5 die Kontrollpunkte, K ist ein Kegel.
 
 So hängen die Begriffe zusammen:
 
-![Concept Map: vom Kegel auf der Grundplatte bis zum Greifer am Zielpunkt](images/lernen/rc-servo-kinematik-aruco-erklaeren-conceptmap.svg){.hoch}
+![Concept Map: vom Kegel auf der Grundplatte bis zum Greifer am Zielpunkt](../images/lernen/rc-servo-kinematik-aruco-erklaeren-conceptmap.svg){.hoch}
 
 **So liest man die Concept Map:** Oben stehen die drei Dinge, die die Kamera sieht: Kegel, Passmarken und Kontrollpunkte. Die Homographie macht aus einem Bildpunkt einen Plattenpunkt. Die Rückwärtsrechnung braucht dazu den Abstand $a$ und die Armlängen und liefert die Winkel. Die Kalibrierung macht aus jedem Winkel eine Pulsbreite. Orange sind die Stellen, an denen geprüft werden muss.
 
@@ -103,7 +103,7 @@ So hängen die Begriffe zusammen:
 
 Die Wirkkette zeigt vier Abläufe:
 
-![Wirkkette: Kamera einmessen, Kegel anfahren, Störung durch die Höhe und Kontrolle am Greifer](images/lernen/rc-servo-kinematik-aruco-erklaeren-wirkkette.svg){.hoch}
+![Wirkkette: Kamera einmessen, Kegel anfahren, Störung durch die Höhe und Kontrolle am Greifer](../images/lernen/rc-servo-kinematik-aruco-erklaeren-wirkkette.svg){.hoch}
 
 **So liest man die Wirkkette:** Zeile 1 läuft einmal und gilt, solange Kamera, Arm und Passmarken ihre Lage zueinander behalten (Unger 2026a, A5). Zeile 2 läuft für jeden Kegel. Zeile 3 zeigt, was die Höhe über der Platte stört. Zeile 4 gleicht aus, dass die Servos ihre Stellung nicht melden.
 
@@ -327,7 +327,7 @@ Eselsbrücke [KI-Ergänzung]: Die Kamera sagt wo, die Kinematik sagt wie, der Ma
 
 ## Mindmap
 
-![Mindmap: vom Bild zum Greifer](images/lernen/rc-servo-kinematik-aruco-erklaeren-mindmap.svg){.hoch}
+![Mindmap: vom Bild zum Greifer](../images/lernen/rc-servo-kinematik-aruco-erklaeren-mindmap.svg){.hoch}
 
 **So liest man die Mindmap:** In der Mitte steht das Thema. Die sechs Äste folgen gegen den Uhrzeigersinn dem Weg der Erklärung: Passmarken, Homographie, Kontrollpunkte, Kinematik, Kalibrierung und Grenzen. An jedem Ast hängen die Schlüsselwörter, die man dazu wissen muss.
 

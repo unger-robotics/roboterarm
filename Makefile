@@ -1,8 +1,6 @@
 # Baut aus jeder Markdown-Notiz in doku/<ordner>/ ein PDF daneben (pandoc + xelatex).
-# make läuft im Root: Style, Filter und Schriften liegen unter latex/. Bildpfade
-# in den Notizen sind relativ zu doku/ (images/<ordner>/datei.svg liegt unter
-# doku/images/, so wie Obsidian sie im Vault auflöst); pandoc sucht dort über
-# --resource-path=doku.
+# Bildpfade beginnen bei der Markdown-Datei. Für bestehende Notizen
+# durchsucht Pandoc zusätzlich doku/.
 # Meta-Dateien (CLAUDE.md/README.md) sind keine Notizen -> vom PDF-Build ausnehmen
 # (haben kein Titel-Frontmatter und ließen den Build sonst mit "No \title" abbrechen).
 # Die Notizen liegen eine Ebene tief in Themenordnern (doku/projekt/, doku/hardware/,
@@ -46,7 +44,7 @@ SVGREFS = latex/svgrefs.py
 # landet \mathrm{...} als roher LaTeX-Text außerhalb des Mathe-Modus).
 PANDOC_OPTS = -f markdown+tex_math_single_backslash \
 	--pdf-engine=xelatex --toc --toc-depth=2 \
-	--resource-path=$(NOTES) \
+	--resource-path=$(dir $<):$(NOTES) \
 	-H $(STYLE) \
 	--lua-filter=$(FILTER) \
 	--lua-filter=$(FILTER_TABLE) \
@@ -76,9 +74,9 @@ titleimg = $(shell p=$$(sed -n -E 's/^(titelbild|titleimage|title-image): *"?([^
 # PDF-Namen als Prerequisites: Grafik geaendert -> Grafik-PDF und Notiz-PDF
 # werden neu gebaut, auch wenn die .md unveraendert blieb. (patsubst steht in
 # einer Variable, weil Make ein % in den Prerequisites einer Musterregel durch
-# den Stamm ersetzen wuerde.) Die Pfade in der Notiz sind relativ zu doku/,
-# addprefix macht sie relativ zum Root.
-svgdeps = $(addprefix $(NOTES)/,$(shell python3 $(SVGREFS) < '$(1)'))
+# den Stamm ersetzen wuerde.) Die Pfade ../images/ und images/ bezeichnen
+# denselben Bilderordner unter doku/.
+svgdeps = $(addprefix $(NOTES)/,$(patsubst ../images/%,images/%,$(shell python3 $(SVGREFS) < '$(1)')))
 svgpdfs = $(patsubst %.svg,%.pdf,$(call svgdeps,$(1)))
 
 all: $(SVGPDF) $(PDF)
@@ -115,7 +113,7 @@ DEPS = $(STYLE) $(FILTER) $(FILTER_TABLE) $(FILTER_LINKS) $(FILTER_CODE) $(FILTE
 	$(THEME) $(PREP) $(DATEFMT) $(TAGS) $(SVGREFS) $(ASSETS)
 
 # Logo-Kleinform und QR-Code aus dem Style (§15): als Prerequisites, damit eine
-# neue Logo-Version (aus design/logo3) die Notizen neu baut. Die leere Regel
+# neue Logo-Version (aus design/logo_github) die Notizen neu baut. Die leere Regel
 # hält sie aus der Musterregel %.pdf: %.md heraus (sonst sucht Make latex/*.md).
 ASSETS = latex/logo-jan-rund-klein.pdf latex/qr-github-unger-robotics.pdf
 $(ASSETS): ;

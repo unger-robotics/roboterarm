@@ -122,9 +122,9 @@ Die Spalte Bedeutung ist [KI-Ergänzung]. Darauf musst du achten:
 
 Kanal 0 in Neutralstellung nach `n`, in der Firmware steht `F_OSZ_HZ` auf $\qty{25}{\mega\hertz}$:
 
-![Messung 1, zwei Perioden im Bild, mit Übersicht aller Messwerte](images/messungen/rc-servo-oszi-kanal0-25mhz-5ms-uebersicht.jpg){width=100%}
+![Messung 1, zwei Perioden im Bild, mit Übersicht aller Messwerte](../images/messungen/rc-servo-oszi-kanal0-25mhz-5ms-uebersicht.jpg){width=100%}
 
-![Messung 1, ein Puls gedehnt, mit Statistik der Pulsbreite](images/messungen/rc-servo-oszi-kanal0-25mhz-500us-statistik.jpg){width=100%}
+![Messung 1, ein Puls gedehnt, mit Statistik der Pulsbreite](../images/messungen/rc-servo-oszi-kanal0-25mhz-500us-statistik.jpg){width=100%}
 
 Messwerte und Sollwerte aus der Firmware (main.cpp, Teil 3 und Teil 5):
 
@@ -162,9 +162,9 @@ Warum die Zahlen so zusammenhängen, erklärt [[rc-servo-aufgabe-oszillator]].
 
 Kanal 0 in Neutralstellung nach `n`, mit `F_OSZ_HZ = 25848000`:
 
-![Messung 2, zwei Perioden im Bild, mit Übersicht und Statistik](images/messungen/rc-servo-oszi-kanal0-25848khz-5ms-uebersicht.jpg){width=100%}
+![Messung 2, zwei Perioden im Bild, mit Übersicht und Statistik](../images/messungen/rc-servo-oszi-kanal0-25848khz-5ms-uebersicht.jpg){width=100%}
 
-![Messung 2, ein Puls gedehnt, mit Übersicht und Statistik](images/messungen/rc-servo-oszi-kanal0-25848khz-500us-uebersicht.jpg){width=100%}
+![Messung 2, ein Puls gedehnt, mit Übersicht und Statistik](../images/messungen/rc-servo-oszi-kanal0-25848khz-500us-uebersicht.jpg){width=100%}
 
 Vergleich mit den erwarteten Werten:
 
@@ -231,7 +231,7 @@ Die Frequenz bleibt in allen Stufen bei $\qty{50,08}{\hertz}$. Halte mit den Gat
 
 Kanal 0 in Neutralstellung, Gerät eingestellt wie in Messung 3, Teil B: $\qty[per-mode=symbol]{100}{\milli\second\per\oszidiv}$, Delay $\qty{400}{\milli\second}$, Trigger Impuls $\le \qty{1,45}{\milli\second}$, Speichertiefe 14M. Oben links steht „Ready“: Das Gerät wartet auf den ersten kurzen Puls, `0` war noch nicht gesendet. Das Bild ist das erste Bildschirmfoto, das `scripts/oszi_screenshot.py` vom Gerät geholt hat, am 03.12.2026, noch mit der Fassung vor dem Umbau nach den Code-Regeln:
 
-![Messung 4, Neutralpulse über 1,4 s mit Statistik, Bildschirmfoto über LAN](images/messungen/rc-servo-oszi-test.png){width=100%}
+![Messung 4, Neutralpulse über 1,4 s mit Statistik, Bildschirmfoto über LAN](../images/messungen/rc-servo-oszi-test.png){width=100%}
 
 Abgelesen aus der Statistik:
 
@@ -258,7 +258,7 @@ python3 scripts/oszi_screenshot.py rc-servo-oszi-test --zeigen
 Das Bild liegt danach als PNG im Ordner `images/messungen/`. In eine Notiz kommt es so:
 
 ```markdown
-![Titel](images/messungen/rc-servo-oszi-test.png){width=100%}
+![Titel](../images/messungen/rc-servo-oszi-test.png){width=100%}
 ```
 
 Der Name steht ohne Endung. Erlaubt sind Buchstaben ohne Umlaute, Ziffern, Punkt, Bindestrich und Unterstrich. Das Skript meldet am Ende den Pfad der Datei und ihre Größe in Bildpunkten.

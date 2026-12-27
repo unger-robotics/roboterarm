@@ -121,9 +121,9 @@ Die Kreisscheibe danach (gleiche Winkel, $R = 158{,}5 \ldots 182{,}5\,\text{mm}$
 
 Das wirksame $h_0 = 85\,\text{mm}$ und $r_0 = 2{,}7\,\text{mm}$ sind keine Maße des Arms, sondern fassen die Fehler der Tabellen in der Mitte des Rings zusammen. Gemessen ist $h_0 = 80\,\text{mm}$; die Backen standen bei $z = 15\,\text{mm}$ rund $5\,\text{mm}$ zu hoch, die Kreisscheibe hatte das schon angedeutet (Marker $56\,\text{mm}$ statt $50\,\text{mm}$).
 
-![Seitenansicht: Greifer an G1 zu hoch](images/messungen/rc-servo-b6-greifer-zu-hoch-seitenansicht-2026-12-13.jpg)
+![Seitenansicht: Greifer an G1 zu hoch](../images/messungen/rc-servo-b6-greifer-zu-hoch-seitenansicht-2026-12-13.jpg)
 
-![Draufsicht: Greifer an G1 links neben der y-Achse](images/messungen/rc-servo-b6-greifer-zu-hoch-draufsicht-2026-12-13.jpg)
+![Draufsicht: Greifer an G1 links neben der y-Achse](../images/messungen/rc-servo-b6-greifer-zu-hoch-draufsicht-2026-12-13.jpg)
 
 **Ergebnis: zehn von zehn [gemessen 2026-12-13].** Mit Kegel (Halma) auf G1, Start aus der Ruhestellung, fünfmal G1 → A1 und fünfmal zurück: Der Arm hat den Kegel zehnmal von zehn sauber gegriffen und abgelegt (gezählt vom Nutzer). Pulse G1 $1571/752/2296\,\text{µs}$, A1 $1907/751/2296\,\text{µs}$. Eine Umsetzung dauert $30{,}6\,\text{s}$, die erste mit Fahrt aus der Ruhestellung $43{,}1\,\text{s}$. Die Kamera hat bei allen 20 Absenkungen Marker 10 gesehen:
 
@@ -153,9 +153,9 @@ Achse 1 und 2 stehen an allen drei Stellen auf $751 \ldots 752$ bzw. $2296\,\tex
 
 **Am 9-Uhr-Ende dreht Achse 0 etwas zu weit [gemessen 2026-12-13].** Zuerst sah es an W175 so aus, als stünde der Greifer etwa $7\,\text{mm}$ zu kurz. Bezug war dabei die Mitte eines Winkels, der seitlich an der Grundplatte anlag. Diese Mitte liegt aber nicht auf der Linie durch die Drehachse ($y = -25{,}5\,\text{mm}$), sondern laut Foto etwa $7 \ldots 12\,\text{mm}$ darunter. Bei $0^\circ$ und $90^\circ$ fiel das nicht auf. Mit dem Winkel an der gedruckten Grundlinie $y = 0$ (Foto unten) liegt die Greifermitte an W175 bei $y \approx -20\,\text{mm}$ statt $-10{,}7\,\text{mm}$. Bei $R = 170\,\text{mm}$ steht sie also bei etwa $178^\circ$ statt $175^\circ$ und rund $9\,\text{mm}$ zu weit Richtung $180^\circ$. Die Kamera zeigt dieselbe Richtung, nur schwächer: `experiments/drehachse_messen.py` mit Pulsen bis $2500\,\text{µs}$ (Arm gestreckt, $z = 55\,\text{mm}$, 24 Punkte) ergab über $2400\,\text{µs}$ $+0{,}8 \ldots +1{,}6^\circ$ gegen Tabelle und Versatz, bei $2494\,\text{µs}$ also etwa $176{,}4^\circ$. Bis $2300\,\text{µs}$ liegt die Abweichung bei höchstens $\pm 1{,}2^\circ$. Drehachse dabei $(-2{,}3 \mid -25{,}8)\,\text{mm}$, $0{,}4\,\text{mm}$ neben dem Wert in der YAML; Rest $0{,}41\,\text{mm}$, Umkehrspanne im Mittel $0{,}08^\circ$. Das ist nicht die Umkehrspanne des Servos: Seit dem Umsetztest fährt der Treiber Achse 0 auch in der Abwärtsreihe jeden Puls von unten an (`move_pulses` → `_plane` in `drivers/waveshare_4dof.py`); die $0{,}08^\circ$ zeigen, dass das wirkt. Rohdaten: `data/drehachse_20261213_141129.csv`. Die Tabelle von Achse 0 bleibt vorerst, wie sie ist: Laut Nutzer passt die Stellung für den Zweck. Die Sortierzonen reichen ohnehin nur bis $145^\circ$ ($\le 2200\,\text{µs}$), und dort stimmen Tabelle und Messung.
 
-![Erster Bezug: Winkel seitlich an der Grundplatte, Mitte des Schenkels als 180°-Linie](images/messungen/rc-servo-w175-bezug-grundplatte-2026-12-13.jpg)
+![Erster Bezug: Winkel seitlich an der Grundplatte, Mitte des Schenkels als 180°-Linie](../images/messungen/rc-servo-w175-bezug-grundplatte-2026-12-13.jpg)
 
-![Zweiter Bezug: Winkel an der Grundlinie y = 0, Greifermitte an W175 etwa 20 mm darunter](images/messungen/rc-servo-w175-bezug-grundlinie-2026-12-13.jpg)
+![Zweiter Bezug: Winkel an der Grundlinie y = 0, Greifermitte an W175 etwa 20 mm darunter](../images/messungen/rc-servo-w175-bezug-grundlinie-2026-12-13.jpg)
 
 **Für Messungen von Hand gilt:** Bezug ist immer die gedruckte Grundlinie $y = 0$ bzw. die Mittellinie $x = 0$ des Blatts, nie die Grundplatte. Nur so passen Hand, Kamera und Planer zusammen.
 

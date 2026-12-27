@@ -12,9 +12,8 @@ Dazu kommen die nummerierten Dokumente `doku/docs/01_…` bis `doku/docs/21_…`
 oder `titel:` hat.
 Das Makefile findet jeden Unterordner von `doku/` selbst; `make liste` zeigt die
 gefundenen Notizen. `make` läuft trotzdem im Root: Style, Filter und Schriften
-werden über `latex/…` geladen, und Bildpfade in den Notizen sind relativ zu
-`doku/` (`images/<ordner>/datei.svg`, nicht `../images/…`; pandoc sucht dort über
-`--resource-path=doku`). Eine einzelne Notiz baut
+werden über `latex/…` geladen. Bildpfade beginnen bei der Notiz, z. B.
+`../images/plaene/rc-servo-uebersichtsplan.svg`. Pandoc sucht zusätzlich in `doku/`. Eine einzelne Notiz baut
 `make doku/<ordner>/<notiz>.pdf`.
 
 **Grundsatz:** Ein PDF unter `doku/` mit gleichnamiger `.md` ist ein Artefakt; `make
@@ -66,7 +65,7 @@ sind SVG-Grafiken im Text (`{width=70%}`, `{.hoch}`, §10, §14), `<details>`-L�
 `doku/projekt/rc-servo-roadmap.md` (`{.hoch}`),
 `doku/lernen/rc-servo-aufgabe-oszillator.md` (`<details>`) und Dokument 20
 (FMEA-Tabelle in `::: {.quer .eng}`). Nach jeder Änderung erst alle Notizen,
-dann die Plan-Notiz prüfen. Außerhalb dieses Repos, im Design-Ordner `logo3`, gibt es die Testnotiz
+dann die Plan-Notiz prüfen. Außerhalb dieses Repos, im Design-Ordner `logo_github`, gibt es die Testnotiz
 `notizen/testnotiz.md`; sie deckt zusätzlich Grafiken im Text (`{.hoch}`), einen
 `::: quer`-Block (§10), Gefahr-Kasten, KI-Zeile (§18) und Literaturverzeichnis
 (§19) ab. Dort `N=notizen/testnotiz` setzen; in diesem Repo gibt es keine solche Sammelnotiz.
@@ -270,8 +269,8 @@ zur Bildunterschrift. Die Attribute wählen die Art, dieselbe Angabe wirkt in
 Obsidian:
 
 ```markdown
-![Blatt 1, Übersichtsschaltplan …](images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
-![Bildunterschrift …](images/datei.svg){width=70%}
+![Blatt 1, Übersichtsschaltplan …](../images/plaene/rc-servo-uebersichtsplan.svg){width=100%}
+![Bildunterschrift …](../images/datei.svg){width=70%}
 ```
 
 | Angabe in der Notiz                                       | Ergebnis im PDF                                                                 |

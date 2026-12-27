@@ -36,4 +36,4 @@ bleibt sichtbar, was aus einer Quelle stammt und was von der KI.
 
 Grundlage: die Stichwortsammlungen zum Zitieren und zu Quellen
 (`stichworte-zitieren.md`, `stichworte-quellen.md`) im Ordner
-`~/daten/fachbuecher/wissenschaftliches-arbeiten/`, außerhalb des Repos.
+`~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/wissenschaftliches-arbeiten/`, außerhalb des Repos.

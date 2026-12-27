@@ -16,7 +16,7 @@ Stand 13.12.2026. Der Arm ist gebaut, die Firmware läuft, und der Umsetztest AK
 
 Die Grafik zeigt die fünf Schritte, ihre Abhängigkeiten und die Meilensteine:
 
-![Roadmap der Stufe 0: erledigter Stand, fünf Schritte bis zum Bericht, fünf Meilensteine und die offenen Entscheidungen](images/plaene/rc-servo-roadmap.svg){.hoch}
+![Roadmap der Stufe 0: erledigter Stand, fünf Schritte bis zum Bericht, fünf Meilensteine und die offenen Entscheidungen](../images/plaene/rc-servo-roadmap.svg){.hoch}
 
 Schritt 2 und Schritt 3 hängen nur von Schritt 1 ab und können nebeneinander laufen. Schritt 4 braucht die bewertete Erkennung aus Schritt 3. Schritt 5 braucht die Ergebnisse aus Schritt 2 und Schritt 4.
 
