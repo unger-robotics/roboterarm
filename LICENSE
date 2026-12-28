@@ -8,6 +8,7 @@ Lizenzen dieses Repositorys
    Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py,
    Konstruktion-3D-Druck/Blender-Lernbeispiele/*.py,
    Konstruktion-3D-Druck/Roboterarm-17257/Quellen/*.py,
+   Konstruktion-3D-Druck/Oberarm-FreeCAD-FEM/Quellen/*.py,
    Konstruktion-3D-Druck/Roboterarm-17257/Blender/*.py,
    doku/images/lernen/lernschritt_grafiken.py und
    Laborheft/**/*.py, Laborheft/Rechenhilfen/*.ipynb, Laborheft/requirements.txt

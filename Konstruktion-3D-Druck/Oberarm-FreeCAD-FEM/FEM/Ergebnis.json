@@ -1,0 +1,22 @@
+{
+  "masse_g": 6.94,
+  "volumen_mm3": 2571.07,
+  "netz_mm": 2.0,
+  "knoten": 25540,
+  "elemente": 13084,
+  "kraft_N": 2.0,
+  "senkung_E_links_mm": 0.13744,
+  "senkung_E_rechts_mm": 0.06376,
+  "senkung_E_mittel_mm": 0.1006,
+  "vonMises_max_MPa": 18.22,
+  "vonMises_max_ort_mm": [
+    0.8,
+    -8.0,
+    -1.39
+  ],
+  "auflager_N": [
+    0.0,
+    0.0,
+    1.99577
+  ]
+}

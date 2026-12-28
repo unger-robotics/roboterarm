@@ -1,0 +1,177 @@
+[
+  {
+    "fall": "Netz 2,0",
+    "blech": 1.5,
+    "breite": 8.0,
+    "masse_g": 6.94,
+    "volumen_mm3": 2571.07,
+    "netz_mm": 2.0,
+    "knoten": 25508,
+    "elemente": 13094,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.13744,
+    "senkung_E_rechts_mm": 0.06376,
+    "senkung_E_mittel_mm": 0.1006,
+    "vonMises_max_MPa": 18.22,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      0.0,
+      1.99577
+    ]
+  },
+  {
+    "fall": "Netz 1,2",
+    "blech": 1.5,
+    "breite": 8.0,
+    "masse_g": 6.94,
+    "volumen_mm3": 2571.07,
+    "netz_mm": 1.2,
+    "knoten": 40038,
+    "elemente": 20828,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.13866,
+    "senkung_E_rechts_mm": 0.06375,
+    "senkung_E_mittel_mm": 0.1012,
+    "vonMises_max_MPa": 17.51,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      0.0,
+      1.99577
+    ]
+  },
+  {
+    "fall": "Netz 0,6",
+    "blech": 1.5,
+    "breite": 8.0,
+    "masse_g": 6.94,
+    "volumen_mm3": 2571.07,
+    "netz_mm": 0.6,
+    "knoten": 122532,
+    "elemente": 67721,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.13956,
+    "senkung_E_rechts_mm": 0.06403,
+    "senkung_E_mittel_mm": 0.1018,
+    "vonMises_max_MPa": 18.57,
+    "vonMises_max_ort_mm": [
+      0.71,
+      -8.0,
+      -1.43
+    ],
+    "auflager_N": [
+      0.0,
+      0.0,
+      1.99763
+    ]
+  },
+  {
+    "fall": "Blech 1,0",
+    "blech": 1.0,
+    "breite": 8.0,
+    "masse_g": 4.7,
+    "volumen_mm3": 1740.34,
+    "netz_mm": 2.0,
+    "knoten": 22347,
+    "elemente": 10844,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.3372,
+    "senkung_E_rechts_mm": 0.08989,
+    "senkung_E_mittel_mm": 0.21354,
+    "vonMises_max_MPa": 27.99,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      -0.0,
+      1.99788
+    ]
+  },
+  {
+    "fall": "Blech 2,0",
+    "blech": 2.0,
+    "breite": 8.0,
+    "masse_g": 9.12,
+    "volumen_mm3": 3378.37,
+    "netz_mm": 2.0,
+    "knoten": 25262,
+    "elemente": 13249,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.0793,
+    "senkung_E_rechts_mm": 0.04823,
+    "senkung_E_mittel_mm": 0.06376,
+    "vonMises_max_MPa": 13.3,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      -0.0,
+      1.9953
+    ]
+  },
+  {
+    "fall": "Breite 7",
+    "blech": 1.5,
+    "breite": 7.0,
+    "masse_g": 6.15,
+    "volumen_mm3": 2276.99,
+    "netz_mm": 2.0,
+    "knoten": 23407,
+    "elemente": 11978,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.17453,
+    "senkung_E_rechts_mm": 0.09185,
+    "senkung_E_mittel_mm": 0.13319,
+    "vonMises_max_MPa": 20.18,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      0.0,
+      1.99577
+    ]
+  },
+  {
+    "fall": "Breite 9",
+    "blech": 1.5,
+    "breite": 9.0,
+    "masse_g": 7.75,
+    "volumen_mm3": 2869.87,
+    "netz_mm": 2.0,
+    "knoten": 28890,
+    "elemente": 14878,
+    "kraft_N": 2.0,
+    "senkung_E_links_mm": 0.11356,
+    "senkung_E_rechts_mm": 0.04664,
+    "senkung_E_mittel_mm": 0.0801,
+    "vonMises_max_MPa": 16.54,
+    "vonMises_max_ort_mm": [
+      0.8,
+      -8.0,
+      -1.39
+    ],
+    "auflager_N": [
+      0.0,
+      0.0,
+      1.99577
+    ]
+  }
+]

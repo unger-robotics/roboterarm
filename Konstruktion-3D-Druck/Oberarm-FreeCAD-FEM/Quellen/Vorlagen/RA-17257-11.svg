@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210" version="1.1">
+<rect x="14" y="10" width="273" height="190" stroke="#163244" stroke-width="0.45" fill="none"/>
+<path d="M14 22L287 22" stroke="#006B71" stroke-width="0.35" fill="none"/>
+<text x="19" y="17.6" font-family="DejaVu Sans" font-size="3.2" font-weight="bold" fill="#006B71">ROBOTIK    /    MECHANISCHE KONSTRUKTION</text>
+<text x="213" y="17.6" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">EINZELTEIL    /    RA-17257-11</text>
+<text x="19" y="30" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#006B71">01    Ansicht von rechts</text>
+<text x="19" y="78" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#006B71">02    Draufsicht</text>
+<text x="176" y="30" font-family="DejaVu Sans" font-size="3.0" font-weight="bold" fill="#006B71">03    Räumliche Ansicht</text>
+<path d="M170 27L170 156" stroke="#78939F" stroke-width="0.17" fill="none"/>
+<path d="M175 101L282 101" stroke="#78939F" stroke-width="0.17" fill="none"/>
+<text x="176" y="109" font-family="DejaVu Sans" font-size="3.15" font-weight="bold" fill="#006B71">Hinweise</text>
+<text x="176" y="116.5" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Lage: Arm waagerecht nach vorn, Steg oben.</text>
+<text x="176" y="122.1" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Links im Bild S (Servohorn), rechts E (Ellbogen).</text>
+<text x="176" y="127.7" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Maß ohne Klammern: am eigenen Arm gemessen.</text>
+<text x="176" y="133.3" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Maße in Klammern: Foto oder Montageanleitung,</text>
+<text x="176" y="138.9" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">etwa ±1 mm, vor dem Fertigen nachmessen.</text>
+<text x="176" y="144.5" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Nicht gezeichnet: Langloch für die Schraube des</text>
+<text x="176" y="150.1" font-family="DejaVu Sans" font-size="2.9" font-weight="normal" fill="#163244">Servohorns und Freischnitte an den Biegungen.</text>
+<path d="M14 161L287 161" stroke="#163244" stroke-width="0.45" fill="none"/>
+<path d="M125 161L125 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M191 161L191 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M241 161L241 200" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M125 180L287 180" stroke="#163244" stroke-width="0.25" fill="none"/>
+<text x="19" y="169" font-family="DejaVu Sans" font-size="2.9" font-weight="bold" fill="#006B71">ROBOTERARM    /    WAVESHARE 17257</text>
+<text x="19" y="182" font-family="DejaVu Sans" font-size="5.5" font-weight="bold" fill="#163244">Oberarm S–E</text>
+<text x="19" y="194" font-family="DejaVu Sans" font-size="3.1" font-weight="normal" fill="#163244">Teil 4 der Montageanleitung, Position 11</text>
+<text x="128" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">WERKSTOFF</text>
+<text x="128" y="173.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">Aluminiumblech</text>
+<text x="128" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">ZEICHNUNGSNUMMER</text>
+<text x="128" y="192.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">RA-17257-11</text>
+<text x="194" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">MASSSTAB  /  EINHEIT</text>
+<text x="194" y="173.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">1:1   /   mm</text>
+<text x="194" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">STAND</text>
+<text x="194" y="192.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">28.12.2026</text>
+<text x="244" y="166.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">FORMAT  /  BLATT</text>
+<text x="244" y="173.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">A4   /   1 von 1</text>
+<text x="244" y="185.4" font-family="DejaVu Sans" font-size="2.4" font-weight="bold" fill="#006B71">STATUS</text>
+<text x="244" y="192.5" font-family="DejaVu Sans" font-size="3.1" font-weight="bold" fill="#163244">Studie, keine Fertigung</text>
+</svg>

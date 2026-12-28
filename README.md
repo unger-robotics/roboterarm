@@ -34,6 +34,7 @@ Der Waveshare 17257 (Stufe 0) sortiert zwei Kegel nach Farbe. Das Modell ist in 
 Maße ohne Klammern sind am eigenen Arm gemessen. Maße in Klammern stammen aus dem Maßbild von Waveshare oder aus Fotos und können etwa 2 mm danebenliegen. Das Blatt ist eine Studie und nicht für die Fertigung freigegeben.
 
 - [`Roboterarm-17257/`](Konstruktion-3D-Druck/Roboterarm-17257/): dieser Arm als FreeCAD- und STEP-Modell, Zeichnungen, Messplan, Blender-Animation und Kraftsimulation im Browser
+- [`Oberarm-FreeCAD-FEM/`](Konstruktion-3D-Druck/Oberarm-FreeCAD-FEM/): der Oberarm als voll parametrisches Modell mit Zeichnung und FEM
 - [`Roboterarm-FreeCAD-FEM/`](Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/): Lernblätter zum Konstruieren und ein Biegestab mit FEM-Rechnung
 - [`Blender-Lernbeispiele/`](Konstruktion-3D-Druck/Blender-Lernbeispiele/): Zahnradpaar und vereinfachter Roboterarm als Blender-Skripte
 - [FreeCAD, Blender und Three.js am Roboterarm](doku/lernen/rc-servo-freecad-blender-erklaeren.md): welches Programm wofür, und woher die Bewegung kommt
@@ -69,6 +70,7 @@ roboterarm/
 │   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/, konstruktion/
 ├── Konstruktion-3D-Druck/                   # Roboterarm-17257/: der Arm als FCStd, STEP, Zeichnung, Messplan, Blender-Animation, Simulation;
 │                                            #   Roboterarm-FreeCAD-FEM/: Lernblätter (md + html, pdf), Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py;
+│                                            #   Oberarm-FreeCAD-FEM/: Oberarm S–E voll parametrisch als FCStd, STEP, Zeichnung, FEM mit CalculiX;
 │                                            #   Blender-Lernbeispiele/: Zahnradpaar und Roboterarm als Blender-Skripte
 ├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX und PDF, sechs SVG-Tafeln,
 │                                            #   M5 (Druckvorlagen, Leerfeld-, Stapel- und Bildvergleich), M6 (Sortierläufe), Messdaten,
