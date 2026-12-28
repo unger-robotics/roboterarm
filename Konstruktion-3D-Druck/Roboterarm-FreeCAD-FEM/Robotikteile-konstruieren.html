@@ -934,7 +934,7 @@ table.working tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 #087568}
 <p><strong>Warum die Bohrungen wichtig sind.</strong> Bei B4 steigt die mittlere Absenkung gegenüber V4 nur um rund 2,6 %. Der höchste ausgewertete Spannungswert steigt dagegen von 3,691 auf 7,205 MPa. Die beiden freien Bohrungen mit je 3,4 mm Durchmesser wirken örtlich als Kerben. Ihre Mittelpunkte liegen 10 und 90 mm von der Einspannung entfernt, jeweils mittig zur Breite. Ein eingesetzter Bolzen würde den Kraftfluss verändern und erfordert ein anderes Modell.</p>
 <p>Die von-Mises-Vergleichsspannung fasst mehrere Spannungskomponenten in einem Wert zusammen. Hier stammt das Maximum aus gemittelten Knotenspannungen. Für einen Schichtbruch kann eine andere Größe maßgebend sein, etwa die Zugspannung quer zu den Schichten. Für eine belastbare Aussage zur Festigkeit fehlen passende richtungsabhängige Grenzwerte und Versuche.</p>
 <h3 id="was-liegt-im-freecad-paket-vor">Was liegt im FreeCAD-Paket vor?</h3>
-<p>Im vorhandenen <a href="Roboterarm-FreeCAD-FEM/README.md">FreeCAD-Paket zum Biegeversuch</a> liegen V4 und V8 direkt im Hauptordner. B4 und B8 befinden sich im Unterordner <code>Zusatz-mit-Bohrungen</code>.</p>
+<p>Im vorhandenen <a href="README.md">FreeCAD-Paket zum Biegeversuch</a> liegen V4 und V8 direkt im Hauptordner. B4 und B8 befinden sich im Unterordner <code>Zusatz-mit-Bohrungen</code>.</p>
 <div class="wide"><table class="layout2 stack">
 <thead>
 <tr class="header">
@@ -948,7 +948,7 @@ table.working tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 #087568}
 <td data-label="Inhalt und Verwendung">Vier parametrische FreeCAD-Modelle mit TechDraw-Seite und FEM-Analyse, einschließlich Werkstoff, Netz, Einspannung, Last und Ergebnissen</td>
 </tr>
 <tr class="even">
-<td data-label="Unterlage"><a href="Roboterarm-FreeCAD-FEM/01-Vergleich-und-Zeichnungen.pdf">Vergleich und Zeichnungen als PDF</a></td>
+<td data-label="Unterlage"><a href="01-Vergleich-und-Zeichnungen.pdf">Vergleich und Zeichnungen als PDF</a></td>
 <td data-label="Inhalt und Verwendung">S. 1–3 erläutern die Rechnung. S. 4–7 enthalten die technischen Zeichnungen. Für Maßstab 1:1 mit 100 % drucken und das 100-mm-Maß prüfen.</td>
 </tr>
 <tr class="odd">
@@ -1308,7 +1308,7 @@ table.working tr:nth-child(2) td:first-child{box-shadow:inset 4px 0 #087568}
 <p><strong>Abgleich mit dem Gesamtplan.</strong> Nach der dort verwendeten Bewertung verbessern die Ergänzungen die Lernmöglichkeiten für M04 und M07. Acht von zwölf Themen gelten dann als gut abgedeckt. M05, M06 und M11 brauchen zusätzlich Materialdaten, Druckversuche und praktische FEM-Übungen. Für M08 bleibt eine Lücke im Buchbestand, die sich mit der FreeCAD-Dokumentation und eigener Modellarbeit bearbeiten lässt.</p>
 <h3 id="herkunft-und-aussagekraft">Herkunft und Aussagekraft</h3>
 <ul>
-<li><strong>Eigene Messungen.</strong> Die Halteprobe M1.1 steht mit statischen Lastmomenten im <a href="../doku/messungen/rc-servo-arm-3d.html">3D-Modell des Arms</a>, die Messungen am Arm im <a href="../doku/messungen/rc-servo-messblatt-arm.md">Messblatt</a>.</li>
+<li><strong>Eigene Messungen.</strong> Die Halteprobe M1.1 steht mit statischen Lastmomenten im <a href="../../doku/messungen/rc-servo-arm-3d.html">3D-Modell des Arms</a>, die Messungen am Arm im <a href="../../doku/messungen/rc-servo-messblatt-arm.md">Messblatt</a>.</li>
 <li><strong>Theorie.</strong> <a href="https://engineeringstatics.org/moment-of-force.html">Engineering Statics zur Momentenbildung</a> und <a href="https://www.ce.memphis.edu/4122/notes/pdfs/beam_deflections_and_slopes.pdf">University of Memphis zu Balkenformeln</a> ergänzen die Lehrbücher. Die Grenzwerte und Zahlenbeispiele für Dicke, Passung und Messunsicherheit sind didaktische Annahmen.</li>
 <li><strong>Simulation.</strong> Abschnitt 6 verwendet die jeweils feinste Netzstufe der vier Dateien <code>FEM/Netzstudie.json</code> des verlinkten FreeCAD-Pakets. Es liegen hier keine gemessenen Absenkungen gedruckter V4- oder V8-Proben vor.</li>
 <li><strong>Fachliteratur zum Kriechen.</strong> Adibeig, Vakili-Tahami und Saeimi-Sadigh (2023) untersuchten experimentell und numerisch den Einfluss von Aufbau- und Bahnrichtung auf gedruckte PLA-Proben. <a href="https://pubmed.ncbi.nlm.nih.gov/37467555/">Publikation und Zusammenfassung</a>. Die dort untersuchten Proben liefern keine Grenzwerte für diesen Roboterarm.</li>

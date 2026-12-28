@@ -282,12 +282,12 @@ Die von-Mises-Vergleichsspannung fasst mehrere Spannungskomponenten in einem Wer
 
 ### Was liegt im FreeCAD-Paket vor?
 
-Im vorhandenen [FreeCAD-Paket zum Biegeversuch](Roboterarm-FreeCAD-FEM/README.md) liegen V4 und V8 direkt im Hauptordner. B4 und B8 befinden sich im Unterordner `Zusatz-mit-Bohrungen`.
+Im vorhandenen [FreeCAD-Paket zum Biegeversuch](README.md) liegen V4 und V8 direkt im Hauptordner. B4 und B8 befinden sich im Unterordner `Zusatz-mit-Bohrungen`.
 
 | Unterlage | Inhalt und Verwendung |
 |---|---|
 | `.FCStd` | Vier parametrische FreeCAD-Modelle mit TechDraw-Seite und FEM-Analyse, einschließlich Werkstoff, Netz, Einspannung, Last und Ergebnissen |
-| [Vergleich und Zeichnungen als PDF](Roboterarm-FreeCAD-FEM/01-Vergleich-und-Zeichnungen.pdf) | S. 1–3 erläutern die Rechnung. S. 4–7 enthalten die technischen Zeichnungen. Für Maßstab 1:1 mit 100 % drucken und das 100-mm-Maß prüfen. |
+| [Vergleich und Zeichnungen als PDF](01-Vergleich-und-Zeichnungen.pdf) | S. 1–3 erläutern die Rechnung. S. 4–7 enthalten die technischen Zeichnungen. Für Maßstab 1:1 mit 100 % drucken und das 100-mm-Maß prüfen. |
 | `.step` und `.3mf` | CAD-Austauschmodell und Dreiecksnetz in mm für die Druckvorbereitung. Die 3MF-Dateien im Paket enthalten kein Druckprofil. |
 | `FEM/` | Netzstudien, Knotentabellen, Ergebnisfelder und Eingabedateien für einen optionalen CalculiX-Lauf |
 | `Quellen/berechnen.py` | Python-Programm, das die gespeicherten Ergebnisse für die vier vorgesehenen Geometrien berechnet hat |
@@ -425,7 +425,7 @@ Die Fachbibliothek des Gesamtplans verzeichnet 60 Titel. Die folgenden zwei Lehr
 
 ### Herkunft und Aussagekraft
 
-- **Eigene Messungen.** Die Halteprobe M1.1 steht mit statischen Lastmomenten im [3D-Modell des Arms](../doku/messungen/rc-servo-arm-3d.html), die Messungen am Arm im [Messblatt](../doku/messungen/rc-servo-messblatt-arm.md).
+- **Eigene Messungen.** Die Halteprobe M1.1 steht mit statischen Lastmomenten im [3D-Modell des Arms](../../doku/messungen/rc-servo-arm-3d.html), die Messungen am Arm im [Messblatt](../../doku/messungen/rc-servo-messblatt-arm.md).
 - **Theorie.** [Engineering Statics zur Momentenbildung](https://engineeringstatics.org/moment-of-force.html) und [University of Memphis zu Balkenformeln](https://www.ce.memphis.edu/4122/notes/pdfs/beam_deflections_and_slopes.pdf) ergänzen die Lehrbücher. Die Grenzwerte und Zahlenbeispiele für Dicke, Passung und Messunsicherheit sind didaktische Annahmen.
 - **Simulation.** Abschnitt 6 verwendet die jeweils feinste Netzstufe der vier Dateien `FEM/Netzstudie.json` des verlinkten FreeCAD-Pakets. Es liegen hier keine gemessenen Absenkungen gedruckter V4- oder V8-Proben vor.
 - **Fachliteratur zum Kriechen.** Adibeig, Vakili-Tahami und Saeimi-Sadigh (2023) untersuchten experimentell und numerisch den Einfluss von Aufbau- und Bahnrichtung auf gedruckte PLA-Proben. [Publikation und Zusammenfassung](https://pubmed.ncbi.nlm.nih.gov/37467555/). Die dort untersuchten Proben liefern keine Grenzwerte für diesen Roboterarm.

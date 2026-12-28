@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" version="1.1">
+<rect x="14" y="10" width="392" height="277" stroke="#163244" stroke-width="0.5" fill="none"/>
+<path d="M14 22L406 22" stroke="#006B71" stroke-width="0.35" fill="none"/>
+<text x="19" y="17.6" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#006B71">ROBOTIK    /    MECHANISCHE KONSTRUKTION</text>
+<text x="401" y="17.6" font-family="DejaVu Sans" font-size="3.4" text-anchor="end" font-weight="bold" fill="#163244">RA-17257    /    02</text>
+<text x="19" y="31" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">12    Lange Stange K–E–H</text>
+<text x="19" y="68" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">13    Kurze Stange E–H</text>
+<text x="19" y="105" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">16    Obere Stange A–P</text>
+<text x="19" y="142" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">10    Koppelstange C–K</text>
+<text x="19" y="179" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">14    Feste Stange F–T</text>
+<text x="19" y="216" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">09    Kurbel S–C</text>
+<text x="166" y="31" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">15    Dreieck E–A–T</text>
+<text x="166" y="105" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">11    Oberarm S–E, von links und von vorn</text>
+<text x="300" y="31" font-family="DejaVu Sans" font-size="3.2" text-anchor="start" font-weight="bold" fill="#006B71">19    Backen, von oben, geschlossen</text>
+<text x="300" y="214.0" font-family="DejaVu Sans" font-size="2.9" text-anchor="start" font-weight="normal" fill="#163244">Blechdicke (1,5)</text>
+<text x="300" y="219.2" font-family="DejaVu Sans" font-size="2.9" text-anchor="start" font-weight="normal" fill="#163244">Bohrungen Ø (3,2), Annahme M3</text>
+<text x="300" y="224.4" font-family="DejaVu Sans" font-size="2.9" text-anchor="start" font-weight="normal" fill="#163244">Maße ohne Klammern: gemessen.</text>
+<text x="300" y="229.6" font-family="DejaVu Sans" font-size="2.9" text-anchor="start" font-weight="normal" fill="#163244">Maße in Klammern: aus Fotos,</text>
+<text x="300" y="234.8" font-family="DejaVu Sans" font-size="2.9" text-anchor="start" font-weight="normal" fill="#163244">etwa ±2 mm, noch nachmessen.</text>
+<path d="M14 254L406 254" stroke="#163244" stroke-width="0.5" fill="none"/>
+<path d="M190 254L190 287" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M262 254L262 287" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M330 254L330 287" stroke="#163244" stroke-width="0.25" fill="none"/>
+<path d="M190 270.5L406 270.5" stroke="#163244" stroke-width="0.25" fill="none"/>
+<text x="19" y="261" font-family="DejaVu Sans" font-size="3.0" text-anchor="start" font-weight="bold" fill="#006B71">ROBOTERARM    /    WAVESHARE 17257</text>
+<text x="19" y="272" font-family="DejaVu Sans" font-size="6.2" text-anchor="start" font-weight="bold" fill="#163244">Stangen und Backen</text>
+<text x="19" y="281" font-family="DejaVu Sans" font-size="3.1" text-anchor="start" font-weight="normal" fill="#163244">Einzelteile des Gestänges, Ansicht von links, Bohrungsabstände von Mitte zu Mitte</text>
+<text x="193" y="259" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">WERKSTOFF</text>
+<text x="193" y="266" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">Aluminium, Servos zugekauft</text>
+<text x="193" y="275.5" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">ZEICHNUNGSNUMMER</text>
+<text x="193" y="282.5" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">RA-17257-02</text>
+<text x="265" y="259" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">MASSSTAB  /  EINHEIT</text>
+<text x="265" y="266" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">1:1   /   mm</text>
+<text x="265" y="275.5" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">STAND</text>
+<text x="265" y="282.5" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">28.12.2026</text>
+<text x="333" y="259" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">FORMAT  /  BLATT</text>
+<text x="333" y="266" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">A3   /   2 von 3</text>
+<text x="333" y="275.5" font-family="DejaVu Sans" font-size="2.4" text-anchor="start" font-weight="bold" fill="#006B71">STATUS</text>
+<text x="333" y="282.5" font-family="DejaVu Sans" font-size="3.4" text-anchor="start" font-weight="bold" fill="#163244">Studie, keine Fertigung</text>
+<path d="M384 260L394 258L394 266L384 264Z" stroke="#163244" stroke-width="0.25" fill="none"/>
+<circle cx="399.5" cy="262" r="2" stroke="#163244" stroke-width="0.25" fill="none"/>
+<circle cx="399.5" cy="262" r="4" stroke="#163244" stroke-width="0.25" fill="none"/>
+</svg>

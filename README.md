@@ -21,6 +21,23 @@ Die Aufgabe stammt als Idee aus dem Projektrahmen „RC-Servo-Roboterarm“ von 
 
 Hardware-entkoppeltes Python- und Firmware-Repository für **Projekt 2: RC-Servo-Roboterarm** (Stufe 0: Waveshare 17257 + Seeed XIAO ESP32-S3; Stufe 1: 6-DOF SO(101) Follower mit Feetech STS3215; ausbaufähig auf Stufe 2: Leader + Follower).
 
+## Der Arm in Bewegung
+
+![Animation: Der Roboterarm greift einen roten und einen blauen Spielkegel und stellt sie in die passend farbigen Kreise auf dem Kalibrierblatt.](doku/images/konstruktion/roboterarm-17257-sortieren.gif)
+
+Der Waveshare 17257 (Stufe 0) sortiert zwei Kegel nach Farbe. Das Modell ist in FreeCAD konstruiert und in Blender animiert. Greifhöhe, Sortierzonen und Ablauf entsprechen `config/waveshare_4dof.yaml` und `ai/llm_planner.py`. Es ist eine Animation und keine Messung: Kräfte, Spiel und Servofehler kommen darin nicht vor.
+
+## Konstruktion
+
+![Zusammenbauzeichnung RA-17257-01 des Roboterarms: Ansicht von links und von vorn, Draufsicht, räumliche Ansicht und Stückliste mit 19 Positionen.](doku/images/konstruktion/roboterarm-17257-zusammenbau.png)
+
+Maße ohne Klammern sind am eigenen Arm gemessen. Maße in Klammern stammen aus dem Maßbild von Waveshare oder aus Fotos und können etwa 2 mm danebenliegen. Das Blatt ist eine Studie und nicht für die Fertigung freigegeben.
+
+- [`Roboterarm-17257/`](Konstruktion-3D-Druck/Roboterarm-17257/): dieser Arm als FreeCAD- und STEP-Modell, Zeichnungen, Messplan, Blender-Animation und Kraftsimulation im Browser
+- [`Roboterarm-FreeCAD-FEM/`](Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/): Lernblätter zum Konstruieren und ein Biegestab mit FEM-Rechnung
+- [`Blender-Lernbeispiele/`](Konstruktion-3D-Druck/Blender-Lernbeispiele/): Zahnradpaar und vereinfachter Roboterarm als Blender-Skripte
+- [FreeCAD, Blender und Three.js am Roboterarm](doku/lernen/rc-servo-freecad-blender-erklaeren.md): welches Programm wofür, und woher die Bewegung kommt
+
 ## Öffentlicher Stand
 
 Dieses Repository ist eine bereinigte Kopie des lokalen Arbeitsstands; die Entwicklung mit voller Historie läuft lokal, hier erscheinen geprüfte Stände. Nicht enthalten sind:
@@ -49,9 +66,9 @@ roboterarm/
 │   ├── buecher/                             # Buchauszüge Schäuffele/Zurawka und Spanner
 │   ├── leitfaeden/                          # Normen für Schaltpläne in Kfz und Robotik
 │   ├── datenblatt/                          # HAT, PCA9685, RT9193, MP1584, I²C, Waveshare 17257, XIAO, Stativ, Lampe
-│   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/
-├── Konstruktion-3D-Druck/                   # Lernblatt Robotikteile konstruieren (md + html), Lernblatt Zeichnung und FEM (pdf);
-│                                            #   Roboterarm-FreeCAD-FEM/: Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py;
+│   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/, konstruktion/
+├── Konstruktion-3D-Druck/                   # Roboterarm-17257/: der Arm als FCStd, STEP, Zeichnung, Messplan, Blender-Animation, Simulation;
+│                                            #   Roboterarm-FreeCAD-FEM/: Lernblätter (md + html, pdf), Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py;
 │                                            #   Blender-Lernbeispiele/: Zahnradpaar und Roboterarm als Blender-Skripte
 ├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX und PDF, sechs SVG-Tafeln,
 │                                            #   M5 (Druckvorlagen, Leerfeld-, Stapel- und Bildvergleich), M6 (Sortierläufe), Messdaten,

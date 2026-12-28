@@ -7,6 +7,8 @@ Lizenzen dieses Repositorys
    latex/*.py, latex/*.tex, latex/amr-code.theme, latex/fonts.conf,
    Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py,
    Konstruktion-3D-Druck/Blender-Lernbeispiele/*.py,
+   Konstruktion-3D-Druck/Roboterarm-17257/Quellen/*.py,
+   Konstruktion-3D-Druck/Roboterarm-17257/Blender/*.py,
    doku/images/lernen/lernschritt_grafiken.py und
    Laborheft/**/*.py, Laborheft/Rechenhilfen/*.ipynb, Laborheft/requirements.txt
    und Laborheft/M5/Referenz/** (Skripte, Notebook, Referenzstand von Detektor
@@ -20,6 +22,7 @@ Lizenzen dieses Repositorys
    latex/literatur.bib, latex/AMR-Dashboard-Farbdesign.pdf und
    Konstruktion-3D-Druck/** außer den oben genannten Skripten (Lernblatt als md und html,
    CAD-Modelle als .FCStd, .step und .3mf, Zeichnungen als PDF und SVG-Vorlage,
+   Blender-Modell als .blend, Film als .mp4, Simulation als html,
    FEM-Daten als .inp, .csv, .json und .npz) sowie Laborheft/** außer
    Skripten, Notebook, Referenzstand und Schriften (START.md,
    Projektleitfaden, Laborheft als LaTeX-Quelltext und PDF, SVG-Tafeln und ihr PDF,
@@ -44,6 +47,10 @@ Lizenzen dieses Repositorys
 
 5. doku/messungen/rc-servo-arm-3d.html enthält three.js (Copyright 2010-2023
    Three.js Authors, MIT-Lizenz); der Lizenzvermerk steht in der Datei.
+   Ebenso Konstruktion-3D-Druck/Roboterarm-17257/Simulation/
+   Roboterarm-17257-Simulation.html; darin sind außerdem die Schriften Oswald und
+   JetBrains Mono eingebettet (SIL Open Font License 1.1, Lizenztexte in
+   latex/fonts/).
 
 6. Zitate und Abbildungsangaben aus fremden Werken in den Notizen bleiben
    Eigentum ihrer Urheber und sind mit Quelle belegt. Datenblätter und
