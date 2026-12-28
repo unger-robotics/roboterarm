@@ -1,0 +1,19 @@
+digraph wirkkette {
+  graph [rankdir=TB, newrank=true, nodesep=0.45, ranksep=0.32, pad=0.15, bgcolor="white",
+         fontname="TeX Gyre Pagella", fontsize=13, fontcolor="#5C6E82", labeljust=l];
+  node  [shape=box, style="rounded,filled", fillcolor="#F2F6FA", color="#C9D5E2",
+         fontcolor="#1A2430", fontname="TeX Gyre Pagella", fontsize=13, margin="0.10,0.06"];
+  edge  [color="#5C6E82", arrowsize=0.7];
+  subgraph cluster_a { label="1  Vorhersagen"; color="#C9D5E2"; style=rounded;
+    a1 [label="Pulsbreite"]; a2 [label="Abstand zur\nNullstellung"];
+    a3 [label="Gewicht × Abstand\n= Vorhersage", color="#007A99", penwidth=2]; }
+  subgraph cluster_b { label="2  Vergleichen"; color="#C9D5E2"; style=rounded;
+    b1 [label="Messung"]; b2 [label="Messung − Vorhersage\n= Fehler", color="#C25E0F", penwidth=2];
+    b3 [label="Fehler × Abstand\n= Zug"]; }
+  subgraph cluster_c { label="3  Verstellen"; color="#C9D5E2"; style=rounded;
+    c1 [label="Züge aller\nPunkte addieren"]; c2 [label="Gewicht ein Stück\nverstellen", color="#0B8A3E", penwidth=2];
+    c3 [label="von vorn, bis\ndie Waage steht"]; }
+  a1 -> a2 -> a3;  b1 -> b2 -> b3;  c1 -> c2 -> c3;
+  {rank=same; a1; a2; a3}  {rank=same; b1; b2; b3}  {rank=same; c1; c2; c3}
+  a1 -> b1 -> c1 [style=invis];
+}

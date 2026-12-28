@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 276" preserveAspectRatio="xMidYMid meet" font-family="'TeX Gyre Pagella', 'Palatino Linotype', Palatino, serif">
+<rect width="560" height="276" fill="white"/>
+<path d="M280 60 L264 262 L296 262 Z" fill="#F2F6FA" stroke="#5C6E82" stroke-width="1.4"/>
+<line x1="190.0" y1="262.0" x2="370.0" y2="262.0" stroke="#5C6E82" stroke-width="2"/>
+<line x1="120.0" y1="60.0" x2="440.0" y2="60.0" stroke="#1A2430" stroke-width="5"/>
+<circle cx="280" cy="60" r="7" fill="#007A99"/>
+<line x1="120.0" y1="60.0" x2="58.0" y2="216.0" stroke="#5C6E82" stroke-width="1.2"/>
+<line x1="120.0" y1="60.0" x2="182.0" y2="216.0" stroke="#5C6E82" stroke-width="1.2"/>
+<line x1="46.0" y1="217.0" x2="194.0" y2="217.0" stroke="#1A2430" stroke-width="3"/>
+<line x1="440.0" y1="60.0" x2="378.0" y2="216.0" stroke="#5C6E82" stroke-width="1.2"/>
+<line x1="440.0" y1="60.0" x2="502.0" y2="216.0" stroke="#5C6E82" stroke-width="1.2"/>
+<line x1="366.0" y1="217.0" x2="514.0" y2="217.0" stroke="#1A2430" stroke-width="3"/>
+<rect x="76" y="134.2" width="88" height="80.8" rx="3" fill="#007A99"/>
+<text x="120.0" y="171.6" fill="white" font-size="13" text-anchor="middle">1120 µs</text>
+<text x="120.0" y="189.6" fill="white" font-size="14" text-anchor="middle" font-weight="bold">Zug 72</text>
+<rect x="76" y="106.6" width="88" height="27.6" rx="3" fill="#0B8A3E"/>
+<text x="120.0" y="124.9" fill="white" font-size="12.5" text-anchor="middle" font-weight="bold">1450 µs: 25</text>
+<rect x="396" y="106.6" width="88" height="108.4" rx="3" fill="#C25E0F"/>
+<text x="440.0" y="157.8" fill="white" font-size="13" text-anchor="middle">600 µs</text>
+<text x="440.0" y="175.8" fill="white" font-size="14" text-anchor="middle" font-weight="bold">Zug 97</text>
+<text x="120.0" y="242.0" fill="#1A2430" font-size="13" text-anchor="middle">wollen ein größeres Gewicht</text>
+<text x="440.0" y="242.0" fill="#1A2430" font-size="13" text-anchor="middle">will ein kleineres Gewicht</text>
+<text x="120.0" y="260.0" fill="#5C6E82" font-size="13" text-anchor="middle">25 + 72 = 97</text>
+<text x="440.0" y="260.0" fill="#5C6E82" font-size="13" text-anchor="middle">97</text>
+<text x="280.0" y="34.0" fill="#007A99" font-size="14" text-anchor="middle" font-weight="bold">Das Lernen steht still</text>
+</svg>

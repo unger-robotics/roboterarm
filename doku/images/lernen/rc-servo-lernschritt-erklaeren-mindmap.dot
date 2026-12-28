@@ -1,0 +1,18 @@
+graph mindmap {
+  graph [layout=twopi, root=z, ranksep="1.45 1.3", overlap=false, splines=curved, pad=0.2, bgcolor="white"];
+  node  [shape=plaintext, fontname="TeX Gyre Pagella", fontsize=18, fontcolor="#1A2430"];
+  edge  [penwidth=2];
+  z [label="Lernschritt", shape=ellipse, style=filled, fillcolor="#007A99", color="#007A99", fontcolor="white", fontsize=22];
+  a [label="Vorhersage", fontcolor="#007A99", fontsize=20];   z -- a [color="#007A99", penwidth=5];
+  a -- a1 [color="#007A99"]; a1 [label="Gewicht"];            a -- a2 [color="#007A99"]; a2 [label="Abstand"];
+  b [label="Fehler", fontcolor="#0B8A3E", fontsize=20];       z -- b [color="#0B8A3E", penwidth=5];
+  b -- b1 [color="#0B8A3E"]; b1 [label="Messung"];            b -- b2 [color="#0B8A3E"]; b2 [label="Vorzeichen"];
+  c [label="Zug", fontcolor="#C25E0F", fontsize=20];          z -- c [color="#C25E0F", penwidth=5];
+  c -- c1 [color="#C25E0F"]; c1 [label="Hebelarm"];           c -- c2 [color="#C25E0F"]; c2 [label="Richtung"];
+  d [label="Korrektur", fontcolor="#C1121F", fontsize=20];    z -- d [color="#C1121F", penwidth=5];
+  d -- d1 [color="#C1121F"]; d1 [label="Lernrate"];           d -- d2 [color="#C1121F"]; d2 [label="Fehlertal"];
+  e [label="Stillstand", fontcolor="#0B131E", fontsize=20];   z -- e [color="#0B131E", penwidth=5];
+  e -- e1 [color="#0B131E"]; e1 [label="Gleichgewicht"];      e -- e2 [color="#0B131E"]; e2 [label="Restfehler"];
+  f [label="Grenzen", fontcolor="#5C6E82", fontsize=20];      z -- f [color="#5C6E82", penwidth=5];
+  f -- f1 [color="#5C6E82"]; f1 [label="Ausreißer"];          f -- f2 [color="#5C6E82"]; f2 [label="Überanpassung"];
+}

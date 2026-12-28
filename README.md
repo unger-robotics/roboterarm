@@ -44,14 +44,15 @@ roboterarm/
 │   ├── hardware/                            # Stückliste Stufe 0, Kostenübersicht (md + pdf)
 │   ├── messungen/                           # Messblatt Arm, Achsenbereiche, Oszilloskop, befehle.md, Rohnotizen, stellen.json
 │   ├── projekt/                             # Pläne (7 Blätter), Roadmap, Code-Regeln (md + pdf)
-│   ├── lernen/                              # Herleitung des PWM-Takts, Kinematik und ArUco erklärt
+│   ├── lernen/                              # Herleitung des PWM-Takts, Kinematik und ArUco, FreeCAD/Blender/Three.js, Lernschritt erklärt
 │   ├── imrad/                               # IMRAD-Bericht Stufe 0 mit Leitfaden, Checklisten, references.bib
 │   ├── buecher/                             # Buchauszüge Schäuffele/Zurawka und Spanner
 │   ├── leitfaeden/                          # Normen für Schaltpläne in Kfz und Robotik
 │   ├── datenblatt/                          # HAT, PCA9685, RT9193, MP1584, I²C, Waveshare 17257, XIAO, Stativ, Lampe
 │   └── images/                              # messungen/ (Fotos, Oszilloskop), plaene/ (SVG-Blätter, Roadmap), lernen/, buecher/
 ├── Konstruktion-3D-Druck/                   # Lernblatt Robotikteile konstruieren (md + html), Lernblatt Zeichnung und FEM (pdf);
-│                                            #   Roboterarm-FreeCAD-FEM/: Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py
+│                                            #   Roboterarm-FreeCAD-FEM/: Biegestab V4/V8/B4/B8 als FCStd, STEP, 3MF, Zeichnung, FEM, berechnen.py;
+│                                            #   Blender-Lernbeispiele/: Zahnradpaar und Roboterarm als Blender-Skripte
 ├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX und PDF, sechs SVG-Tafeln,
 │                                            #   M5 (Druckvorlagen, Leerfeld-, Stapel- und Bildvergleich), M6 (Sortierläufe), Messdaten,
 │                                            #   Rechenhilfen (xlsx, Kameraplan.py, Notebook), Prüfung (Selbsttest, Berichte), Simulation

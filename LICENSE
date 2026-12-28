@@ -5,17 +5,20 @@ Lizenzen dieses Repositorys
    ai/, drivers/, experiments/, firmware/, vision/, tests/, config/,
    templates/*.py, requirements.txt, Makefile, latex/Makefile, latex/*.lua,
    latex/*.py, latex/*.tex, latex/amr-code.theme, latex/fonts.conf,
-   Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py und
+   Konstruktion-3D-Druck/Roboterarm-FreeCAD-FEM/Quellen/berechnen.py,
+   Konstruktion-3D-Druck/Blender-Lernbeispiele/*.py,
+   doku/images/lernen/lernschritt_grafiken.py und
    Laborheft/**/*.py, Laborheft/Rechenhilfen/*.ipynb, Laborheft/requirements.txt
    und Laborheft/M5/Referenz/** (Skripte, Notebook, Referenzstand von Detektor
    und YAML).
 
 2. Texte, Grafiken und Messdaten: Creative Commons Namensnennung 4.0
    International (CC BY 4.0)
-   README.md, doku/** (Notizen, daraus gebaute PDFs, Fotos, SVG-Pläne),
+   README.md, doku/** außer Skripten (Notizen, daraus gebaute PDFs, Fotos,
+   SVG-Pläne),
    data/** (Rohdaten als CSV und JSON), templates/*.csv, latex/*.md,
    latex/literatur.bib, latex/AMR-Dashboard-Farbdesign.pdf und
-   Konstruktion-3D-Druck/** außer berechnen.py (Lernblatt als md und html,
+   Konstruktion-3D-Druck/** außer den oben genannten Skripten (Lernblatt als md und html,
    CAD-Modelle als .FCStd, .step und .3mf, Zeichnungen als PDF und SVG-Vorlage,
    FEM-Daten als .inp, .csv, .json und .npz) sowie Laborheft/** außer
    Skripten, Notebook, Referenzstand und Schriften (START.md,
