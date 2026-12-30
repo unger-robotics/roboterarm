@@ -1,7 +1,7 @@
 """Technische Zeichnung (TechDraw) zum Roboterarm 17257: drei Blätter A3.
 
 Start in FreeCAD mit Fenster: Makro > Makros ... > diese Datei > Ausführen.
-Das Makro baut das Modell neu, legt die Blätter an und schreibt sie als PDF.
+Das Makro baut das Modell neu. qpdf prüft die Blätter und fügt sie zu einer PDF zusammen.
 Maße ohne Klammern sind am eigenen Arm gemessen, Maße in Klammern aus Maßbild oder Foto.
 """
 import os
@@ -19,6 +19,7 @@ QtCore.QLocale.setDefault(QtCore.QLocale(QtCore.QLocale.German))      # Maßzahl
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import roboterarm_modell as rm  # noqa: E402
+import roboterarm_pdf as pdf  # noqa: E402
 
 V, M = App.Vector, rm.M
 STAND = "28.12.2026"
@@ -299,6 +300,7 @@ def blatt3(doc, tmp):
 
 
 def zeichne(ziel, tmp):
+    qpdf = pdf.finde_qpdf()
     doc, liste = rm.baue(ziel)
     os.makedirs(tmp, exist_ok=True)
     blaetter = [blatt1(doc, tmp)[0], blatt2(doc, tmp), blatt3(doc, tmp)]
@@ -307,8 +309,7 @@ def zeichne(ziel, tmp):
     while time.time() < ende:
         Gui.updateGui()
         time.sleep(0.05)
-    for i, b in enumerate(blaetter, 1):
-        TechDrawGui.exportPageAsPdf(b.seite, os.path.join(tmp, f"RA-17257-0{i}.pdf"))
+    pdf.exportiere_zeichnung(qpdf, ziel, [b.seite for b in blaetter], TechDrawGui.exportPageAsPdf)
     for o in doc.Objects:                                   # beim Öffnen soll das 3D-Modell sichtbar sein
         if o.TypeId == "TechDraw::DrawPage" and o.ViewObject:
             o.ViewObject.hide()

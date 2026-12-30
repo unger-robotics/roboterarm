@@ -39,6 +39,12 @@ Maße ohne Klammern sind am eigenen Arm gemessen. Maße in Klammern stammen aus 
 - [`Blender-Lernbeispiele/`](Konstruktion-3D-Druck/Blender-Lernbeispiele/): Zahnradpaar und vereinfachter Roboterarm als Blender-Skripte
 - [FreeCAD, Blender und Three.js am Roboterarm](doku/lernen/rc-servo-freecad-blender-erklaeren.md): welches Programm wofür, und woher die Bewegung kommt
 
+Die [technische Zeichnung](Konstruktion-3D-Druck/Roboterarm-17257/Roboterarm-17257-Zeichnung.pdf) umfasst drei A3-Blätter. Das [FreeCAD-Makro](Konstruktion-3D-Druck/Roboterarm-17257/README.md#zeichnung-exportieren-und-prüfen) fügt sie mit `qpdf` zusammen und prüft das Ergebnis. Die vorhandene PDF lässt sich auch ohne FreeCAD prüfen.
+
+```sh
+python3 Konstruktion-3D-Druck/Roboterarm-17257/Quellen/roboterarm_pdf.py
+```
+
 ## Öffentlicher Stand
 
 Dieses Repository ist eine bereinigte Kopie des lokalen Arbeitsstands; die Entwicklung mit voller Historie läuft lokal, hier erscheinen geprüfte Stände. Nicht enthalten sind:
@@ -112,6 +118,7 @@ roboterarm/
 │   ├── din_plot_template.py                 # DIN 461/1313 & Tufte Matplotlib-Vorlage (PDF/SVG, Dezimalkomma, farbenblinden-sicher)
 │   └── messprotokoll_vorlage.csv            # Präregistriertes Open-Data-Rohdatenschema
 └── tests/
+    ├── test_roboterarm_pdf.py               # A3-Zeichnung, Blattfolge und Abbruch bei PDF-Warnungen
     ├── test_waveshare_4dof.py               # Unit-/SIL-Tests Stufe 0 gegen die nachgebildete Firmware
     ├── test_kinematik_4dof.py               # Kinematik gegen die angelernten Stellen G1/A1, YAML = Messwerte
     ├── test_umsetzen.py                     # SIL-Test des Umsetztests AK-01
