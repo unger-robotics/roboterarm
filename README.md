@@ -188,3 +188,9 @@ python3 -m ai.llm_planner \
 # 9. PDFs der Notizen in doku/ bauen (make liste zeigt, was gebaut wird)
 make
 ```
+
+## Nutzungsrechte
+
+Eigener Code steht unter MIT. Die eigenen Lernmodelle, Messungen und Filme sind nach CC BY 4.0 nutzbar.
+
+[Lizenz](LICENSE) · [Nutzungsrechte](docs/nutzungsrechte.md) · [Drittlizenzen und KI-Mitwirkung](DRITTLIZENZEN.md)
