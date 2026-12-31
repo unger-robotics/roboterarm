@@ -19,3 +19,9 @@ Die Unterlagen der Hersteller sind urheberrechtlich geschützt und liegen deshal
 | `Logitech C270 to Tripod Adapter v 0.6.stl` | Druckvorlage Stativadapter für die C270, fremde Vorlage | – |
 
 `xiao_esp32s3_pro.md` ist eine eigene Messung (Hardware-Bericht des Boards) und liegt im Repository.
+
+## Herkunft der Konstruktionsmaße
+
+Waveshare [Bausatz 17257](https://www.waveshare.com/robot-arm-for-pi.htm) und [Montageanleitung und Wiki](https://www.waveshare.com/wiki/Robot_Arm_for_Pi) identifizieren die Referenz. Die parametrischen Körper, Zeichnungen und FEM-Parallelmodelle sind eigene Lernkonstruktionen. Vereinfachungen und Schätzungen stehen in den jeweiligen Modellbeschreibungen. Es wird keine vom Hersteller geprüfte Maßhaltigkeit vorausgesetzt.
+
+Weitere Originalquellen sind [PCA9685](https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf), [I²C UM10204](https://www.nxp.com/docs/en/user-guide/UM10204.pdf), [Richtek RT9193](https://www.richtek.com/Products/Linear%20Regulator/Single%20Output%20Linear%20Regulator/RT9193) und [MPS MP1584](https://www.monolithicpower.com/en/mp1584.html). Die unbestätigte Datenblatt-Zusammenstellung und der fremde Stativadapter sind keine freigegebenen Projektdaten.
