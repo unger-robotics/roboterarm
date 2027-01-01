@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Liest die Tags aus dem YAML-Frontmatter (Block- ODER Inline-Liste) und gibt
-# sie kommagetrennt (ohne Leerzeichen) fuer \forcsvlist aus. Sonderzeichen
+# sie kommagetrennt (ohne Leerzeichen) fuer \@for aus. Sonderzeichen
 # werden LaTeX-escaped, da die Ausgabe direkt in \def\AmrTags{...} landet.
 # Kein tags-Schluessel / leere Liste -> leere Ausgabe (Tag-Zeile entfaellt).
 import sys, re

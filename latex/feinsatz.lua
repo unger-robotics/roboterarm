@@ -6,6 +6,8 @@
 --      Überschriften darunter rücken bis zur nächsten H1 eine Ebene auf, damit
 --      die oberste Gliederungsebene \section ist (Kopfzeile rechts). Spätere
 --      H1 wie „# Quellen“ bleiben samt ihren Unterpunkten, wie sie sind.
+--      Was danach noch auf Ebene 6 steht (######), wird wie Ebene 5 gesetzt:
+--      pandoc schriebe es in LaTeX sonst als gewöhnlichen Absatz (§20).
 --   2. Zusammenhalt vor Zitat und Kasten (§14): Ein Absatz, der auf „:“ endet,
 --      bleibt mit dem Anfang des folgenden Zitats oder Callouts auf einer Seite;
 --      Überschriften direkt davor gehen mit. Code, Tabellen und Grafiken regeln
@@ -15,12 +17,19 @@
 --      leerer erster Zeile, und über ihr stünde fast doppelt so viel Luft wie
 --      darunter. In der Notiz bleibt die Leerzeile vor $$ erlaubt.
 --   4. Literaturverzeichnis: Absätze unter einer Überschrift „Literaturverzeichnis“,
---      „Literatur“ oder „Quellen“ bekommen einen hängenden Einzug (AmrLiteratur).
+--      „Literatur“, „Quellen“ oder „Quellenverzeichnis“ bekommen einen hängenden Einzug (AmrLiteratur).
 --   5. Inline-Code: Umbruchstellen ohne Trennstrich nach „/“ und „_“, bei mehr
---      als 20 Zeichen auch nach „-“. Nie nach „.“: die Dateiendung stünde sonst
---      allein am Zeilenanfang („logo.“ / „svg“). Kurze Bezeichner (hallo.py) bleiben
---      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style).
+--      als 20 Zeichen auch nach „-“ mitten im Wort. Nie nach „.“: die Dateiendung
+--      stünde sonst allein am Zeilenanfang („logo.“ / „svg“). Nie nach dem „-“ einer
+--      Option: „-c“ risse in „-“ / „c“. Kurze Bezeichner (hallo-welt.py) bleiben
+--      ganz. Die Mono-Schrift trennt selbst nie (HyphenChar=None im Style), nur
+--      LuaLaTeX bricht nach jedem „-“ im Wort um; \nobreak dahinter verhindert das.
 --      Nicht in Überschriften: \allowbreak hätte in Lesezeichen nichts zu suchen.
+--      Zwischen zwei Codestücken („a.pdf–b.pdf“) darf nach dem Halbgeviertstrich
+--      umbrochen werden, auch in Überschriften: LuaLaTeX täte es nie, und die Zeile
+--      liefe aus der Seite.
+--   6. Inhaltsverzeichnis: Hat die Notiz keine Überschrift, die darin stünde
+--      (Ebenen bis --toc-depth), entfällt es. Sonst bliebe nur sein Titel stehen.
 
 if not FORMAT:match("latex") then return {} end
 
@@ -140,16 +149,44 @@ local function code(el)
   tex = tex:gsub("\\/", "\1")                 -- pandocs -\/- schützen
   tex = tex:gsub("/", "/\\allowbreak{}")
   tex = tex:gsub("\\_", "\\_\\allowbreak{}")
-  if lang then
-    tex = tex:gsub("%-", "-\\allowbreak{}")   -- nie nach „.“ (Dateiendung)
-  end
+  -- nur „-“ zwischen zwei Wortzeichen, also nie in „-c“ oder „--lang“
+  tex = tex:gsub("(%w)%-%f[%w]", lang and "%1-\\allowbreak{}" or "%1-\\nobreak{}")
   tex = tex:gsub("\1", "\\/")
   tex = tex:gsub("\\allowbreak{}}$", "}")   -- nicht hinter dem letzten Zeichen
   return pandoc.RawInline("latex", tex)
 end
 
+-- Umbruch nach „–“ zwischen zwei Codestücken; \texorpdfstring hält Lesezeichen sauber
+local function strich(inlines)
+  for i = #inlines - 1, 2, -1 do
+    local el = inlines[i]
+    if el.t == "Str" and el.text == "–" and inlines[i - 1].t == "Code"
+      and inlines[i + 1].t == "Code" then
+      inlines:insert(i + 1, pandoc.RawInline("latex", "\\texorpdfstring{\\allowbreak}{}"))
+    end
+  end
+  return inlines
+end
+
+-- 6. Leeres Inhaltsverzeichnis ------------------------------------------------
+-- Ein toc in den Metadaten hat Vorrang vor --toc. Erst nach titel_h1 zählen: Die H1,
+-- die nur den Titel wiederholt, steht nicht im Verzeichnis.
+local function verzeichnis(doc)
+  local tiefe, eintrag = PANDOC_WRITER_OPTIONS.toc_depth, false
+  doc:walk({ Header = function(h)
+    local ohne = h.classes:includes("unlisted") and h.classes:includes("unnumbered")
+    if h.level <= tiefe and not ohne then eintrag = true end
+  end })
+  if not eintrag then doc.meta.toc = false end
+end
+
 function Pandoc(doc)
   titel_h1(doc)
+  doc = doc:walk({ Header = function(h)
+    if h.level > 5 then h.level = 5; return h end
+  end })
+  verzeichnis(doc)
+  doc = doc:walk({ Inlines = strich })
   doc.blocks = zusammenhalt(formeln(literatur(doc.blocks)))
   doc = doc:walk({
     traverse = "topdown",

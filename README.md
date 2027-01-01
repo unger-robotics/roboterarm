@@ -81,9 +81,9 @@ roboterarm/
 ├── Laborheft/                               # START.md, Projektleitfaden, Laborheft als LaTeX und PDF, sechs SVG-Tafeln,
 │                                            #   M5 (Druckvorlagen, Leerfeld-, Stapel- und Bildvergleich), M6 (Sortierläufe), Messdaten,
 │                                            #   Rechenhilfen (xlsx, Kameraplan.py, Notebook), Prüfung (Selbsttest, Berichte), Simulation
-├── Makefile                                 # baut die PDFs der Notizen in doku/<ordner>/ und von doku/docs/01_ bis 21_ (pandoc + xelatex)
+├── Makefile                                 # baut die PDFs der Notizen in doku/<ordner>/ und von doku/docs/01_ bis 21_ (Pandoc und LuaLaTeX)
 ├── latex/                                   # Style, Lua-Filter, Schriften; Stolpersteine in BUILD-HINWEISE.md;
-│                                            #   Werkzeuge gleich mit den Repositorys schreiben_md_pdf und logo (abgeglichen 19.12.2026)
+│                                            #   schreiben_md_pdf, Stand 75a7a9c
 ├── config/
 │   ├── waveshare_4dof.yaml                  # Stufe 0: gemessene Kinematik, 12 V / 1,4 A, XIAO ESP32-S3, Vision, LLM
 │   └── so101_follower.yaml                  # Stufe 1: 6-DOF SO(101), 12 V STS3215, Block-Read, Peephole, LLM
@@ -187,7 +187,10 @@ python3 -m ai.llm_planner \
 
 # 9. PDFs der Notizen in doku/ bauen (make liste zeigt, was gebaut wird)
 make
+make pruefen
 ```
+
+Für die Notiz-PDFs mit [schreiben_md_pdf auf Stand 75a7a9c](https://github.com/unger-robotics/schreiben_md_pdf/tree/75a7a9ca71b7c37e7adf2231d6cdd9041d93f8b7) brauchst du Pandoc 3.15, LuaLaTeX aus TeX Live 2026, Python 3, `rsvg-convert` und qpdf. `make pruefen` kontrolliert die PDFs mit veraPDF und pdfinfo auf PDF/UA-2 und PDF/A-4f. Eine einzelne Ausgabe prüfst du mit `make pruefen PDF=doku/projekt/rc-servo-roadmap.pdf`.
 
 ## Nutzungsrechte
 

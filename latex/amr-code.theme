@@ -68,7 +68,7 @@
       "underline": false
     },
     "ControlFlow": {
-      "text-color": "#007a99",
+      "text-color": "#007796",
       "background-color": null,
       "bold": true,
       "italic": false,
@@ -124,7 +124,7 @@
       "underline": false
     },
     "Import": {
-      "text-color": "#007a99",
+      "text-color": "#007796",
       "background-color": null,
       "bold": true,
       "italic": false,
@@ -138,7 +138,7 @@
       "underline": false
     },
     "Keyword": {
-      "text-color": "#007a99",
+      "text-color": "#007796",
       "background-color": null,
       "bold": true,
       "italic": false,
@@ -159,7 +159,7 @@
       "underline": false
     },
     "Preprocessor": {
-      "text-color": "#007a99",
+      "text-color": "#007796",
       "background-color": null,
       "bold": true,
       "italic": false,

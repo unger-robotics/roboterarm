@@ -94,7 +94,7 @@ function Pandoc(doc)
       i = i + 1
 
       -- Beschriftung aus <summary> ziehen. pandoc zerlegt den Tag je nach
-      -- Version verschieden (siehe latex/BUILD-HINWEISE.md §12) -- beide Formen
+      -- Version verschieden (siehe latex/BUILD-HINWEISE.md §12) -- alle drei Formen
       -- müssen erkannt werden, sonst rutscht das Wort „Lösung" als nackter
       -- Absatz in den Anhang.
       local start_sum = b.text:match("<[sS][uU][mM][mM][aA][rR][yY][^>]*>(.-)</")

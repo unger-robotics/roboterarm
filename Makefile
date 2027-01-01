@@ -1,4 +1,5 @@
-# Baut aus jeder Markdown-Notiz in doku/<ordner>/ ein PDF daneben (pandoc + xelatex).
+# Gemeinsame Vorlage schreiben_md_pdf, Commit 75a7a9c.
+# Baut aus jeder Markdown-Notiz in doku/<ordner>/ ein PDF daneben (pandoc + lualatex).
 # Bildpfade beginnen bei der Markdown-Datei. Für bestehende Notizen
 # durchsucht Pandoc zusätzlich doku/.
 # Meta-Dateien (CLAUDE.md/README.md) sind keine Notizen -> vom PDF-Build ausnehmen
@@ -22,6 +23,8 @@ IMAGES := $(NOTES)/images
 SVG := $(wildcard $(IMAGES)/*.svg $(IMAGES)/*/*.svg)
 SVGPDF := $(SVG:.svg=.pdf)
 
+AUTOR = Jan Unger
+CIDMAP = latex/cidmap.py
 STYLE = latex/amr-notes-style.tex
 FILTER = latex/callouts.lua
 FILTER_TABLE = latex/tabellenkopf.lua
@@ -43,8 +46,9 @@ SVGREFS = latex/svgrefs.py
 # tex_math_single_backslash schaltet diese Schreibweise im Reader frei (sonst
 # landet \mathrm{...} als roher LaTeX-Text außerhalb des Mathe-Modus).
 PANDOC_OPTS = -f markdown+tex_math_single_backslash \
-	--pdf-engine=xelatex --toc --toc-depth=2 \
-	--resource-path=$(dir $<):$(NOTES) \
+	--pdf-engine=lualatex -V pdfstandard=ua-2 -V pdfstandard=a-4f \
+	--toc --toc-depth=2 \
+	--resource-path=$(dir $<):$(NOTES):. \
 	-H $(STYLE) \
 	--lua-filter=$(FILTER) \
 	--lua-filter=$(FILTER_TABLE) \
@@ -88,8 +92,9 @@ all: $(SVGPDF) $(PDF)
 # PANGOCAIRO_BACKEND=fc: Pango nimmt unter macOS sonst CoreText und übergeht
 # fontconfig (dann Menlo statt JetBrains Mono); unter Linux ohne Wirkung.
 SVGFONTS = FONTCONFIG_FILE="$(CURDIR)/$(FONTCONF)" PANGOCAIRO_BACKEND=fc
-$(IMAGES)/%.pdf: $(IMAGES)/%.svg $(FONTCONF)
+$(IMAGES)/%.pdf: $(IMAGES)/%.svg $(FONTCONF) $(CIDMAP)
 	$(SVGFONTS) rsvg-convert -f pdf -o "$@" "$<"
+	python3 $(CIDMAP) "$@"
 
 .SECONDEXPANSION:
 
@@ -123,6 +128,7 @@ $(ASSETS): ;
 # ohne Verzeichnis (x) -- Titelbild und SVG-Abhängigkeiten fielen dann still weg.
 # Nicht $$(@:.pdf=.md) schreiben: Den Doppelpunkt liest Make als Regeltrenner
 # ("multiple target patterns").
+doku/imrad/bericht_imrad.pdf: doku/imrad/references.bib
 %.pdf: %.md $(DEPS) $$(call titleimg,$$(basename $$@).md) $$(call svgpdfs,$$(basename $$@).md)
 	meta() { sed -n -E 's/^('"$$1"'): *"?([^"]*)"?.*/\2/p' "$<" | head -1; }; \
 	img="$$(meta 'titelbild|titleimage|title-image')"; \
@@ -133,12 +139,15 @@ $(ASSETS): ;
 	dat="$$(meta 'date|datum')"; \
 	[ -n "$$dat" ] || dat="$$(meta 'erstellt')"; \
 	tags="$$(python3 $(TAGS) < "$<")"; \
+	aut="$$(meta 'author|autor')"; \
 	bib="$$(meta 'bibliography')"; cite=; \
 	if [ -n "$$bib" ]; then cite="--citeproc --bibliography=$(dir $<)$$bib"; fi; \
 	python3 $(PREP) < "$<" | pandoc - -o "$@" $(PANDOC_OPTS) $$cite \
 	  -M title="$$(meta 'title|titel')" \
 	  -M subtitle="$$(meta 'subtitle|untertitel')" \
-	  -M author="$$(meta 'author|autor')" \
+	  -M author="$$aut" \
+	  -M author-meta="$${aut:-$(AUTOR)}" \
+	  -V keywords="$$tags" \
 	  -M date="$$(python3 $(DATEFMT) "$$dat")" \
 	  -V header-includes="\def\AmrTitleImage{$$img}" \
 	  -V header-includes="\def\AmrTags{$$tags}"
@@ -153,3 +162,9 @@ liste:
 	@printf '%s\n' $(SRC)
 
 .PHONY: liste
+
+# Prüfung aller Ausgaben, mit PDF=pfad.pdf nur dieser Ausgabe.
+VERAPDF ?= verapdf
+.PHONY: pruefen
+pruefen: $(PDF)
+	@VERAPDF="$(VERAPDF)" python3 latex/pruefen.py $(PDF)

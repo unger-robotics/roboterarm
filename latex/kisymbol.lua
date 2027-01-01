@@ -1,7 +1,7 @@
 -- kisymbol.lua — Pandoc-Lua-Filter
 -- Kopfzeile einer Notiz, einmal direkt unter der H1:
---   **KI:** Claude Opus 5.5, überarbeitet von Claude Fable 5.2, von Jan Unger
---   gepromptet und korrigiert · **Version:** 2026-11-27
+--   **KI:** Claude Opus 5.5, von Jan Unger gepromptet und korrigiert
+--   · **Version:** 2026-11-27
 -- Seit 07.12.2026 steht die Zeile im PDF nicht mehr im Text, sondern im
 -- Titelblock unter der Datumszeile (amr-notes-style.tex, \AmrKIBlock): Der
 -- Filter nimmt den Absatz heraus, teilt ihn am „·“ vor „Version:“ und hängt

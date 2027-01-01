@@ -1,5 +1,5 @@
 # AMR-Dashboard Farbdesign-Blatt — XeLaTeX-Build
-# Nutzung:  make        -> PDF in latex/ bauen und eine Kopie nach ../ (Repo-Stamm) legen
+# Nutzung:  make        -> PDF bauen und nach ../ legen
 #           make clean  -> Hilfsdateien entfernen
 
 TEX  := xelatex

@@ -1,3 +1,5 @@
+% SPDX-License-Identifier: MIT
+% Copyright (c) 2026 Jan Unger. Kennzeichen und Schriften separat, siehe README.md.
 % ============================================================
 % AMR-Notizen-Stil (helle Variante des AMR-Dashboard-Farbdesigns)
 % Verwendung:
@@ -7,11 +9,45 @@
 % ============================================================
 \providecommand{\AmrPath}{latex/}
 
+% ---------- Tagging (Struktur für PDF/UA-2, BUILD-HINWEISE §20) ----------
+% \AmrNurMitTagging{…} läuft nur, wenn \DocumentMetadata das Tagging einschaltet.
+% \SuspendTagging/\ResumeTagging stehen um Boxen, die nur gemessen werden: Ihr
+% Inhalt käme sonst ein zweites Mal und an falscher Stelle in die Struktur. Ohne
+% Tagging (auch unter XeLaTeX) sind alle drei wirkungslos.
+\providecommand{\SuspendTagging}[1]{}
+\providecommand{\ResumeTagging}[1]{}
+\ExplSyntaxOn
+\cs_new_protected:Npn \AmrNurMitTagging #1
+  { \cs_if_exist:NT \tag_if_active:T { \tag_if_active:T {#1} } }
+% Überschrift der Ebene #1 als H1, H2 … statt als Absatz auszeichnen: titlesec
+% ersetzt die Befehle, in denen LaTeX das selbst täte.
+\cs_new_protected:Npn \AmrTagUeberschrift #1
+  { \AmrNurMitTagging { \UseTaggingSocket {sec/title/init} {#1} } }
+% QR-Code: Absatz direkt unter dem Dokument (Struktur 2). Sonst hinge der Link an
+% dem, was beim Ausgeben von Seite 1 gerade offen ist, etwa an einer Tabelle.
+\cs_new_protected:Npn \AmrTagQRAn
+  { \AmrNurMitTagging { \tag_struct_begin:n { tag = P , parent = 2 } } }
+\cs_new_protected:Npn \AmrTagQRAus { \AmrNurMitTagging { \tag_struct_end: } }
+\cs_new_protected:Npn \AmrTagZitatAn
+  { \AmrNurMitTagging { \par \tag_struct_begin:n { tag = quote } } }
+\cs_new_protected:Npn \AmrTagZitatAus
+  { \AmrNurMitTagging { \par \tag_struct_end: } }
+% Codezeile: ein Element je Zeile, auch wenn fvextra sie umbricht. Das Messen und
+% die \parbox darin bleiben für die Struktur unsichtbar.
+\cs_new_protected:Npn \AmrTagCodezeileAn
+  {
+    \tag_struct_begin:n { tag = codeline } \tag_mc_begin:n { }
+    \SuspendTagging { AmrCodezeile }
+  }
+\cs_new_protected:Npn \AmrTagCodezeileAus
+  { \ResumeTagging { AmrCodezeile } \tag_mc_end: \tag_struct_end: }
+\ExplSyntaxOff
+
 % ---------- Öffnungs-Ansicht: KEIN Lesezeichen-Panel ----------
 % pdfpagemode=UseNone muss als PAKETOPTION an hyperref gehen: ein spätes
 % \hypersetup (via \AtBeginDocument) wird vom danach ladenden bookmark-Paket
 % wieder auf UseOutlines gesetzt -> Lesezeichen-Panel klappt sonst doch auf.
-% Bei pandoc >= 3.10 wird dieser -H-Header VOR \usepackage{hyperref} eingefügt,
+% Seit pandoc 2.18 steht dieser -H-Header VOR \usepackage{bookmark} (lädt hyperref),
 % daher greift die Option. (pdfstartview=Fit steht unten im \AtBeginDocument.)
 \PassOptionsToPackage{pdfpagemode=UseNone}{hyperref}
 
@@ -20,7 +56,10 @@
 \definecolor{amrnavy}{HTML}{1D2C40}   % line (exakt) -> Tabellenkopf, Kastentitel
 \definecolor{amrpanel}{HTML}{F2F6FA}  % white-lv -> Panelflächen
 \definecolor{amrline}{HTML}{C9D5E2}   % line, aufgehellt -> Rahmen/Trennlinien
-\definecolor{amrcyan}{HTML}{007A99}   % cyan abgedunkelt -> Primärakzent
+% amrcyan trägt Links und Wikilinks, auch in getönten Tabellenzeilen und Kästen. Bis
+% 01.01.2027 war es 007A99 und erreichte dort nur 4,45:1 und 4,38:1 (§6). Derselbe
+% Wert steht im Theme amr-code.theme.
+\definecolor{amrcyan}{HTML}{007796}   % cyan abgedunkelt -> Primärakzent
 \definecolor{amrgreen}{HTML}{0B8A3E}  % green abgedunkelt -> Positiv/Praxis
 \definecolor{amrorange}{HTML}{C25E0F} % orange abgedunkelt -> Warnung/Esoterik
 \definecolor{amrred}{HTML}{C1121F}    % Logo-Rot (Flächenrot der Palette) -> Tags, Gefahr-Kästen
@@ -30,10 +69,11 @@
 \colorlet{amrwarm}{amrred}
 \definecolor{amrtxt}{HTML}{1A2430}    % Fließtext
 \definecolor{amrmut}{HTML}{5C6E82}    % Sekundär/Metadaten, Code-Kommentare
-% Abgeleitete Code-Farben (Syntax-Theme latex/amr-code.theme, §8): amrgreen und
-% amrorange erreichen auf amrpanel nur 4,1:1 und 3,95:1, die Ableger 4,6:1.
-\definecolor{amrcodegreen}{HTML}{0A813A}  % amrgreen abgedunkelt -> Zeichenketten
-\definecolor{amrcodeorange}{HTML}{B1560E} % amrorange abgedunkelt -> Zahlen, Konstanten
+% Grün und Orange für Schrift (Syntax-Theme latex/amr-code.theme §8, ✓ und ⚠):
+% amrgreen und amrorange erreichen auf Weiß nur 4,45:1 und 4,28:1, auf amrpanel 4,1:1
+% und 3,95:1; die Ableger 5,0:1 und 4,6:1. amrgreen und amrorange nur für Flächen.
+\definecolor{amrcodegreen}{HTML}{0A813A}  % amrgreen abgedunkelt -> Zeichenketten, Häkchen
+\definecolor{amrcodeorange}{HTML}{B1560E} % amrorange abgedunkelt -> Zahlen, Konstanten, ⚠
 \color{amrtxt}
 
 % ---------- Schriften ----------
@@ -77,7 +117,7 @@
 \newunicodechar{→}{{\dvsansfb\symbol{"2192}}}
 \newunicodechar{↔}{{\dvsansfb\symbol{"2194}}}
 \newunicodechar{←}{{\dvsansfb\symbol{"2190}}}
-\newunicodechar{⚠}{{\dvsansfb\color{amrorange}\symbol{"26A0}}}
+\newunicodechar{⚠}{{\dvsansfb\color{amrcodeorange}\symbol{"26A0}}}
 \newunicodechar{✓}{{\dvsansfb\symbol{"2713}}}% U+2713 (schmales Häkchen)
 \newunicodechar{✔}{{\dvsansfb\symbol{"2714}}}% U+2714 (fettes Häkchen)
 \newunicodechar{✖}{{\dvsansfb\symbol{"2716}}}
@@ -152,18 +192,19 @@
 % ---------- Task-List-Checkboxen (pandoc: „- [ ]" / „- [x]") ----------
 % pandoc rendert sie als Mathe-Symbole \square / \boxtimes (im Mathe-Font, wirkt
 % fremd). Wir setzen beide als Vektor-Glyphen aus DejaVu Sans: offen ein leeres
-% Kästchen ☐ (U+2610), erledigt nur ein Häkchen ✓ (U+2713) in amrgreen, ohne
+% Kästchen ☐ (U+2610), erledigt nur ein Häkchen ✓ (U+2713) in amrcodegreen, ohne
 % Kästchen (seit 07.12.2026; vorher Kästchen mit Haken in #FF3B5C, dann der Haken
 % in Logo-Rot; Rot steht seit E3 nur für Tags und Gefahr). Das
-% unsichtbare Kästchen (\phantom) hält die Breite, damit der Text hinter
-% offenen und erledigten Punkten in einer Flucht steht.
+% Häkchen bekommt die Breite des Kästchens, damit der Text hinter offenen und
+% erledigten Punkten in einer Flucht steht. Nur Zeichen und \kern, kein \ooalign mit
+% \phantom: Daraus machte das Tagging U+FFFD, und niemand hörte „erledigt“ (§20).
 % \AtBeginDocument: erst nach unicode-math/amssymb; \ifdefined schützt
 % Dokumente ohne Checkboxen; \mbox schaltet aus dem Mathemodus.
 \AtBeginDocument{%
   \ifdefined\square\def\square{\mbox{\dvsansfb\symbol{"2610}}}\fi
-  \ifdefined\boxtimes\def\boxtimes{\mbox{\ooalign{%
-    \hfil\phantom{\dvsansfb\symbol{"2610}}\hfil\cr
-    \hfil{\dvsansfb\color{amrgreen}\symbol{"2713}}\hfil\cr}}}\fi}
+  \ifdefined\boxtimes\def\boxtimes{\mbox{\dvsansfb
+    \kern\AmrHakenRand\color{amrcodegreen}\symbol{"2713}\kern\AmrHakenRand}}\fi}
+\newcommand{\AmrHakenRand}{\dimexpr(\fontcharwd\font"2610-\fontcharwd\font"2713)/2\relax}
 
 % ---------- Grundsatz: Zeilenabstand & Absätze ----------
 \usepackage{setspace}
@@ -183,26 +224,42 @@
 % erzwingt tcolorbox einen Umbruch, und die Linie risse dort vom Titel ab. So
 % wandert die Überschrift samt Linie mit dem Kasten auf die nächste Seite.
 \titleformat{\section}
-  {\oswald\bfseries\LARGE\color{amrcyan}}{\thesection}{0.6em}{}
+  {\AmrTagUeberschrift{1}\oswald\bfseries\LARGE\color{amrcyan}}{\thesection}{0.6em}{}
   [\vspace{1pt}{\color{amrline}\nobreak\titlerule[1pt]}]
 \titleformat{\subsection}
-  {\oswald\bfseries\Large\color{amrtxt}}{\thesubsection}{0.6em}{}
+  {\AmrTagUeberschrift{2}\oswald\bfseries\Large\color{amrtxt}}{\thesubsection}{0.6em}{}
 \titleformat{\subsubsection}
-  {\oswald\large\color{amrmut}}{\thesubsubsection}{0.6em}{}
+  {\AmrTagUeberschrift{3}\oswald\large\color{amrmut}}{\thesubsubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{20pt}{8pt}
 \titlespacing*{\subsection}{0pt}{14pt}{5pt}
 \titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+% ##### und ###### (bei gleicher H1 und Titel eine Ebene höher, §19) stehen in
+% LaTeX sonst in derselben Zeile wie der Text und fehlen mit Tagging in der
+% Struktur des PDF (§20). Deshalb hier als eigene Zeile.
+\titleformat{\paragraph}{\AmrTagUeberschrift{4}\oswald\normalsize\color{amrmut}}{\theparagraph}{0.6em}{}
+\titleformat{\subparagraph}{\AmrTagUeberschrift{5}\oswald\small\color{amrmut}}{\thesubparagraph}{0.6em}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{3pt}
+\titlespacing*{\subparagraph}{0pt}{6pt}{2pt}
 
 % ---------- Listen ----------
+% Die Werte stehen nur hier. Ohne Tagging liest sie enumitem, mit Tagging ersetzt
+% LaTeX dessen Listen, dann liest sie \AmrTagListen (§20).
+\newcommand{\AmrListeEinzug}{1.5em}
+\newcommand{\AmrListeZeilen}{2pt}   % zwischen zwei Punkten
+\newcommand{\AmrListeRand}{4pt}     % über und unter der Liste
+\newcommand{\AmrListeNummer}{\bfseries\color{amrcyan}}
 \usepackage{enumitem}
-\setlist{itemsep=2pt, topsep=4pt, parsep=0pt, leftmargin=1.5em}
-\setlist[itemize,1]{label=\textcolor{amrcyan}{\small\textbullet}}
-\setlist[itemize,2]{label=\textcolor{amrmut}{\small--}}
-\setlist[itemize,3]{label=\textcolor{amrline}{\tiny\(\blacksquare\)}}
+\setlist{itemsep=\AmrListeZeilen, topsep=\AmrListeRand, parsep=0pt,
+  leftmargin=\AmrListeEinzug}
 % Nummern fett in amrcyan. Nicht über label=: pandoc schreibt in jede Liste ein
 % eigenes \def\labelenumi{…} und überschreibt damit das Label. font= wirkt auf
 % das fertige Label, egal woher es kommt.
-\setlist[enumerate]{font=\bfseries\color{amrcyan}}
+\setlist[enumerate]{font=\AmrListeNummer}
+% Die Punkte gelten für beide Wege. \AtBeginDocument: Das Tagging setzt sie dort neu.
+\AtBeginDocument{%
+  \renewcommand{\labelitemi}{\textcolor{amrcyan}{\small\textbullet}}%
+  \renewcommand{\labelitemii}{\textcolor{amrmut}{\small--}}%
+  \renewcommand{\labelitemiii}{\textcolor{amrline}{\tiny\(\blacksquare\)}}}
 
 % ---------- Tabellen ----------
 % Aufbau wie in technikbericht.cls: dunkler Kopfbalken mit weißer, fetter Schrift,
@@ -237,9 +294,12 @@
 \newcommand{\amrKopfZelle}{\everypar{}\leavevmode\color{white}\bfseries}
 \newcommand{\amrZeilenende}{%
   \noalign{\global\let\amrZelle\relax\global\minrowclearance=0pt }}
+% \amrZelle steht direkt vor dem Spaltenbefehl (\the@toks) und damit hinter der
+% Stelle, an der array die Zelle in der Struktur öffnet. Davor begänne
+% \leavevmode den Absatz außerhalb der Zelle (Abbruch mit Tagging, §20).
 \makeatletter
-\preto\insert@column{\amrZelle}
-\preto\insert@pcolumn{\amrZelle}
+\patchcmd\insert@column{\the@toks}{\amrZelle\the@toks}{}{\preto\insert@column{\amrZelle}}
+\patchcmd\insert@pcolumn{\the@toks}{\amrZelle\the@toks}{}{\preto\insert@pcolumn{\amrZelle}}
 % longtable kennt keinen Listeneinzug, die Tabelle säße sonst am Seitenrand.
 \newcommand{\amrTabelleLinksbuendig}{\LTleft=\@totalleftmargin\relax}
 \makeatother
@@ -253,10 +313,13 @@
 % Tabellen und Abbildungen gleich: klein, amrmut, linksbündig, Label fett;
 % Tabellen darüber (pandoc), Abbildungen darunter (querformat.lua). Bis
 % 07.12.2026 hatten Abbildungen Normalgröße, schwarz und zentriert.
-\captionsetup[table]{singlelinecheck=false, justification=raggedright,
-  font={small,color=amrmut}, labelfont=bf}
-\captionsetup[figure]{singlelinecheck=false, justification=raggedright,
-  font={small,color=amrmut}, labelfont=bf}
+% Schrift und Farbe stehen nur hier; mit Tagging liest sie \@makecaption (§20).
+\newcommand{\AmrUnterschrift}{\small\color{amrmut}}
+\newcommand{\AmrUnterschriftLabel}{\bfseries}
+\DeclareCaptionFont{amrtext}{\AmrUnterschrift}
+\DeclareCaptionFont{amrlabel}{\AmrUnterschriftLabel}
+\captionsetup{singlelinecheck=false, justification=raggedright,
+  font=amrtext, labelfont=amrlabel}
 
 % ---------- Streifen und Kopfbalken der longtable ----------
 % pandoc lädt xcolor ohne [table]; da wir colortbl danach laden, ist \rowcolors
@@ -331,11 +394,13 @@
 
 % Zitate (Markdown „> …") bekommen denselben Kasten ohne Titel. quote wird ersetzt
 % statt umhüllt, sonst bliebe der Listeneinzug von quote im Kasten stehen.
-\renewenvironment{quote}
-  {\begin{tcolorbox}[amrkasten=amrcyan]}
-  {\end{tcolorbox}}
+% \AtBeginDocument: Das Tagging setzt quote dort neu, diese Fassung kommt danach und
+% gilt mit und ohne Tagging.
+\AtBeginDocument{\renewenvironment{quote}
+  {\AmrTagZitatAn\begin{tcolorbox}[amrkasten=amrcyan]}
+  {\end{tcolorbox}\AmrTagZitatAus}}
 
-% ---------- Wikilink-Referenzen ([[...]] via callouts.lua) ----------
+% ---------- Wikilink-Referenzen ([[...]] via prewiki.py) ----------
 % Interne Vault-Verweise: farbig als Referenz kenntlich, nicht klickbar
 \newcommand{\wikiref}[1]{\textcolor{amrcyan}{#1}}
 
@@ -354,14 +419,10 @@
 \makeatother
 
 % ---------- Codeblöcke: eingesenkte Panelfläche ----------
-% mdframed bleibt für die Codeblöcke geladen.
-\usepackage{mdframed}
-\surroundwithmdframed[
-  linewidth=0.6pt, linecolor=amrline,
-  backgroundcolor=amrpanel,
-  innerleftmargin=8pt, innerrightmargin=6pt,
-  innertopmargin=5pt, innerbottommargin=5pt,
-  skipabove=8pt, skipbelow=8pt]{verbatim}
+% Blöcke ohne Sprache (verbatim) stehen in derselben Fläche wie Shaded unten.
+% Bis 01.01.2027 übernahm das mdframed, das kein Tagging kennt (§20).
+\BeforeBeginEnvironment{verbatim}{\begin{tcolorbox}[amrcode]}
+\AfterEndEnvironment{verbatim}{\end{tcolorbox}}
 % tcolorbox lädt verbatim.sty. Dort steckt \@noligs in \verbatim@font statt wie
 % im Kernel dahinter. Ohne die beiden letzten Befehle wird „--" zur Ligatur von
 % JetBrains Mono und lässt sich aus dem PDF nur noch als „^-" herauskopieren.
@@ -381,9 +442,18 @@
   commandchars=\\\{\}, fontsize=\footnotesize,
   breaklines, breakanywhere,
   breaksymbolleft={\textcolor{amrline}{\footnotesize$\hookrightarrow$}}}
+% Nur mit Tagging: jede Zeile als codeline auszeichnen (§20).
+\makeatletter
+\AtBeginDocument{\AmrNurMitTagging{%
+  \let\AmrCodezeileRoh\FV@ListProcessLine@Break
+  \def\FV@ListProcessLine@Break#1{%
+    \hbox{\AmrTagCodezeileAn\AmrCodezeileRoh{#1}\AmrTagCodezeileAus}%
+    % Das setzt fvextra hinter jeder Zeile, in der \hbox ginge es verloren.
+    \FV@bgcoloroverlap\baselineskip\z@\lineskip\z@}}}
+\makeatother
 
-% Syntaxfarben (§8) stehen seit 07.12.2026 im Theme latex/amr-code.theme, das
-% das Makefile mit --syntax-highlighting übergibt: Kommentar amrmut kursiv,
+% Syntaxfarben (§8) stehen seit 07.12.2026 im Theme latex/amr-code.theme;
+% das Makefile übergibt es mit --syntax-highlighting: Kommentar amrmut kursiv,
 % Schlüsselwort und Präprozessor amrcyan fett, Zeichenkette amrcodegreen, Zahl
 % und Konstante amrcodeorange, alles andere amrtxt. Kein Rot im Code.
 % pandoc definiert Token-Makros und Shaded nur, wenn das Dokument gehighlighteten
@@ -407,8 +477,88 @@
   \ifdefined\Shaded\else\newenvironment{Shaded}{}{}\fi
   \renewenvironment{Shaded}{\begin{tcolorbox}[amrcode]}{\end{tcolorbox}}}
 
+% ---------- Aussehen mit Tagging (§20) ----------
+% Mit Tagging ersetzt LaTeX am Dokumentbeginn die Listen und \@makecaption durch
+% eigene Fassungen; enumitem und caption wirken dann nicht mehr. Dieser Block reicht
+% die Werte von oben (\AmrListe…, \AmrUnterschrift…) an diese Fassungen weiter. Hier
+% steht kein eigener Wert für Listen und Unterschriften, geändert wird nur oben.
+% In \AtBeginDocument läuft das nach den Ersetzungen von LaTeX.
+\ExplSyntaxOn
+\cs_new_protected:Npn \AmrTagListen
+  {
+    \int_step_inline:nn { 6 }
+      {
+        \EditInstance {block} { listblock-##1 }
+          {
+            left-margin = \AmrListeEinzug , item-vspace = \AmrListeZeilen ,
+            para-vspace = 0pt ,
+            begin-vspace = \AmrListeRand , end-vspace = \AmrListeRand
+          }
+      }
+    \DeclareInstance {item} {amrnummer} {std}
+      { label-align = right , label-format = { \AmrListeNummer ##1 } }
+    \int_step_inline:nnn { 0 } { 6 }
+      { \EditInstance {block} { displayblock-##1 } { para-vspace = \parskip } }
+    \int_step_inline:nn { 4 }
+      { \EditInstance {list} { enum-##1 } { item-instance = amrnummer } }
+  }
+% Nach einer Formel hinterlässt das Tagging nur \parskip als letzten Abstand. Eine
+% Überschrift direkt dahinter rechnet ihren Abstand dann hinzu, statt den der
+% Formel anzurechnen. Hier steht am Absatzende wieder der Formelabstand zuletzt.
+\skip_new:N \g_amr_formel_skip
+\cs_new_protected:Npn \AmrTagFormelabstand
+  {
+    \cs_if_exist:cT { @domathendpetrue }
+      {
+        \cs_gset_protected:cpn { @domathendpetrue }
+          {
+            \skip_gset:Nn \g_amr_formel_skip
+              { \g__math_skip_sign_tl \l__math_tmpa_skip }
+            \cs_gset_eq:cN { if@domathendpe } \iftrue
+          }
+        \cs_gset_protected:cpn { @domathendpefalse }
+          {
+            \mode_if_vertical:T
+              {
+                \skip_vertical:n { -\g_amr_formel_skip }
+                \skip_vertical:n { \g_amr_formel_skip }
+              }
+            \cs_gset_eq:cN { if@domathendpe } \iffalse
+          }
+      }
+  }
+% Fußnoten in Zitat, Callout und minipage: Das Tagging kennt dafür den Weg „mp“,
+% nutzt ihn aber nicht. Ohne ihn stünde der Fußnotentext als Absatz im Absatz.
+\cs_new_protected:Npn \AmrTagKastenfussnote #1
+  {
+    \group_begin:
+      \AssignSocketPlug {fntext/process} {mp}
+      \fnote_footnotetext:n {#1}
+    \group_end:
+  }
+\ExplSyntaxOff
+\makeatletter
+\AtBeginDocument{\AmrNurMitTagging{%
+  \AmrTagListen
+  % Fußnoten unten auf der Seite wie ohne Tagging, nicht direkt unter dem Text.
+  \AssignSocketPlug{build/column/outputbox}{footnotes-floats-legacy}%
+  {\footnotesize\global\footnotemargin=1.8em}%
+  \AmrTagFormelabstand
+  \let\@mpfootnotetext\AmrTagKastenfussnote
+  \long\def\@makecaption#1#2{%
+    \vskip\abovecaptionskip\hrule\@height\z@ % wie caption: kein Zeilenabstand davor
+    \UseTaggingSocket{caption/begin}{\@current@float@struct}%
+    {\AmrUnterschrift\raggedright
+     \UseTaggingSocket{caption/label/begin}%
+     {\AmrUnterschriftLabel\strut\UseSocket{caption/label}{#1}}%
+     \UseTaggingSocket{caption/label/end}%
+     \UseTaggingSocket{para/begin}#2\strut\par}%
+    \UseTaggingSocket{caption/end}%
+    \vskip\belowcaptionskip}}}
+\makeatother
+
 % ---------- Links & Öffnungs-Ansicht ----------
-% pandoc >= 3.10 fügt diesen Header VOR dem Laden von hyperref ein; daher
+% pandoc fügt diesen Header seit 2.18 VOR dem Laden von hyperref ein; daher
 % den Aufruf bis \begin{document} verzögern (dann ist hyperref sicher geladen
 % und unsere Farben überschreiben pandocs Default).
 % pdfstartview=Fit -> beim Öffnen ganze Seite ans Fenster angepasst (formatfüllend
@@ -418,6 +568,7 @@
 % keine Dokumenteigenschaft — sie lässt sich per PDF nicht steuern (einmal per
 % × schließen; Acrobat merkt sich das). PageMode + StartView wirken viewerweit.
 \AtBeginDocument{\hypersetup{colorlinks=true, linkcolor=amrcyan, urlcolor=amrcyan, citecolor=amrcyan,
+  filecolor=amrcyan, % Links auf Dateien ohne Endung (../LICENSE), sonst dunkelrot
   pdfstartview=Fit}}
 
 % ---------- Kopf-/Fußzeile ----------
@@ -476,7 +627,9 @@
 % sonst bleibt deren Verzeichnis unverändert.
 \usepackage{etoolbox}
 \makeatletter
-\patchcmd{\l@section}{\addvspace{1.0em \@plus\p@}}{\addvspace{0.3em}}{}{}
+\def\AmrVerzeichnisEng#1{\patchcmd{\l@section}{\addvspace{#1}}{\addvspace{0.3em}}{}{}}
+\AmrVerzeichnisEng{1.0em \@plus\p@}% ohne Tagging
+\AmrVerzeichnisEng{1.0em\@plus\p@}% mit Tagging (§20)
 \makeatother
 \AtBeginDocument{%
   \let\AmrVerzeichnisAlt\tableofcontents
@@ -515,16 +668,23 @@
 \newcommand{\AmrKISetzen}[2]{\gdef\AmrKIText{#1}\gdef\AmrKIVersion{#2}}
 \newsavebox{\AmrKIBox}
 \newsavebox{\AmrKISymbolBox}
+% Die Boxen messen nur. Gesetzt wird der Inhalt danach neu im Absatz; aus der Box
+% stünde er mit Tagging ohne Absatz direkt im Dokument (§20).
 \newcommand{\AmrKIBlock}{{\vspace{2pt}\small\color{amrmut}%
+  \SuspendTagging{AmrKIBlock}%
   \sbox{\AmrKISymbolBox}{\kisymbol\ }%
-  \sbox{\AmrKIBox}{\usebox{\AmrKISymbolBox}\AmrKIText
+  \sbox{\AmrKIBox}{\kisymbol\ \AmrKIText
     \ifx\AmrKIVersion\empty\else\ \textperiodcentered\ \AmrKIVersion\fi}%
+  \ResumeTagging{AmrKIBlock}%
   \ifdim\wd\AmrKIBox>\linewidth
     \hangindent=\wd\AmrKISymbolBox\hangafter=1
-    \usebox{\AmrKISymbolBox}\AmrKIText\par
+    \leavevmode\kisymbol\ \AmrKIText\par
     \ifx\AmrKIVersion\empty\else
       \hspace*{\wd\AmrKISymbolBox}\AmrKIVersion\par\fi
-  \else\usebox{\AmrKIBox}\par\fi}}
+  \else
+    \leavevmode\kisymbol\ \AmrKIText
+    \ifx\AmrKIVersion\empty\else\ \textperiodcentered\ \AmrKIVersion\fi\par
+  \fi}}
 % Lage des Kopfs auf Seite 1: \AmrKopfOben ist der Abstand von der Papierkante
 % bis zum Beginn des Titelblocks, unabhängig vom Seitenrand (die Rechnung in
 % \maketitle zieht den Rand ab). Bei 14pt liegen die Versalien der ersten
@@ -535,10 +695,11 @@
 % \AmrLogoAbstand zum Titel, senkrecht mittig zu den Versalien (\fontcharht
 % misst das „H“ der Titelschrift). Höhe und Tiefe sind auf 0pt gesetzt, die
 % Zeilenabstände des Kopfs ändern sich dadurch nicht. Der Titel selbst bleibt
-% bündig mit dem Fließtext.
+% bündig mit dem Fließtext. Logo und Titelbild gelten in der Struktur als Schmuck
+% (artifact), der QR-Code hat einen Alternativtext (§20).
 \newcommand{\AmrTitelLogo}{\llap{\raisebox
   {\dimexpr(\fontcharht\font`H-\AmrLogoBreite)/2\relax}[0pt][0pt]
-  {\includegraphics[width=\AmrLogoBreite]{\AmrPath logo-jan-rund-klein.pdf}}%
+  {\includegraphics[width=\AmrLogoBreite,artifact]{\AmrPath logo-jan-rund-klein.pdf}}%
   \hspace{\AmrLogoAbstand}}}
 \newlength{\AmrKopfOben}\setlength{\AmrKopfOben}{14pt}
 \makeatletter
@@ -546,7 +707,8 @@
   \thispagestyle{empty}%
   \vspace*{\dimexpr\AmrKopfOben-1in-\voffset-\topmargin-\headheight-\headsep\relax}%
   \begin{flushleft}
-  {\oswald\bfseries\fontsize{23}{26}\selectfont\color{amrdark}%
+  {\AmrNurMitTagging{\tagtool{paratag=Title}}%
+   \oswald\bfseries\fontsize{23}{26}\selectfont\color{amrdark}%
    \leavevmode\AmrTitelLogo\@title\par}
   \ifx\amrsubtitle\empty\else
     {\vspace{-1pt}\oswald\large\color{amrmut}\amrsubtitle\par}\fi
@@ -555,7 +717,7 @@
   \vspace{3pt}{\color{amrcyan}\hrule height 2pt}\par
   % \@date enthält ggf. \AmrKISetzen: einmal unsichtbar ausführen und messen.
   % Breite 0 = kein Datum (nur die KI-Zeile oder gar nichts).
-  \sbox{\AmrKIBox}{\@date}%
+  \SuspendTagging{maketitle}\sbox{\AmrKIBox}{\@date}\ResumeTagging{maketitle}%
   \ifx\@author\@empty
     \ifdim\wd\AmrKIBox>0pt{\vspace{3pt}\oswald\normalsize\color{amrmut}\@date\par}\fi
   \else
@@ -566,7 +728,7 @@
   \end{flushleft}
   \ifx\AmrTitleImage\empty\else
     \vspace{1em}%
-    \begin{center}\includegraphics[width=\linewidth]{\AmrTitleImage}\end{center}%
+    \begin{center}\includegraphics[width=\linewidth,artifact]{\AmrTitleImage}\end{center}%
   \fi
   \vspace{0.6em}}
 \makeatother
@@ -574,8 +736,8 @@
 % ---------- KI-Kennzeichnung: Kopfzeile mit Symbol ----------
 % \kisymbol setzt einen dunklen Kreis mit „KI“.
 % \kizeile{...} setzt die ganze Kopfzeile eine Stufe kleiner (\small) mit dem
-% Symbol davor. kisymbol.lua erzeugt sie aus dem Absatz
-% „**KI:** Modell, … · **Version:** Datum“ (§18). TikZ ist über tcolorbox
+% Symbol davor, nur für eigenständige Dokumente (vorlage.tex). In Notizen macht
+% kisymbol.lua aus „**KI:** … · **Version:** …“ ein \AmrKISetzen (§18). TikZ ist über tcolorbox
 % (skins) schon geladen. baseline=(ki.base): „KI“ steht auf der Grundlinie
 % der Zeile, der Kreis ragt gleich weit nach oben und unten.
 % Kein Seitenumbruch in der Zeile (\interlinepenalty) und keiner dahinter
@@ -590,18 +752,18 @@
 
 % ---------- Branding Seite 1: Rund-Logo am Titel, GitHub-QR in der Ecke ----------
 % Logo (§15): hängt links vor der ersten Titelzeile (\AmrTitelLogo beim Titel),
-% 30pt = 10,6 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
+% 30pt = 10,5 mm breit, etwa das 1,6-fache der Versalhöhe des Titels; so groß
 % ist auch das KI-Symbol im Verhältnis zu seiner Zeile. Seit Logo v04 zeigt es
 % Piktogramme, die in dieser Größe erkennbar bleiben. Bis 07.12.2026 stand es
 % mit 56pt, dann 42pt in der Ecke oben links. Seit Logo v05 ist es die
 % Kleinform ohne Code-Streifen als Vektor-PDF (logo-jan-rund-klein.pdf aus
-% skripte/export.sh); vorher logo-jan-rund-512.png, dessen Code-Streifen in
-% 10,6 mm nur Textur war.
+% skripte/export.sh im Repository logo); vorher logo-jan-rund-512.png, dessen Code-Streifen in
+% 10,5 mm nur Textur war.
 % QR-Code unten rechts, nur auf Seite 1 (Stern-Variante von
 % \AddToShipoutPictureFG). Ohne sichtbare URL, aber klickbar
 % (https://github.com/unger-robotics). Fallback: baut ein eigenständiges
 % Dokument ohne hyperref, wird \href zum reinen Bild.
-% Seit 07.12.2026 (§15) ein Vektor-PDF (skripte/qr_github.py): Inhalt
+% Seit 07.12.2026 (§15) ein Vektor-PDF (skripte/qr_github.py im Repository logo): Inhalt
 % HTTPS://GITHUB.COM/UNGER-ROBOTICS in Großbuchstaben, alphanumerisch
 % Version 2 mit 25 × 25 Modulen bei Fehlerkorrektur M (vorher PNG, Version 3,
 % 29 × 29 Module à 0,34 mm). Kante weiter 10 mm, also \AmrQRModul = 0,40 mm.
@@ -623,7 +785,10 @@
 \AddToShipoutPictureFG*{%
   \put(\LenToUnit{\dimexpr\paperwidth-\AmrBrandRand-\AmrQRBreite\relax},%
        \LenToUnit{\AmrBrandRand}){%
-    \href{\AmrBrandURL}{\includegraphics[width=\AmrQRBreite]{\AmrPath qr-github-unger-robotics.pdf}}}%
+    \AmrTagQRAn
+    \href{\AmrBrandURL}{\includegraphics[width=\AmrQRBreite,
+      alt={QR-Code mit Link zu \AmrBrandURL}]{\AmrPath qr-github-unger-robotics.pdf}}%
+    \AmrTagQRAus}%
 }
 
 % ---------- Zusammenhalt: Platz vor einem Block prüfen ----------
@@ -636,6 +801,24 @@
 % \AmrBildBox: querformat.lua misst darin SVG-Grafiken im Text vorab.
 \newdimen\AmrRestplatz
 \newsavebox{\AmrBildBox}
+\newcommand{\AmrBildMessen}[1]{%
+  \SuspendTagging{AmrBildBox}\sbox{\AmrBildBox}{#1}\ResumeTagging{AmrBildBox}}
+% AmrAbbildung: Bild und \captionof gehören in der Struktur zusammen, wie in einer
+% figure-Umgebung, nur ohne Float (§10, §20). Ohne Tagging eine leere Hülle.
+% Nicht über \UseTaggingSocket{float/begin}: Das sammelt Abbildungen am Ende des
+% Abschnitts, beim Vorlesen stünde die Grafik dann nicht an ihrer Stelle im Text.
+% \@current@float@struct sagt \captionof, zu welcher Abbildung es gehört.
+\ExplSyntaxOn
+\cs_new_protected:Npn \AmrAbbildungAn
+  {
+    \tag_struct_begin:n { tag = float }
+    \exp_args:Nc \tl_set:Ne { @current@float@struct } { \tag_get:n { struct_num } }
+  }
+\cs_new_protected:Npn \AmrAbbildungAus { \tag_struct_end: }
+\ExplSyntaxOff
+\newenvironment{AmrAbbildung}
+  {\AmrNurMitTagging{\AmrAbbildungAn}}
+  {\AmrNurMitTagging{\AmrAbbildungAus}}
 % \AmrCodeZeile: Zeilenabstand einer Codezeile (\footnotesize mit dem Zeilen-
 % abstand 1,3), für die Platzforderung von codeblock.lua (§14).
 \newdimen\AmrCodeZeile
@@ -649,3 +832,7 @@
   \ifdim\dimexpr#1\relax>\AmrRestplatz
     \ifdim\AmrRestplatz>0pt \vfil\penalty-10000\relax\fi
   \fi}
+
+% Optionaler Rechteabsatz. Übernimmt keine Lizenz der Vorlage auf fremde Texte.
+\providecommand{\AmrNutzungsrechte}[1]{%
+  \par\smallskip\begingroup\footnotesize\noindent #1\par\endgroup}

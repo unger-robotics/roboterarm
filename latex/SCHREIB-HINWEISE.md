@@ -2,7 +2,7 @@
 
 Die Notizen sind keine wissenschaftlichen Arbeiten. Aus dem wissenschaftlichen
 Arbeiten gelten für jede Notiz sechs Regeln. Wie eine Angabe je Quellenart
-aussieht, steht in der Root-`CLAUDE.md` unter „Quellenregel“.
+aussieht, steht in der Root-`README.md` unter „Quellenregel“.
 
 - **Belegen:** Jede fremde Zahl, jeder Grenzwert und jede Pinbelegung bekommt
   Quelle und Stelle.
@@ -11,7 +11,7 @@ aussieht, steht in der Root-`CLAUDE.md` unter „Quellenregel“.
 - **Rang:** Datenblatt, Norm, Herstellerunterlage und eigene Messung gehen vor
   das Fachbuch, das Fachbuch vor Forum und Video.
 - **Fassung nennen:** Auflage, Ausgabedatum, Revision oder Abrufdatum. Das
-  PCA9685-Datenblatt etwa liegt im Projekt als Rev. 02 vom 16.07.2009 vor.
+  INA226-Datenblatt etwa liegt seit August 2026 in Revision C vor.
 - **Knapp:** Nur was zu Grundlagen, Erkenntnis, Erklärung oder Thema beiträgt;
   keine Sätze über die Notiz selbst, keine Ankündigungen und Wiederholungen.
 - **Ein Stil:** Autor-Jahr-System: im Text Verfasser, Jahr und Stelle, die volle
@@ -34,6 +34,5 @@ Titelblock ein zweites Datum.
 Was die KI ohne Quelle ergänzt, trägt im Text die Marke `[KI-Ergänzung]`. So
 bleibt sichtbar, was aus einer Quelle stammt und was von der KI.
 
-Grundlage: die Stichwortsammlungen zum Zitieren und zu Quellen
-(`stichworte-zitieren.md`, `stichworte-quellen.md`) im Ordner
-`~/daten/Fachbibliothek/Robotik-Autonomes-Fahren/wissenschaftliches-arbeiten/`, außerhalb des Repos.
+Grundlage: die Stichwortsammlungen zum Zitieren und zu Quellen im Ordner
+`wissenschaftliches-arbeiten`.

@@ -28,7 +28,7 @@ Hinweis zur Urheberschaft: Dieses Vorlagen- und Checklistenpaket wurde mit KI-Un
 
 ## PDF bauen
 
-`make` im Repo-Stamm baut `bericht_imrad.pdf` mit Style und Filtern aus `latex/` (pandoc + xelatex). Weil der Frontmatter `bibliography: references.bib` nennt, zieht das Makefile `--citeproc` und die BibTeX-Datei aus diesem Ordner hinzu. Die Pläne aus `images/plaene/` wandelt `make` selbst in PDF um; die Bildpfade beginnen bei `doku/imrad/`. Die vier geplanten Messdiagramme sind bis zur Messung als Platzhalter gekennzeichnet.
+`make` im Repo-Stamm baut `bericht_imrad.pdf` mit Style und Filtern aus `latex/` (Pandoc und LuaLaTeX). Weil der Frontmatter `bibliography: references.bib` nennt, zieht das Makefile `--citeproc` und die BibTeX-Datei aus diesem Ordner hinzu. Die Pläne aus `images/plaene/` wandelt `make` selbst in PDF um; die Bildpfade beginnen bei `doku/imrad/`. Die vier geplanten Messdiagramme sind bis zur Messung als Platzhalter gekennzeichnet.
 ```bash
 make doku/imrad/bericht_imrad.pdf
 ```

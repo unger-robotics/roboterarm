@@ -1,11 +1,13 @@
 % !TEX program = xelatex
 % AMR-Dashboard — Farbdesign-Blatt (Palette + Typografie), XeLaTeX
+% Seite 1: dunkle Palette der Dashboards. Seite 2: Farben der PDF-Notizen auf hellem Grund.
 \documentclass[10pt]{article}
 \usepackage{fontspec}
 \usepackage[a4paper,margin=13mm,top=10mm,bottom=13mm,footskip=6mm]{geometry}
 \usepackage{xcolor}
 \usepackage[most]{tcolorbox}
 \usepackage{amssymb}
+\usepackage{colortbl}
 \usepackage{fancyhdr}
 
 % ── AMR-Palette ──
@@ -26,6 +28,21 @@
 \definecolor{amryellow}{HTML}{FFD75A}
 \definecolor{amrviolet}{HTML}{8A7DFF}
 \definecolor{amrwhitelv}{HTML}{F2F6FA}
+% Notizfarben für Seite 2: n<name> = amr<name> aus amr-notes-style.tex. Ändert sich
+% dort ein Wert, hier und in der Tabelle auf Seite 2 nachziehen (BUILD-HINWEISE §6).
+\definecolor{ndark}{HTML}{0B131E}
+\definecolor{nnavy}{HTML}{1D2C40}
+\definecolor{ntxt}{HTML}{1A2430}
+\definecolor{nmut}{HTML}{5C6E82}
+\definecolor{npanel}{HTML}{F2F6FA}
+\definecolor{nzebra}{HTML}{EDF4F6}
+\definecolor{nline}{HTML}{C9D5E2}
+\definecolor{ncyan}{HTML}{007796}
+\definecolor{ngreen}{HTML}{0B8A3E}
+\definecolor{norange}{HTML}{C25E0F}
+\definecolor{nred}{HTML}{C1121F}
+\definecolor{ncodegreen}{HTML}{0A813A}
+\definecolor{ncodeorange}{HTML}{B1560E}
 \pagecolor{amrbg}\color{amrtxt}
 % tcolorbox setzt im Kasten coltext (Default schwarz): ohne diese Zeile stünden
 % Schriftmuster und Kartentitel schwarz auf dunkler Fläche (bis 07.12.2026).
@@ -33,11 +50,18 @@
 
 % ── Fonts (lokal) ──
 \setmainfont{JetBrainsMono}[Path=./fonts/,Extension=.ttf,
-  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold,Scale=0.92]
+  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold,Scale=0.92,RawFeature=-calt]  % -calt: keine Ligatur aus -- und >-
 \newfontfamily\dispfont{Oswald}[Path=./fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold]
 \newfontfamily\dispmed{Oswald}[Path=./fonts/,Extension=.ttf,UprightFont=*-Medium]
 \newfontfamily\dispsemi{Oswald}[Path=./fonts/,Extension=.ttf,UprightFont=*-SemiBold]
 \newfontfamily\displight{Oswald}[Path=./fonts/,Extension=.ttf,UprightFont=*-Regular]
+% \texttt käme sonst in Latin Modern Mono (bis 01.01.2027)
+\setmonofont{JetBrainsMono}[Path=./fonts/,Extension=.ttf,
+  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold,Scale=0.92,RawFeature=-calt]
+% Textschrift der Notizen und Ersatzschrift für Symbole, nur auf Seite 2
+\newfontfamily\notiztext{texgyrepagella}[Path=./fonts/,Extension=.otf,
+  UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\newfontfamily\symbole{DejaVuSans}[Path=./fonts/,Extension=.ttf,UprightFont=*]
 \linespread{1.06}\setlength{\parindent}{0pt}
 
 % ── Bausteine ──
@@ -46,13 +70,14 @@
   {\dispsemi\LARGE\addfontfeatures{LetterSpace=2.0}\MakeUppercase{#2}}\par\vspace{3pt}%
   {\color{amrline}\rule{\linewidth}{0.6pt}}\par\vspace{2pt}}
 
+\newcommand{\AmrFeldHoehe}{1.85cm}
 % Farbfeld: #1 Füllfarbe, #2 Textfarbe (Kontrast), #3 Token, #4 Hex, #5 Rolle
 \newcommand{\swatch}[5]{%
 \begin{tcolorbox}[enhanced,boxrule=0.8pt,colframe=amrline,colback=#1,arc=3pt,
-  left=9pt,right=9pt,top=5pt,bottom=5pt,height=1.75cm,valign=top]
-{\dispsemi\Large\color{#2}#3}\par\vspace{2pt}
+  left=9pt,right=9pt,top=3pt,bottom=5pt,height=\AmrFeldHoehe,valign=top]
+{\dispsemi\Large\color{#2}\strut#3}\par
 {\normalsize\color{#2}#4}\par\vfill
-{\footnotesize\color{#2}\AmrRolle #5}
+{\footnotesize\color{#2}\AmrRolle\strut #5}
 \end{tcolorbox}}
 % Fünf Felder in einer Reihe: Rolle eine Stufe kleiner, damit sie in eine Zeile passt.
 \let\AmrRolle\relax
@@ -66,15 +91,18 @@
 \newcommand{\chip}[2]{\chipraw{\footnotesize\color{amrmut}#1~\textbf{\color{amrtxt}#2}}\hspace{3pt}}
 
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
-\fancyfoot[L]{\color{amrdim}\scriptsize AMR Dashboard Serie · \#0B131E / \#00E5FF / \#00FF66 / \#FF8A3D · Oswald + JetBrains Mono}
-\fancyfoot[R]{\color{amrdim}\scriptsize\thepage}
+% Fußzeile je Seite: Text und Farbe setzt jede Seite selbst
+\newcommand{\AmrFuss}{\color{amrmut}\scriptsize AMR Dashboard Serie · \#0B131E / \#00E5FF / \#00FF66 / \#FF8A3D · Oswald + JetBrains Mono}
+\newcommand{\AmrFussSeite}{\color{amrmut}\scriptsize\thepage}
+\fancyfoot[L]{\AmrFuss}
+\fancyfoot[R]{\AmrFussSeite}
 
 \begin{document}
 
 % ── Kopf ──
 \eyebrow{AMR Dashboard · Design-System}\par\vspace{4pt}
 {\dispfont\bfseries\fontsize{32}{34}\selectfont\addfontfeatures{LetterSpace=1.0}\MakeUppercase{Farb}\color{amrcyan}\MakeUppercase{design}}\par\vspace{4pt}
-{\color{amrmut}\small Dunkles Farbschema der AMR-Literatur-Visualizer (\texttt{<Buch>-VIS.html}) — Referenz-Farbfelder, Hex-Werte, Rollen und Typografie.}\par\vspace{2pt}
+{\color{amrmut}\small Dunkles Farbschema der AMR-Literatur-Visualizer (\texttt{<Buch>-VIS.html}) — Referenz-Farbfelder, Hex-Werte, Rollen und Typografie. Die Farben der PDF-Notizen stehen auf Seite 2.}\par\vspace{2pt}
 
 % ── Palette ──
 \sechead{01}{Farbfelder — Palette}
@@ -94,14 +122,14 @@
 \swatch{amrgreen}{amrbg}{-{}-green}{\#00FF66}{Positiv · Praxis-Marker}
 \swatch{amrorange}{amrbg}{-{}-orange}{\#FF8A3D}{Warnung · Esoterik}
 \end{tcbraster}
-{\color{amrdim}\scriptsize Grün in zwei Rollen: \textcolor{amrgreen}{-{}-green \#00FF66} bleibt Positiv/Praxis im Dashboard, \textcolor{amrcodegreen}{Code-Grün \#00FF00} nur für Binärwerte in Logo und Plakette.}\par
+{\color{amrmut}\scriptsize Grün in zwei Rollen: \textcolor{amrgreen}{-{}-green \#00FF66} bleibt Positiv/Praxis im Dashboard, \textcolor{amrcodegreen}{Code-Grün \#00FF00} nur für Binärwerte in Logo und Plakette.}\par
 
 \vspace{1pt}
 {\dispmed\color{amrmut}\footnotesize\addfontfeatures{LetterSpace=10.0}\MakeUppercase{Text-Hierarchie}}\par\vspace{4pt}
 \begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
 \swatch{amrtxt}{amrbg}{-{}-txt}{\#E6EEF5}{Vordergrund / Fließtext}
 \swatch{amrmut}{amrbg}{-{}-mut}{\#8FA3B8}{Sekundär / Beschriftungen}
-\swatch{amrdim}{amrtxt}{-{}-dim}{\#5C6E82}{Tertiär / Metadaten}
+\swatch{amrdim}{amrwhitelv}{-{}-dim}{\#5C6E82}{Tertiär / Metadaten}
 \end{tcbraster}
 
 \vspace{1pt}
@@ -111,10 +139,10 @@
 \swatch{amrred}{amrtxt}{-{}-red}{\#C1121F}{Fläche · kritisch}
 \swatch{amrredtext}{amrbg}{-{}-red-text}{\#EE4451}{Text auf Dunkel}
 \swatch{amryellow}{amrbg}{-{}-yellow}{\#FFD75A}{Warnung · Highlight}
-\swatch{amrviolet}{amrtxt}{-{}-violet}{\#8A7DFF}{Zusatz (Pose)}
+\swatch{amrviolet}{amrbg}{-{}-violet}{\#8A7DFF}{Zusatz (Pose)}
 \swatch{amrwhitelv}{amrbg}{-{}-white-lv}{\#F2F6FA}{Highlight-Weiß}
 \end{tcbraster}
-{\color{amrdim}\scriptsize Rot in zwei Rollen (seit 07.12.2026): -{}-red für Flächen und auf Weiß, \textcolor{amrredtext}{-{}-red-text} für Text und dünne Linien auf Dunkel (4,96:1 auf -{}-bg, 4,56:1 auf -{}-panel, 4,74:1 auf -{}-panel2; nicht auf -{}-line 3,75:1 oder Weiß 3,76:1) · Buch-Varianten: Rot \#FF4D5E · \#FF2A40, Gelb \#FFD75A · \#FFB800.}\par
+{\color{amrmut}\scriptsize Rot in zwei Rollen: -{}-red für Flächen und auf Weiß, \textcolor{amrredtext}{-{}-red-text} für Text und dünne Linien auf Dunkel (4,96:1 auf -{}-bg, 4,56:1 auf -{}-panel, 4,74:1 auf -{}-panel2; nicht auf -{}-line 3,75:1 oder Weiß 3,76:1) · Buch-Varianten: Rot \#FF4D5E · \#FF2A40, Gelb \#FFD75A · \#FFB800.}\par
 
 % ── Typografie ──
 \sechead{02}{Typografie}
@@ -124,14 +152,14 @@
 {\dispsemi\Large\addfontfeatures{LetterSpace=2.0}OSWALD}\par
 {\color{amrmut}\footnotesize Überschriften, Kicker, Labels · uppercase · weites Tracking}\par\smallskip
 {\displight\large Aa Bb 0123}\; {\dispmed\large Aa Bb}\; {\dispsemi\large Aa Bb}\; {\dispfont\bfseries\large Aa Bb}\par
-{\color{amrdim}\scriptsize Gewichte 400 · 500 · 600 · 700}
+{\color{amrmut}\scriptsize Gewichte 400 · 500 · 600 · 700}
 \end{tcolorbox}
 \begin{tcolorbox}[enhanced,boxrule=0.8pt,colframe=amrline,colback=amrpanel2,arc=3pt,left=10pt,right=10pt,top=5pt,bottom=5pt]
 {\color{amrcyan}\footnotesize\addfontfeatures{LetterSpace=12.0}\dispmed BODY}\par\smallskip
 {\large JetBrains Mono}\par
 {\color{amrmut}\footnotesize Fließtext, Werte, Tabellen · monospace}\par\smallskip
 {\normalsize Aa Bb 0123}\; {\bfseries\normalsize Aa Bb}\; {\itshape\normalsize Aa Bb}\par
-{\color{amrdim}\scriptsize Gewichte 400 · 500 · 700 (+ Italic)}
+{\color{amrmut}\scriptsize Gewichte 400 · 500 · 700 (+ Italic)}
 \end{tcolorbox}
 \end{tcbraster}
 
@@ -144,10 +172,97 @@
 
 \begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=amrpanel2,arc=2pt,
   left=10pt,right=10pt,top=5pt,bottom=6pt,borderline west={2.2pt}{0pt}{amrcyan}]
-{\dispsemi\normalsize Karten-Muster}\hfill{\color{amrdim}\footnotesize linker Akzentbalken (cyan)}\par\smallskip
+{\dispsemi\normalsize Karten-Muster}\hfill{\color{amrmut}\footnotesize linker Akzentbalken (cyan)}\par\smallskip
 {\color{amrmut}\small Panel2-Grund, farbiger \textbf{borderline west} als Kategorie-Signal (grün / orange / cyan). Text \textcolor{amrtxt}{txt} · \textcolor{amrmut}{mut} · \textcolor{amrdim}{dim}.}
 \end{tcolorbox}
 
-{\color{amrdim}\footnotesize Radius 10px · Chips als Pillen (999px) · Fokusring \textcolor{amrcyan}{2px cyan} · erzeugt mit XeLaTeX (make), Fonts lokal eingebettet.}\par
+{\color{amrmut}\footnotesize Radius 10px · Chips als Pillen (999px) · Fokusring \textcolor{amrcyan}{2px cyan} · erzeugt mit XeLaTeX (make), Fonts lokal eingebettet.}\par
+
+% ═════════ Seite 2: Notizen auf hellem Grund ═════════
+\newpage
+\pagecolor{white}\color{ntxt}\tcbset{coltext=ntxt}
+\renewcommand{\AmrFuss}{\color{nmut}\scriptsize AMR-Notizen · latex/amr-notes-style.tex · Oswald + TeX Gyre Pagella + JetBrains Mono}
+\renewcommand{\AmrFussSeite}{\color{nmut}\scriptsize\thepage}
+\newcommand{\nsechead}[2]{\vspace{7pt}{\dispfont\color{ncyan}\large #1}\hspace{0.6em}%
+  {\dispsemi\color{ndark}\LARGE\addfontfeatures{LetterSpace=2.0}\MakeUppercase{#2}}\par\vspace{3pt}%
+  {\color{nline}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}}
+\newcommand{\nzeile}[1]{{\dispmed\color{nmut}\footnotesize\addfontfeatures{LetterSpace=10.0}\MakeUppercase{#1}}\par\vspace{4pt}}
+% Farbfeld: #1 Farbe, #2 Name, #3 Hex, #4 Rolle. Die Schrift steht auf Weiß, weil weiße
+% Schrift auf amrgreen und amrorange 4,5:1 verfehlt.
+\newcommand{\nswatch}[4]{%
+\begin{tcolorbox}[enhanced,boxrule=0.8pt,colframe=nline,colback=white,arc=3pt,
+  title={\rule{0pt}{0.62cm}},colbacktitle=#1,toptitle=0pt,bottomtitle=0pt,titlerule=0.4pt,
+  left=6pt,right=6pt,top=2pt,bottom=2pt]
+{\dispsemi\normalsize\color{ndark}\strut#2}\hfill{\footnotesize\color{ntxt}#3}\par
+{\scriptsize\color{nmut}\strut#4}
+\end{tcolorbox}}
+
+{\dispmed\color{ncyan}\footnotesize\addfontfeatures{LetterSpace=18.0}\MakeUppercase{AMR-Notizen · heller Grund}}\par\vspace{4pt}
+{\dispfont\bfseries\fontsize{32}{34}\selectfont\color{ndark}\addfontfeatures{LetterSpace=1.0}\MakeUppercase{Notiz}\color{ncyan}\MakeUppercase{farben}}\par\vspace{4pt}
+{\color{nmut}\small Farben der PDF-Notizen, aus der Palette auf Seite 1 abgeleitet. Die Namen gleichen sich, Cyan, Grün und Orange sind für hellen Grund abgedunkelt.}\par
+
+\nsechead{04}{Farbfelder — Notizen}
+\nzeile{Text \& Flächen}
+\begin{tcbraster}[raster columns=4,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
+\nswatch{ndark}{amrdark}{\#0B131E}{Titel}
+\nswatch{ntxt}{amrtxt}{\#1A2430}{Fließtext}
+\nswatch{nnavy}{amrnavy}{\#1D2C40}{Tabellenkopf, Kastentitel}
+\nswatch{nmut}{amrmut}{\#5C6E82}{Metadaten, Kommentare}
+\end{tcbraster}
+\vspace{5pt}
+\begin{tcbraster}[raster columns=3,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
+\nswatch{npanel}{amrpanel}{\#F2F6FA}{Code-Panel}
+\nswatch{nzebra}{amrzebra}{\#EDF4F6}{jede zweite Tabellenzeile}
+\nswatch{nline}{amrline}{\#C9D5E2}{Rahmen, Trennlinien}
+\end{tcbraster}
+
+\vspace{5pt}
+\nzeile{Akzente}
+\begin{tcbraster}[raster columns=4,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
+\nswatch{ncyan}{amrcyan}{\#007796}{Überschrift, Link}
+\nswatch{ngreen}{amrgreen}{\#0B8A3E}{Tipp-Kasten}
+\nswatch{norange}{amrorange}{\#C25E0F}{Warnkasten}
+\nswatch{nred}{amrred}{\#C1121F}{Tags, Gefahr-Kasten}
+\end{tcbraster}
+
+\vspace{5pt}
+\nzeile{Grün und Orange als Schrift}
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=8pt,raster row skip=6pt]
+\nswatch{ncodegreen}{amrcodegreen}{\#0A813A}{Zeichenketten im Code, Häkchen}
+\nswatch{ncodeorange}{amrcodeorange}{\#B1560E}{Zahlen im Code, Warnzeichen}
+\end{tcbraster}
+
+\nsechead{05}{Herkunft und Kontrast}
+{\footnotesize\renewcommand{\arraystretch}{1.18}\setlength{\tabcolsep}{6pt}%
+\begin{tabular}{@{\hspace{6pt}}p{3.6cm}p{1.9cm}p{6.18cm}>{\raggedleft\arraybackslash}p{1.4cm}>{\raggedleft\arraybackslash}p{1.4cm}>{\raggedleft\arraybackslash}p{1.4cm}@{\hspace{6pt}}}
+\rowcolor{nnavy}\leavevmode\color{white}\bfseries Farbe & \leavevmode\color{white}\bfseries Hex & \leavevmode\color{white}\bfseries Herkunft & \leavevmode\color{white}\bfseries Weiß & \leavevmode\color{white}\bfseries Panel & \leavevmode\color{white}\bfseries Zebra \\
+\textcolor{ndark}{\rule[-1pt]{9pt}{9pt}}~~amrdark & \#0B131E & -{}-bg, exakt & 18,65 & 17,17 & 16,76 \\
+\rowcolor{nzebra}\textcolor{ntxt}{\rule[-1pt]{9pt}{9pt}}~~amrtxt & \#1A2430 & dunkles Blaugrau, eigener Wert & 15,68 & 14,44 & 14,09 \\
+\textcolor{nnavy}{\rule[-1pt]{9pt}{9pt}}~~amrnavy & \#1D2C40 & -{}-line, exakt & 14,13 & 13,01 & 12,70 \\
+\rowcolor{nzebra}\textcolor{nmut}{\rule[-1pt]{9pt}{9pt}}~~amrmut & \#5C6E82 & -{}-dim, exakt & 5,24 & 4,83 & 4,71 \\
+\textcolor{ncyan}{\rule[-1pt]{9pt}{9pt}}~~amrcyan & \#007796 & -{}-cyan, abgedunkelt & 5,15 & 4,74 & 4,63 \\
+\rowcolor{nzebra}\textcolor{ngreen}{\rule[-1pt]{9pt}{9pt}}~~amrgreen & \#0B8A3E & -{}-green, abgedunkelt & 4,45 & 4,10 & 4,00 \\
+\textcolor{norange}{\rule[-1pt]{9pt}{9pt}}~~amrorange & \#C25E0F & -{}-orange, abgedunkelt & 4,28 & 3,95 & 3,85 \\
+\rowcolor{nzebra}\textcolor{nred}{\rule[-1pt]{9pt}{9pt}}~~amrred & \#C1121F & -{}-red, exakt & 6,22 & 5,73 & 5,59 \\
+\textcolor{ncodegreen}{\rule[-1pt]{9pt}{9pt}}~~amrcodegreen & \#0A813A & amrgreen, abgedunkelt & 4,98 & 4,59 & 4,48 \\
+\rowcolor{nzebra}\textcolor{ncodeorange}{\rule[-1pt]{9pt}{9pt}}~~amrcodeorange & \#B1560E & amrorange, abgedunkelt & 4,99 & 4,60 & 4,49 \\
+\end{tabular}}\par\vspace{4pt}
+{\color{nmut}\scriptsize Kontrast zu 1 nach WCAG 2, eigene Rechnung. Schrift braucht 4,5, Bildzeichen wie {\symbole ✓} und {\symbole ⚠} brauchen 3. amrgreen und amrorange nur für Flächen und Linien.}\par
+
+\nsechead{06}{Im Einsatz}
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+{\dispsemi\LARGE\color{ncyan}Überschrift}\par\vspace{-3pt}{\color{nline}\rule{\linewidth}{0.5pt}}\par\vspace{3pt}
+{\notiztext\normalsize Text in TeX Gyre Pagella, \textbf{fett} und \textit{kursiv}, mit \textcolor{ncyan}{Link} und {\ttfamily\small Code}.}\par\vspace{3pt}
+{\dispfont\footnotesize\color{nred}\#tag\enspace\#schlagwort}\quad{\small{\symbole\color{ncodegreen}✓} {\notiztext erledigt}\enspace{\symbole\color{ncodeorange}⚠} {\notiztext Achtung}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\vspace{0pt}
+\begin{tcolorbox}[enhanced,boxrule=0pt,frame hidden,colback=norange!7!white,arc=0pt,
+  left=9pt,right=8pt,top=4pt,bottom=4pt,borderline west={3bp}{0pt}{norange}]
+{\dispsemi\normalsize\color{nnavy}Warnkasten}\par{\notiztext\small Kasten mit 7 \% der Akzentfarbe.}
+\end{tcolorbox}\vspace{4pt}
+\begin{tcolorbox}[enhanced,boxrule=0.6pt,colframe=nline,colback=npanel,arc=1pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
+{\ttfamily\footnotesize\textcolor{ncyan}{print}(\textcolor{ncodegreen}{"U ="}, \textcolor{ncodeorange}{12})\ \ \textcolor{nmut}{\itshape\# Volt}}
+\end{tcolorbox}
+\end{minipage}
 
 \end{document}

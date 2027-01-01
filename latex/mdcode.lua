@@ -5,7 +5,7 @@
 -- Kommentare: Zeilen wie "#fable #notiz" sind dort weder Header (kein
 -- Leerzeichen nach #) noch Kommentar -> alles \NormalTok (Fließtextfarbe).
 -- Dieser Filter setzt ```markdown-/```md-Blöcke selbst: Zeilen, die mit #
--- beginnen, als \CommentTok (warmer Akzent, wie bash-Kommentare), alle
+-- beginnen, als \CommentTok (amrmut kursiv, wie bash-Kommentare), alle
 -- anderen als \NormalTok. Shaded/Highlighting und die Token-Makros sichert
 -- amr-notes-style.tex per \AtBeginDocument-Fallback ab, damit auch
 -- Dokumente OHNE weitere Codeblöcke kompilieren.

@@ -13,6 +13,10 @@ Die Lizenzabschnitte sind in den HTML-Dateien selbst enthalten. Bei einer Weiter
 
 Bei Kopien der Schriftdateien die Lizenztexte im jeweiligen Fontordner mitliefern. JetBrains Mono und Oswald stehen unter SIL OFL 1.1, DejaVu unter den beigefügten Bitstream-Vera-/Arev-Bedingungen und TeX Gyre Pagella unter der GUST Font License. Logo und gestalteter QR-Code gehören nicht zur frei verwendbaren Satzvorlage.
 
+## Notizsatz
+
+Die [Vorlage von Jan Unger](https://github.com/unger-robotics/schreiben_md_pdf/tree/75a7a9ca71b7c37e7adf2231d6cdd9041d93f8b7) in `latex/` entspricht dem Stand `75a7a9c`. Bei Oswald Regular und SemiBold hat das Leerzeichen eine unsichtbare Kontur für die Einbettung in Acrobat. Die [Bauhinweise](latex/BUILD-HINWEISE.md) erläutern die Änderung.
+
 ## Maßquellen
 
 Die [Herstellerübersicht](doku/datenblatt/README.md) trennt den Waveshare-Bausatz 17257, Datenblätter und eigene vereinfachte Lernmodelle. Herstellerzeichnungen, die nicht zugeordnete Datenblatt-Zusammenstellung und der fremde Stativadapter sind nicht freigegeben.
