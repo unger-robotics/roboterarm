@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="688" viewBox="0 0 980 688" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="title description" xml:lang="de">
+  <title id="title">ROBOTERARM  /  WAVESHARE 17257 · Steht der rote Kegel in der richtigen Zone?</title>
+  <desc id="description">Beispiel mit einem roten Spielkegel. Der Treiber kennt den Öffnungsbefehl, die reale Greiferstellung ist unbekannt. Der Planer schlägt die linke Zone vor. Das frische Nachbild zeigt den Kegel weiter am Start. Die Abschlussmeldung allein belegt keine Ablage.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #142f45; }
+      .over { font-size: 16px; font-weight: bold; letter-spacing: 1.65px; }
+      .title { font-size: 34px; font-weight: bold; }
+      .explain { font-size: 17px; }
+      .sub { font-size: 25px; font-weight: bold; }
+      .label { font-size: 22px; font-weight: bold; }
+      .api { font-family: Menlo, Consolas, monospace; font-size: 24px; font-weight: bold; }
+      .note { font-size: 19px; fill: #394f63; }
+      .muted { fill: #496174; }
+      .blue { fill: #155e9a; }
+      .teal { fill: #006c61; }
+      .danger { fill: #a23527; }
+      .amber { fill: #8a5209; }
+      .paper { fill: #fff; }
+      .band { fill: #f0f5f8; }
+      .rule { stroke: #c4d2dc; }
+      .edge { stroke: #274962; }
+      .wire { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+      .read { stroke: #22679c; }
+      .write { stroke: #00796c; }
+      .compare { stroke: #4a697e; }
+      .plate { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke: #28485e; fill: #fff; }
+      .case { fill: #d3e2ec; }
+      .shade { fill: #91afc3; }
+      .navy { fill: #1c3e55; }
+      .tire { fill: #213747; stroke: #142e41; }
+      .pearl { fill: #f7fbfc; }
+      .turq { fill: #0e9688; }
+      .aqua { fill: #d4eee9; }
+      .signal { fill: #ffbf5d; }
+      .peg { fill: #e85a43; stroke: #9e3327; }
+      .tiny { font-family: Menlo, Consolas, monospace; font-size: 16px; font-weight: bold; fill: #243d55; }
+      @media (prefers-color-scheme: dark) {
+        .paper { fill: #101f2d; }
+        .band { fill: #172d40; }
+        .rule { stroke: #35566d; }
+        text { fill: #f4f8fa; }
+        .note, .muted { fill: #c5d6e0; }
+        .blue { fill: #8acbfe; }
+        .teal { fill: #6de1cb; }
+        .danger { fill: #ffad9c; }
+        .amber { fill: #ffd28b; }
+        .read { stroke: #8acbfe; }
+        .write { stroke: #6de1cb; }
+        .compare { stroke: #b6d0df; }
+        .tiny { fill: #243d55; }
+      }
+    </style>
+    <marker id="arrow-read" markerWidth="15" markerHeight="18" viewBox="0 0 15 18" refX="12" refY="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2L12 9L2 16" class="wire read"/>
+    </marker>
+    <marker id="arrow-write" markerWidth="15" markerHeight="18" viewBox="0 0 15 18" refX="12" refY="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2L12 9L2 16" class="wire write"/>
+    </marker>
+    <marker id="arrow-compare" markerWidth="15" markerHeight="18" viewBox="0 0 15 18" refX="12" refY="9" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M2 2L12 9L2 16" class="wire compare"/>
+    </marker>
+  </defs>
+  <rect class="paper" width="980" height="688"/>
+  <rect class="band" y="365" width="980" height="323"/>
+  <text class="over blue" x="34" y="37" text-anchor="start">ROBOTERARM  /  WAVESHARE 17257</text>
+  <text class="over muted" x="946" y="37" text-anchor="end">ARCHITEKTUR  ·  ENTWURF</text>
+  <text class="title" x="34" y="81" text-anchor="start">Steht der rote Kegel in der richtigen Zone?</text>
+  <path class="rule" d="M34 103H946M0 365H980" stroke-width="1.5"/>
+  <!-- Der Planer liest drei Arten von Information. -->
+  <text class="api blue" x="34" y="145" text-anchor="start">spec</text>
+  <text class="explain muted" x="111" y="144" text-anchor="start">Vorgabe</text>
+  <text class="input" x="34" y="173" text-anchor="start">Rot gehört nach links.</text>
+  <text class="api blue" x="34" y="226" text-anchor="start">status</text>
+  <text class="explain muted" x="138" y="225" text-anchor="start">Zustand</text>
+  <text class="input" x="34" y="254" text-anchor="start">Öffnen angefordert.</text>
+  <text class="api blue" x="34" y="307" text-anchor="start">observe</text>
+  <text class="explain muted" x="151" y="306" text-anchor="start">Beobachtung</text>
+  <text class="input" x="34" y="335" text-anchor="start">Roter Kegel am Start.</text>
+  <path d="M273 148H297Q310 148 310 161V296Q310 309 297 309H273" class="wire read"/>
+  <path class="wire read" d="M273 229H360" marker-end="url(#arrow-read)"/>
+  <circle cx="310" cy="229" r="4.3" class="blue"/>
+  <g transform="translate(359 141)" class="plate">
+    <path d="M17 7 Q17 1 24 1 H164 Q171 1 171 8 V104 H17Z" class="navy"/>
+    <rect x="24" y="9" width="140" height="87" rx="3" class="pearl" stroke="none"/>
+    <circle cx="94" cy="5" r="1.5" fill="#afcee2" stroke="none"/>
+    <path d="M17 104H171L188 125Q187 131 181 131H7Q1 131 0 125Z" class="shade"/>
+    <path d="M17 104H171L188 124H0Z" class="case"/>
+    <path d="M30 109H158M25 114H163" stroke="#688ba3" stroke-width="2.8" stroke-dasharray="6 4"/>
+    <path d="M75 118H113L116 123H72Z" fill="#edf6fa" stroke="#8ba8b7" stroke-width="1.3"/>
+    <g transform="translate(24 9)" stroke-width="1.5">
+      <path d="M12 61H128M12 73H128M44 52L22 82M96 52L118 82" stroke="#c3d7e1"/>
+      <path d="M15 54L39 54L26 74H5Z" class="aqua" stroke="#087e6e"/>
+      <path d="M97 36Q59 14 29 44L30 33M29 44L41 43" class="wire" stroke="#087e6e" stroke-dasharray="4 5"/>
+      <path d="M82 15H69V28M116 15H129V28M69 57V70H82M116 70H129V57" fill="none" stroke="#2673ae" stroke-width="2.7"/>
+    <g transform="translate(99 59) scale(0.8)" stroke-width="1.8">
+        <path d="M-5 -29C-6 -19 -12 -11 -14 -3Q-16 5 0 5Q16 5 14 -3C12 -11 6 -19 5 -29Z" class="peg"/>
+        <ellipse rx="10" ry="10" cy="-35" class="peg"/>
+        <path d="M-5 -38Q-4 -41 -1 -41M-9 -4L-6 -12" stroke="#ffb5a1" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+  </g>
+  <text class="label" x="453" y="306" text-anchor="middle">Sortierplaner</text>
+  <text class="note" x="453" y="333" text-anchor="middle">Regeln oder KI</text>
+  <!-- Vorschlag und Abschlussmeldung haben unterschiedliche Bedeutungen. -->
+  <path d="M547 229H580" class="wire write"/>
+  <path class="wire write" d="M580 229V162Q580 149 593 149H617" marker-end="url(#arrow-write)"/>
+  <path class="wire write" d="M580 229V260Q580 273 593 273H617" marker-end="url(#arrow-write)"/>
+  <circle cx="580" cy="229" r="4.3" class="teal"/>
+  <text class="api teal" x="637" y="157" text-anchor="start">act</text>
+  <text class="explain muted" x="700" y="156" text-anchor="start">Vorschlag</text>
+  <text class="input" x="637" y="187" text-anchor="start">Rot nach links setzen.</text>
+  <text class="note" x="637" y="214" text-anchor="start">Nur nach lokaler Freigabe.</text>
+  <text class="api teal" x="637" y="280" text-anchor="start">finish</text>
+  <text class="explain muted" x="742" y="279" text-anchor="start">Planungsende</text>
+  <text class="input" x="637" y="310" text-anchor="start">Der Planer meldet das Ende.</text>
+  <text class="note" x="637" y="337" text-anchor="start">Die Ablage ist noch ungeprüft.</text>
+  <!-- Das Urteil beruht auf einer eigenen Beobachtung oder Referenzrechnung. -->
+  <text class="sub" x="34" y="408" text-anchor="start">Unabhängige Prüfung der Ablage</text>
+  <text class="over muted" x="946" y="406" text-anchor="end">BEISPIEL</text>
+  <g transform="translate(52 427)" class="plate">
+    <path d="M1 118L50 95L227 114L187 148Z" fill="#e1ebf2" stroke="#91afc3" stroke-width="1.5"/>
+    <path d="M12 119L28 111L49 120L36 125Z" class="aqua" stroke="#178375" stroke-dasharray="4 4"/>
+    <ellipse cx="176" cy="126" rx="26" ry="7" fill="#fff" stroke-dasharray="4 4" stroke="#6b879b"/>
+    <g transform="translate(176 125) scale(0.72)" stroke-width="1.8">
+        <path d="M-5 -29C-6 -19 -12 -11 -14 -3Q-16 5 0 5Q16 5 14 -3C12 -11 6 -19 5 -29Z" class="peg"/>
+        <ellipse rx="10" ry="10" cy="-35" class="peg"/>
+        <path d="M-5 -38Q-4 -41 -1 -41M-9 -4L-6 -12" stroke="#ffb5a1" stroke-width="3" fill="none"/>
+      </g>
+    <g transform="translate(17 0)">
+    <path d="M38 103V113C38 130 121 130 121 113V103" class="shade"/>
+    <ellipse cx="79.5" cy="103" rx="41.5" ry="12" class="case"/>
+    <path d="M51 90V102C52 113 108 113 108 102V90" class="navy"/>
+    <ellipse cx="79.5" cy="90" rx="28.5" ry="9" class="turq"/>
+    <path d="M59 96L69 69H90L100 97Q82 104 59 96Z" class="pearl"/>
+    <path d="M70 77L33 33L52 17L91 66Z" class="shade"/>
+    <path d="M70 77L36 33L51 22L83 67Z" class="pearl"/>
+    <path d="M49 39L65 58" stroke="#7798ac" stroke-width="5"/>
+    <circle cx="80" cy="73" r="15" class="navy"/>
+    <circle cx="80" cy="73" r="8" class="case"/>
+    <circle cx="80" cy="73" r="2" class="navy"/>
+    <path d="M47 13L123 20L131 38L47 36Z" class="case"/>
+    <path d="M45 15L127 24L125 37L43 31Z" class="pearl"/>
+    <path d="M67 24L109 28" stroke="#078378" stroke-width="5"/>
+    <circle cx="46" cy="23" r="15" class="navy"/>
+    <circle cx="46" cy="23" r="8" class="case"/>
+    <circle cx="46" cy="23" r="2" class="navy"/>
+    <path d="M121 35L143 55L156 41L130 22Z" class="shade"/>
+    <path d="M127 23L158 43L151 52L119 34Z" class="pearl"/>
+    <circle cx="125" cy="29" r="12" class="navy"/>
+    <circle cx="125" cy="29" r="6" class="signal"/>
+    <path d="M150 40L165 50L162 60H143L144 48Z" class="navy"/>
+    <path d="M140 55H167V65H140Z" class="turq"/>
+    <path d="M143 65L131 74V89H137V77L152 65ZM164 65L176 74V89H170V77L155 65Z" class="case"/>
+    </g>
+  </g>
+  <path class="wire compare" d="M300 505H371" marker-end="url(#arrow-compare)"/>
+  <g transform="translate(391 427)" class="plate">
+    <rect x="14" y="12" width="170" height="117" rx="8" class="shade"/>
+    <rect x="9" y="17" width="170" height="117" rx="8" class="pearl"/>
+    <rect x="18" y="26" width="152" height="99" rx="3" fill="#e1eaf2" stroke="none"/>
+    <path d="M25 51V34H42M147 34H163V51M163 101V117H147M42 117H25V101" fill="none" stroke="#69899e"/>
+    <path d="M38 52H79V104H38Z" class="aqua" stroke="#007363" stroke-dasharray="6 4"/>
+    <path d="M50 78H67" stroke="#087e6e" stroke-width="3"/>
+    <ellipse cx="129" cy="94" rx="24" ry="9" class="pearl" stroke="#97adbb"/>
+    <g transform="translate(129 90) scale(1.08)" stroke-width="1.8">
+        <path d="M-5 -29C-6 -19 -12 -11 -14 -3Q-16 5 0 5Q16 5 14 -3C12 -11 6 -19 5 -29Z" class="peg"/>
+        <ellipse rx="10" ry="10" cy="-35" class="peg"/>
+        <path d="M-5 -38Q-4 -41 -1 -41M-9 -4L-6 -12" stroke="#ffb5a1" stroke-width="3" fill="none"/>
+      </g>
+  </g>
+  <path class="wire compare" d="M606 505H702" marker-end="url(#arrow-compare)"/>
+  <g transform="translate(808 501)" class="wire">
+    <circle r="48" stroke="#bc4c37" fill="#fbe4de" stroke-width="2.4"/>
+    <path d="M-17 -17L17 17M17 -17L-17 17" stroke="#af3d29" stroke-width="7"/>
+  </g>
+  <text class="label" x="166" y="604" text-anchor="middle">Lokale Steuerung</text>
+  <text class="note" x="166" y="635" text-anchor="middle">Prüft den Platz und führt</text>
+  <text class="note" x="166" y="660" text-anchor="middle">den freigegebenen Griff aus.</text>
+  <text class="label" x="487" y="604" text-anchor="middle">Bildvergleich</text>
+  <text class="note" x="487" y="635" text-anchor="middle">Die linke Zone ist auf</text>
+  <text class="note" x="487" y="660" text-anchor="middle">dem Nachbild leer.</text>
+  <text class="label danger" x="808" y="604" text-anchor="middle">Ziel verfehlt</text>
+  <text class="note" x="808" y="635" text-anchor="middle">Derselbe Kegel steht</text>
+  <text class="note" x="808" y="660" text-anchor="middle">noch am Start.</text>
+</svg>

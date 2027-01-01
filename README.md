@@ -21,6 +21,8 @@ Die Aufgabe stammt als Idee aus dem Projektrahmen „RC-Servo-Roboterarm“ von 
 
 Hardware-entkoppeltes Python- und Firmware-Repository für **Projekt 2: RC-Servo-Roboterarm** (Stufe 0: Waveshare 17257 + Seeed XIAO ESP32-S3; Stufe 1: 6-DOF SO(101) Follower mit Feetech STS3215; ausbaufähig auf Stufe 2: Leader + Follower).
 
+**[Arbeitsplan zur KI-gestützten Farbsortierung](doku/projekt/rc-servo-arbeitsplan-ki.md) (Entwurf).** Der Plan beschreibt, wie die KI einen Kegel und seine Zielzone auswählt, die Steuerung den Griff prüft und ein Bildvergleich die Ablage bestätigt.
+
 ## Der Arm in Bewegung
 
 ![Animation: Der Roboterarm greift einen roten und einen blauen Spielkegel und stellt sie in die passend farbigen Kreise auf dem Kalibrierblatt.](doku/images/konstruktion/roboterarm-17257-sortieren.gif)
