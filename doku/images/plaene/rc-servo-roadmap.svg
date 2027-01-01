@@ -26,7 +26,7 @@
 <text x="70" y="245" font-size="15" text-anchor="start" fill="#1A2430">Config eingefroren: Kinematik und Endanschläge bis MS2 fest</text>
 <path d="M 400,258 L 400,319 M 212,319 L 588,319" fill="none" stroke="#007A99" stroke-width="1.6" stroke-linejoin="round"/>
 <rect x="412" y="286" width="300" height="24" rx="12" fill="#FFFFFF" stroke="#0B8A3E" stroke-width="1.2"/>
-<text x="562" y="303.5" font-size="13.5" text-anchor="middle" fill="#0B8A3E" font-weight="bold">MS1 · erreicht, Git-Tag stufe0-ms1</text>
+<text x="562" y="303.5" font-size="13.5" text-anchor="middle" fill="#0B8A3E" font-weight="bold">MS1 · erreicht am 13.12.2026</text>
 <path d="M 212,319 L 212,339" fill="none" stroke="#007A99" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#pf007A99)"/>
 <path d="M 588,319 L 588,339" fill="none" stroke="#007A99" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#pf007A99)"/>
 <rect x="40" y="341" width="345" height="150" rx="8" fill="#F2F6FA" stroke="#007A99" stroke-width="1.6"/>
